@@ -19,11 +19,20 @@ TOMIN = 3000
 
 def yen(v): return f"¥{v:,}"
 
+GEL = json.load(open(os.path.join(S, "gel.json"), encoding="utf-8"))
+def gel_key(name):
+    hits = [(name.find(k), -len(k), k) for k in GEL if k in name]
+    return min(hits)[2] if hits else None
+FEW = 5  # リフトがこの本数以下はマイナス
 for c in C:
     s = STARS.get(c["id"], {})
     c["star"] = s.get("star", 1); c["rev"] = s
-# 並び：★の多い順 → 同じ★の中は安い順
-C.sort(key=lambda c: (-c["star"], c["pp"]))
+    c["gel"] = GEL[gel_key(c["resort"])]
+    c["few"] = c["gel"]["lifts"] <= FEW
+    if c["few"]: c["cons"] = [f'リフトが{c["gel"]["lifts"]}本と少ない（滑れる範囲が狭く、2日だと飽きやすい）'] + c["cons"]
+    elif c["gel"]["courses"] <= 5: c["cons"] = [f'コースが{c["gel"]["courses"]}本と少なめ（リフトは{c["gel"]["lifts"]}本）'] + c["cons"]
+# 並び：★の多い順 → 同じ★の中はリフト5本以下を後ろに → 安い順
+C.sort(key=lambda c: (-c["star"], c["few"], c["pp"]))
 for i, c in enumerate(C, 1): c["rank"] = i
 BY = {c["id"]: c for c in C}
 DEF = C[0]["id"]  # 最初に選ばれている候補（一覧の先頭）
@@ -38,6 +47,7 @@ def badges(c):
     b = []
     if c["pp"] == cheapest: b.append('<span class="badge cheap">最安</span>')
     b.append(f'<span class="badge">{stars_txt(c["star"])}</span>')
+    if c["few"]: b.append(f'<span class="badge few">リフト{c["gel"]["lifts"]}本</span>')
     if c["l2"] == 0 and "込み" in c["l2txt"]: b.append('<span class="badge">2日券込み</span>')
     if c["rb"] == 0 or (c["src"] == "ORION"): b.append('<span class="badge">レンタル込み</span>')
     if "0分" in c["slope"] or "1分" in c["slope"]: b.append('<span class="badge fast">ゲレンデ目の前</span>')
@@ -45,7 +55,24 @@ def badges(c):
     b.append(f'<span class="badge">{AREA_JA[c["area"]]}</span><span class="badge">{E(c["co"])}</span>')
     return "".join(b)
 
+def gspec(c):
+    g = c["gel"]; few = " bad" if c["few"] else ""
+    items = [f'<span class="gs{few}">リフト<b class="num">{g["lifts"]}</b>本</span>', f'<span class="gs">コース<b class="num">{g["courses"]}</b>本</span>']
+    if g.get("deg"): items.append(f'<span class="gs">最大斜度<b class="num">{g["deg"]}</b>°</span>')
+    if g.get("run"): items.append(f'<span class="gs">最長<b class="num">{g["run"]/1000:.1f}</b>km</span>')
+    return f'<div class="gspec">{"".join(items)}</div>'
+
+def gtxt(g):
+    t = f'リフト{g["lifts"]}本・コース{g["courses"]}本'
+    if g.get("deg"): t += f'・最大斜度{g["deg"]}°'
+    if g.get("run"): t += f'・最長滑走{g["run"]:,}m'
+    if g.get("diff"): t += f'・標高差{g["diff"]}m'
+    return t
+
 def levels(c):
+    v = c["gel"].get("lv")
+    if v:
+        return f'<div class="levels"><span class="lv g"><i></i>初級 {v[0]}%</span><span class="lv r"><i></i>中級 {v[1]}%</span><span class="lv k"><i></i>上級 {v[2]}%</span></div>'
     for k, v in LV.items():
         if k in c["resort"]:
             return f'<div class="levels"><span class="lv g"><i></i>初級 {v[0]}%</span><span class="lv r"><i></i>中級 {v[1]}%</span><span class="lv k"><i></i>上級 {v[2]}%</span></div>'
@@ -89,7 +116,9 @@ def review_block(c):
 def info(c):
     r = c["rev"] or {}
     bath = r.get("bath") or c["bath"]
-    items = [("滑れる時間", f'1日目：{c["ski1"]}<br>2日目：{c["ski2"]}'),
+    g = c["gel"]
+    gl = f'{gtxt(g)}<br><small>{E(g["note"]) + "。" if g.get("note") else ""}出典：<a href="{E(g["url"])}" target="_blank" rel="noopener">{E(g["src"])}</a></small>'
+    items = [("ゲレンデの規模", gl), ("滑れる時間", f'1日目：{c["ski1"]}<br>2日目：{c["ski2"]}'),
              ("宿⇔ゲレンデ", c["slope"]), ("駅から宿", f'{ROUTE[c["route"]]}<br>{c["station"]}'),
              ("食事", c["meal"]), ("お風呂", bath), ("レンタル", c["rent"]), ("リフト券", c["lift"]),
              ("空き（2/21）", c.get("avail") or AVAIL[c["src"]]), ("禁煙", r.get("smoke") or "全室禁煙（ツアーの表示）" if c["src"]=="TIN" else (r.get("smoke") or "禁煙の部屋（ツアーの表示）"))]
@@ -131,6 +160,7 @@ def card(c):
           <div class="price-big num"><span class="yen">¥</span>{c["pp"]:,}{"<small>＋2日目リフト</small>" if c["incomplete"] else ""}</div>
           <div class="price-unit">1人あたり（新幹線・宿2食・リフト2日・現地交通）</div>
         </div>
+        {gspec(c)}
         {levels(c)}
         <div class="pc">{pc}{review_block(c)}</div>
         <details>
@@ -210,12 +240,23 @@ def purpose():
     return f'<section id="purpose" aria-labelledby="purpose-title"><h2 id="purpose-title">目的別のおすすめ</h2><table class="breakdown purpose">{lis}</table></section>'
 
 def others():
-    trs = "".join(f'<tr><td>{E(o["resort"])}＋{E(o["hotel"])}<small>{E(o["co"])}・{E(o["note"])}</small></td><td><a href="{E(o["url"])}" target="_blank" rel="noopener">{yen(o["pp"])}</a></td></tr>' for o in OTHERS["list"])
+    def gs(o):
+        g = GEL.get(o.get("gkey") or "")
+        if not g: return "リフト・コース数は未確認"
+        return ("【リフト少】" if g["lifts"] <= FEW else "") + f'{o["gkey"]}：リフト{g["lifts"]}本・コース{g["courses"]}本'
+    trs = "".join(f'<tr><td>{E(o["resort"])}＋{E(o["hotel"])}<small>{E(gs(o))}</small><small>{E(o["co"])}・{E(o["note"])}</small></td><td><a href="{E(o["url"])}" target="_blank" rel="noopener">{yen(o["pp"])}</a></td></tr>' for o in OTHERS["list"])
     return f'<details><summary>そのほかの候補（{len(OTHERS["list"])}件・カードにしていないもの）</summary><p class="muted">{E(OTHERS["intro"])}</p><table class="breakdown">{trs}</table></details>'
 
 EXTRA_CSS = """
 <style>
 [hidden] { display: none !important; }
+.gspec { display: flex; flex-wrap: wrap; gap: 6px; }
+.gs { font-size: 13px; padding: 4px 10px; border-radius: 8px; background: var(--surface-2); color: var(--ink-2); }
+.gs b { font-size: 18px; color: var(--ink); margin: 0 2px; }
+.gs.bad { background: var(--bad-soft); color: var(--bad); font-weight: 700; }
+.gs.bad b { color: var(--bad); }
+.badge.few { background: var(--bad-soft); color: var(--bad); }
+.breakdown td small + small { margin-top: 2px; }
 .photos { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 8px; margin: 0; }
 .photos figure { margin: 0; min-width: 0; }
 .photos img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; background: var(--surface-2, var(--bg)); }
@@ -239,7 +280,7 @@ def build():
     verdicts = ""
     for a, ja in AREAS:
         verdicts += verdict(REC[a], a, f"{ja}ならこれ", True)
-    bars = "".join(f'<button class="bar" type="button" data-mode="{c["area"]}" data-plan="{c["id"]}" data-value="{c["pp"]}" aria-pressed="{str(c["id"]==DEF).lower()}"><span class="name">{c["rank"]}. {E(c["resort"].split("（")[0])}＋{E(c["hotel"].split("（")[0])}{"※" if c["incomplete"] else ""}</span><span class="val num">{yen(c["pp"])}</span><span class="track"><span class="fill" style="display:block;width:80%"></span></span></button>' for c in C)
+    bars = "".join(f'<button class="bar" type="button" data-mode="{c["area"]}" data-plan="{c["id"]}" data-value="{c["pp"]}" aria-pressed="{str(c["id"]==DEF).lower()}"><span class="name">{c["rank"]}. {E(c["resort"].split("（")[0])}＋{E(c["hotel"].split("（")[0])}{"※" if c["incomplete"] else ""}（リフト{c["gel"]["lifts"]}本{"・少" if c["few"] else ""}）</span><span class="val num">{yen(c["pp"])}</span><span class="track"><span class="fill" style="display:block;width:80%"></span></span></button>' for c in C)
     cards = "".join(card(c) for c in C)
     sch = "".join(schedule(c) for c in C); can = "".join(cancel(c) for c in C)
     first = BY[DEF]
@@ -270,7 +311,7 @@ def build():
   {purpose()}
   <section id="compare" aria-labelledby="compare-title">
     <h2 id="compare-title">候補を比べる <small id="compare-count">おすすめ順・全{len(C)}件</small></h2>
-    <p class="muted">並びは宿の★が多い順、同じ★の中は安い順。金額は1人あたり（4名1室×4人＋2名1室×2人の平均）で、往復新幹線・宿2食・リフト2日・駅からの交通を含み、レンタルは別。※は2日目のリフト代が未確認。★★★＝天然温泉の大浴場・楽天トラベル3.5以上・100件以上、★★＝3.0以上・15件以上、★＝それ以外（悪いという意味ではなく、確かめられた特長が少ないという意味）。</p>
+    <p class="muted">並びは宿の★が多い順、同じ★の中はリフト5本以下のゲレンデを後ろにして安い順。リフト5本以下は滑れる範囲が狭いので赤で示しています。金額は1人あたり（4名1室×4人＋2名1室×2人の平均）で、往復新幹線・宿2食・リフト2日・駅からの交通を含み、レンタルは別。※は2日目のリフト代が未確認。★★★＝天然温泉の大浴場・楽天トラベル3.5以上・100件以上、★★＝3.0以上・15件以上、★＝それ以外（悪いという意味ではなく、確かめられた特長が少ないという意味）。</p>
     <div class="bars" aria-label="1人あたりの費用の比較">{bars}</div>
     <div class="cards">{cards}</div>
   </section>

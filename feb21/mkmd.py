@@ -18,12 +18,12 @@ w("\n### 目的別\n\n| 目的 | プラン | 1人あたり | 理由 |\n|---|---|
 for p in REC["purpose"]:
     c = BY[p["id"]]; w(f'| {p["what"]} | {nm(c)} | {ppx(c)} | {p["why"]} |')
 w("\n## 2. 比較表（★の多い順→安い順）\n")
-w("★★★＝天然温泉の大浴場・楽天トラベル3.5以上・100件以上、★★＝3.0以上・15件以上、★＝それ以外（悪いのではなく、確かめられた特長が少ないという意味）。口コミはすべて楽天トラベルにそろえた。\n")
-w("| # | ★ | エリア | プラン | 会社 | 東京→駅 | 1人あたり | 都民なら | レンタル/人（2日） | 楽天 |\n|---|---|---|---|---|---|---|---|---|---|")
+w("同じ★の中はリフト5本以下を後ろにして安い順。★★★＝天然温泉の大浴場・楽天トラベル3.5以上・100件以上、★★＝3.0以上・15件以上、★＝それ以外（悪いのではなく、確かめられた特長が少ないという意味）。口コミはすべて楽天トラベルにそろえた。\n")
+w("| # | ★ | エリア | プラン | リフト/コース | 会社 | 東京→駅 | 1人あたり | 都民なら | レンタル/人（2日） | 楽天 |\n|---|---|---|---|---|---|---|---|---|---|---|")
 for c in C:
     r = c["rev"] or {}; rv = f'{r["score"]}（{r["count"]}件）' if r.get("score") else "未確認"
     rent = "未確認" if c["rb"] is None else yen(c["rb"] + c["rw"])
-    w(f'| {c["rank"]} | {"★"*c["star"]} | {B.AREA_JA[c["area"]]} | {nm(c)} | {c["co"]} | {ROUTE[c["route"]]} | {ppx(c)} | {yen(c["pp"]-3000) if c.get("tomin") else "—"} | {rent} | {rv} |')
+    w(f'| {c["rank"]} | {"★"*c["star"]} | {B.AREA_JA[c["area"]]} | {nm(c)} | {c["gel"]["lifts"]}本/{c["gel"]["courses"]}本{"（リフト少）" if c["few"] else ""} | {c["co"]} | {ROUTE[c["route"]]} | {ppx(c)} | {yen(c["pp"]-3000) if c.get("tomin") else "—"} | {rent} | {rv} |')
 w("\n## 3. 候補ごとの詳細と料金の内訳\n")
 for c in C:
     r = c["rev"] or {}
@@ -34,6 +34,7 @@ for c in C:
         if r.get("food"): w(f'  - ご飯の実態：{r["food"]}')
         if r.get("worry"): w(f'  - 気になる点：{r["worry"]}')
     else: w(f'- 口コミ（楽天トラベル）：{r.get("note","未確認")}')
+    g = c["gel"]; w(f'- ゲレンデの規模：{B.gtxt(g)}' + ("　**リフト5本以下でマイナス**" if c["few"] else "") + (f'（{g["note"]}）' if g.get("note") else "") + f'　出典：{g["src"]} {g["url"]}')
     w(f'- ①滑れる時間：1日目 {c["ski1"]}／2日目 {c["ski2"]}')
     w(f'- ②宿⇔ゲレンデ：{c["slope"]}'); w(f'- ③駅から宿：{ROUTE[c["route"]]}／{c["station"]}')
     w(f'- ④食事：{c["meal"]}'); w(f'- ⑤お風呂：{r.get("bath") or c["bath"]}'); w(f'- ⑥レンタル：{c["rent"]}')
@@ -61,7 +62,10 @@ w("| 駅からのシャトル・直通バス | 該当プラン | 予約のみ（
 w("\n## 7. 注意点\n")
 for n in REC["notes"]: w(f'- **{n["t"]}**：{n["b"]}')
 w("\n## 8. そのほかの候補（カードにしていないもの・1人¥50,000以下）\n"); w(B.OTHERS["intro"] + "\n")
-for o in B.OTHERS["list"]: w(f'- {o["resort"]}＋{o["hotel"]}（{o["co"]}・{o["note"]}）{yen(o["pp"])}：{o["url"]}')
+def gs(o):
+    g = B.GEL.get(o.get("gkey") or "")
+    return ("【リフト少】" if g and g["lifts"] <= 5 else "") + (f'{o["gkey"]} リフト{g["lifts"]}本・コース{g["courses"]}本' if g else "リフト・コース数は未確認")
+for o in B.OTHERS["list"]: w(f'- {o["resort"]}＋{o["hotel"]}（{gs(o)}／{o["co"]}・{o["note"]}）{yen(o["pp"])}：{o["url"]}')
 w("\n## 9. 除外した候補と理由\n"); [w(f"- {x}") for x in REC["excluded"]]
 w("\n## 10. 出典\n"); [w(f"- {t}：{u}") for t, u in REC["sources"]]
 w("\n" + REC["volume"])

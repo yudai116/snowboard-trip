@@ -1,0 +1,460 @@
+{
+"石打丸山": {
+"courses": 23,
+"lifts": 13,
+"deg": 35,
+"run": 4000,
+"diff": 664,
+"src": "トラベルイン",
+"url": "https://www.travel-inn.co.jp/ski/gelande/ishiuchi/",
+"lv": [
+"30",
+"40",
+"30"
+]
+},
+"上越国際": {
+"courses": 22,
+"lifts": 19,
+"deg": 38,
+"run": 6000,
+"diff": 817,
+"src": "トラベルイン",
+"url": "https://www.travel-inn.co.jp/ski/gelande/jkokusai/",
+"lv": [
+"30",
+"50",
+"20"
+]
+},
+"岩原": {
+"courses": 20,
+"lifts": 9,
+"deg": 35,
+"run": 4000,
+"diff": 585,
+"src": "トラベルイン",
+"url": "https://www.travel-inn.co.jp/ski/gelande/iwa-ppara/",
+"lv": null
+},
+"舞子": {
+"courses": 26,
+"lifts": 10,
+"deg": 32,
+"run": 6000,
+"diff": 660,
+"src": "トラベルイン",
+"url": "https://www.travel-inn.co.jp/ski/gelande/maiko/",
+"lv": [
+"40",
+"40",
+"20"
+]
+},
+"苗場": {
+"courses": 24,
+"lifts": 12,
+"deg": 39,
+"run": 4000,
+"diff": 889,
+"src": "トラベルイン",
+"url": "https://www.travel-inn.co.jp/ski/gelande/naeba/",
+"lv": [
+"30",
+"40",
+"30"
+],
+"note": "かぐら（30コース・リフト17本）とゴンドラでつながり、このツアーの券で両方滑れる"
+},
+"白馬五竜": {
+"courses": 24,
+"lifts": 14,
+"deg": 35,
+"run": 6400,
+"diff": 926,
+"src": "トラベルイン",
+"url": "https://www.travel-inn.co.jp/ski/gelande/goryu47/",
+"lv": [
+"35",
+"40",
+"25"
+]
+},
+"五竜": {
+"courses": 24,
+"lifts": 14,
+"deg": 35,
+"run": 6400,
+"diff": 926,
+"src": "トラベルイン",
+"url": "https://www.travel-inn.co.jp/ski/gelande/goryu47/",
+"lv": [
+"35",
+"40",
+"25"
+]
+},
+"岩岳": {
+"courses": 13,
+"lifts": 9,
+"deg": 35,
+"run": 3300,
+"diff": 539,
+"src": "トラベルイン",
+"url": "https://www.travel-inn.co.jp/ski/gelande/iwatake/",
+"lv": [
+"30",
+"50",
+"20"
+]
+},
+"栂池": {
+"courses": 11,
+"lifts": 13,
+"deg": 35,
+"run": 5000,
+"diff": 904,
+"src": "トラベルイン",
+"url": "https://www.travel-inn.co.jp/ski/gelande/tsugaike/",
+"lv": [
+"50",
+"30",
+"20"
+]
+},
+"八方": {
+"courses": 16,
+"lifts": 21,
+"deg": 37,
+"run": 8000,
+"diff": 1071,
+"src": "トラベルイン",
+"url": "https://www.travel-inn.co.jp/ski/gelande/happo-one/",
+"lv": null
+},
+"コルチナ": {
+"courses": 16,
+"lifts": 6,
+"deg": 42,
+"run": 3500,
+"diff": 530,
+"src": "トラベルイン",
+"url": "https://www.travel-inn.co.jp/ski/gelande/cortina/",
+"lv": null
+},
+"小丸山": {
+"courses": 7,
+"lifts": 5,
+"deg": 38,
+"run": null,
+"diff": null,
+"src": "トラベルコ",
+"url": "https://www.tour.ne.jp/j_special/ski/256/",
+"lv": [
+"60",
+"30",
+"10"
+],
+"note": "最長滑走距離・標高差は未確認"
+},
+"X-JAM": {
+"courses": 26,
+"lifts": 8,
+"deg": 33,
+"run": 2000,
+"diff": 515,
+"src": "トラベルイン",
+"url": "https://www.travel-inn.co.jp/ski/gelande/x-jam/",
+"lv": null
+},
+"志賀": {
+"courses": 76,
+"lifts": 46,
+"deg": 36,
+"run": 6000,
+"diff": 982,
+"src": "トラベルイン",
+"url": "https://www.travel-inn.co.jp/ski/gelande/shigakogen/",
+"lv": [
+"45",
+"40",
+"15"
+],
+"note": "数字は志賀高原全体。このツアーの券は中央エリア共通券（中央エリアだけの本数は未確認）"
+},
+"竜王": {
+"courses": 20,
+"lifts": 9,
+"deg": 36,
+"run": 6000,
+"diff": 1080,
+"src": "トラベルイン",
+"url": "https://www.travel-inn.co.jp/ski/gelande/ryuoo/",
+"lv": [
+"35",
+"40",
+"25"
+]
+},
+"菅平": {
+"courses": 60,
+"lifts": 18,
+"deg": 36,
+"run": 2200,
+"diff": 400,
+"src": "トラベルイン",
+"url": "https://www.travel-inn.co.jp/ski/gelande/sugadaira/",
+"lv": [
+"40",
+"40",
+"20"
+]
+},
+"戸狩": {
+"courses": 15,
+"lifts": 4,
+"deg": 34,
+"run": 2500,
+"diff": 440,
+"src": "トラベルイン",
+"url": "https://www.travel-inn.co.jp/ski/gelande/togari/",
+"lv": [
+"40",
+"40",
+"20"
+],
+"note": "コース数はトラベルコでは13本。リフト4本はどちらも同じ"
+},
+"斑尾": {
+"courses": 51,
+"lifts": 15,
+"deg": 36,
+"run": 2500,
+"diff": 440,
+"src": "トラベルイン",
+"url": "https://www.travel-inn.co.jp/ski/gelande/madarao/",
+"lv": [
+"30",
+"35",
+"35"
+]
+},
+"野沢": {
+"courses": 43,
+"lifts": 15,
+"deg": 39,
+"run": 10000,
+"diff": 1085,
+"src": "トラベルイン",
+"url": "https://www.travel-inn.co.jp/ski/gelande/nozawa/",
+"lv": [
+"40",
+"30",
+"30"
+]
+},
+"杉ノ原": {
+"courses": 16,
+"lifts": 5,
+"deg": 38,
+"run": 8500,
+"diff": 1124,
+"src": "トラベルイン",
+"url": "https://www.travel-inn.co.jp/ski/gelande/myokosuginohara/",
+"lv": null
+},
+"池の平": {
+"courses": 16,
+"lifts": 5,
+"deg": 28,
+"run": 4000,
+"diff": 740,
+"src": "トラベルイン",
+"url": "https://www.travel-inn.co.jp/ski/gelande/ikenotaira/",
+"lv": null
+},
+"タングラム": {
+"courses": 19,
+"lifts": 5,
+"deg": 35,
+"run": 2500,
+"diff": 520,
+"src": "トラベルイン",
+"url": "https://www.travel-inn.co.jp/ski/gelande/tangram/",
+"lv": null
+},
+"車山": {
+"courses": 8,
+"lifts": 5,
+"deg": 38,
+"run": 2000,
+"diff": 365,
+"src": "トラベルイン",
+"url": "https://www.travel-inn.co.jp/ski/gelande/kurumayama/",
+"lv": null
+},
+"ネコマ": {
+"courses": 33,
+"lifts": 13,
+"deg": 33,
+"run": 2400,
+"diff": 638,
+"src": "トラベルイン",
+"url": "https://www.travel-inn.co.jp/ski/gelande/nekoma/",
+"lv": [
+"30",
+"40",
+"30"
+]
+},
+"猪苗代": {
+"courses": 18,
+"lifts": 9,
+"deg": 42,
+"run": 3550,
+"diff": 555,
+"src": "トラベルイン",
+"url": "https://www.travel-inn.co.jp/ski/gelande/inawashiro/",
+"lv": [
+"50",
+"35",
+"15"
+]
+},
+"リステル": {
+"courses": 6,
+"lifts": 3,
+"deg": 37,
+"run": 2000,
+"diff": 273,
+"src": "トラベルイン",
+"url": "https://www.travel-inn.co.jp/ski/gelande/listel/",
+"lv": null
+},
+"グランデコ": {
+"courses": 13,
+"lifts": 4,
+"deg": 33,
+"run": 4500,
+"diff": 580,
+"src": "トラベルイン",
+"url": "https://www.travel-inn.co.jp/ski/gelande/grandeco/",
+"lv": [
+"40",
+"45",
+"15"
+],
+"note": "ゴンドラ1本＋フード付きリフト3本"
+},
+"草津": {
+"courses": 5,
+"lifts": 6,
+"deg": 30,
+"run": 4300,
+"diff": 355,
+"src": "トラベルイン",
+"url": "https://www.travel-inn.co.jp/ski/gelande/kusatsuonsen/",
+"lv": [
+"50",
+"30",
+"20"
+],
+"note": "リフトはトラベルコでは7本"
+},
+"万座": {
+"courses": 14,
+"lifts": 4,
+"deg": 30,
+"run": 2500,
+"diff": 336,
+"src": "万座温泉スキー場 公式",
+"url": "https://www.princehotels.co.jp/ski/manza/winter/",
+"lv": [
+"50",
+"30",
+"20"
+],
+"note": "トラベルインの資料は最長330mだったが、公式の2,500mを採用"
+},
+"パルコール": {
+"courses": 22,
+"lifts": 4,
+"deg": 24,
+"run": 3800,
+"diff": 630,
+"src": "トラベルイン",
+"url": "https://www.travel-inn.co.jp/ski/gelande/palcall/",
+"lv": null
+},
+"軽井沢プリンス": {
+"courses": 14,
+"lifts": 8,
+"deg": 31,
+"run": 1519,
+"diff": 215,
+"src": "トラベルイン",
+"url": "https://www.travel-inn.co.jp/ski/gelande/karuizawaprince/",
+"lv": null
+},
+"軽井沢スノーパーク": {
+"courses": 6,
+"lifts": 3,
+"deg": 32,
+"run": 1000,
+"diff": 132,
+"src": "トラベルイン",
+"url": "https://www.travel-inn.co.jp/ski/gelande/karuizawasnowpark/",
+"lv": null
+},
+"ノルン": {
+"courses": 5,
+"lifts": 4,
+"deg": 30,
+"run": 2000,
+"diff": 400,
+"src": "トラベルイン",
+"url": "https://www.travel-inn.co.jp/ski/gelande/norn/",
+"lv": null
+},
+"ハンター": {
+"courses": 12,
+"lifts": 6,
+"deg": 25,
+"run": 3000,
+"diff": 460,
+"src": "トラベルイン",
+"url": "https://www.travel-inn.co.jp/ski/gelande/hunter/",
+"lv": null
+},
+"天元台": {
+"courses": 7,
+"lifts": 4,
+"deg": 32,
+"run": 6000,
+"diff": 900,
+"src": "トラベルイン",
+"url": "https://www.travel-inn.co.jp/ski/gelande/tengendai/",
+"lv": null
+},
+"たざわ湖": {
+"courses": 13,
+"lifts": 6,
+"deg": 38,
+"run": 3000,
+"diff": 608,
+"src": "トラベルイン",
+"url": "https://www.travel-inn.co.jp/ski/gelande/tazawako/",
+"lv": null
+},
+"中里": {
+"courses": 17,
+"lifts": 6,
+"deg": null,
+"run": null,
+"diff": null,
+"src": "新潟県観光協会（コース数）・ウェザーニュース（リフト数）",
+"url": "https://niigata-kankou.or.jp/ski/10683",
+"lv": null,
+"note": "最大斜度・最長滑走距離は未確認"
+}
+}

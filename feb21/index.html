@@ -2,7 +2,7 @@
 <html lang="ja">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="claude:search" content="新幹線で行く1泊2日のスノーボード旅行ツアーの比較ページ。6人分の1人あたり総額を横棒と候補カードで比べ、エリア（新潟・長野・福島・群馬）で絞り込める。各候補に料金の内訳、口コミ、日程、キャンセル料、予約先のリンクがある。スキーツアー比較・旅行プラン表。">
+<meta name="claude:search" content="新幹線で行く1泊2日のスノーボード旅行ツアーの比較ページ。6人分の1人あたり総額を横棒と候補カードで比べ、エリア（新潟・長野・福島・群馬）で絞り込める。各候補に宿とゲレンデの写真、料金の内訳、口コミ、日程、キャンセル料、予約先のリンクがある。スキーツアー比較・旅行プラン表。">
 <title>スノボ旅行 新幹線おまかせ 2/21〜22</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -283,6 +283,12 @@ footer { font-size: 12px; color: var(--ink-2); text-align: center; }
 </style>
 <style>
 [hidden] { display: none !important; }
+.photos { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 8px; margin: 0; }
+.photos figure { margin: 0; min-width: 0; }
+.photos img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; background: var(--surface-2, var(--bg)); }
+.photos figcaption { font-size: 13px; color: var(--ink-2); margin-top: 4px; line-height: 1.35; }
+.photos .nophoto { display: flex; align-items: center; justify-content: center; aspect-ratio: 3 / 2; border-radius: 10px; border: 1px dashed var(--line, var(--ink-2)); padding: 8px; text-align: center; font-size: 13px; }
+.photo-credit { font-size: 13px; color: var(--ink-2); margin: -6px 0 0; }
 .breakdown.info td:first-child { white-space: nowrap; color: var(--ink-2); font-size: 13px; width: 6.5em; vertical-align: top; }
 .breakdown.info td:last-child { text-align: left; white-space: normal; font-family: var(--font-body); font-size: 14px; }
 .breakdown.purpose td:last-child { white-space: normal; text-align: right; }
@@ -387,6 +393,7 @@ footer { font-size: 12px; color: var(--ink-2); text-align: center; }
             <div class="badges"><span class="badge viewing">表示中</span><span class="badge">★★★</span><span class="badge fast">ゲレンデ目の前</span><span class="badge">都民割の対象</span><span class="badge">福島</span><span class="badge">トラベルイン</span></div>
           </div>
         </div>
+        <div class="photos"><figure><img src="img/h_ina_listel.jpg" alt="ホテルリステル猪苗代 ウイングタワー" loading="lazy"><figcaption>宿：ホテルリステル猪苗代 ウイングタワー</figcaption></figure><figure><img src="img/g_inawashiro.jpg" alt="猪苗代スキー場" loading="lazy"><figcaption>ゲレンデ：猪苗代スキー場</figcaption></figure></div><p class="photo-credit">写真：トラベルインのツアーページより</p>
         <div class="price-row">
           <div class="price-big num"><span class="yen">¥</span>36,600</div>
           <div class="price-unit">1人あたり（新幹線・宿2食・リフト2日・現地交通）</div>
@@ -414,6 +421,7 @@ footer { font-size: 12px; color: var(--ink-2); text-align: center; }
             <div class="badges"><span class="badge viewing" hidden>表示中</span><span class="badge">★★★</span><span class="badge">群馬</span><span class="badge">ビッグホリデー</span></div>
           </div>
         </div>
+        <div class="photos"><figure><img src="img/h_manza_bh.jpg" alt="万座温泉 日進舘" loading="lazy"><figcaption>宿：万座温泉 日進舘</figcaption></figure><figure><img src="img/g_manza.jpg" alt="万座温泉スキー場" loading="lazy"><figcaption>ゲレンデ：万座温泉スキー場</figcaption></figure></div><p class="photo-credit">写真：トラベルインのツアーページより</p>
         <div class="price-row">
           <div class="price-big num"><span class="yen">¥</span>37,767<small>＋2日目リフト</small></div>
           <div class="price-unit">1人あたり（新幹線・宿2食・リフト2日・現地交通）</div>
@@ -441,6 +449,7 @@ footer { font-size: 12px; color: var(--ink-2); text-align: center; }
             <div class="badges"><span class="badge viewing" hidden>表示中</span><span class="badge">★★★</span><span class="badge">都民割の対象</span><span class="badge">福島</span><span class="badge">トラベルイン</span></div>
           </div>
         </div>
+        <div class="photos"><figure><img src="img/h_deco_mercure.jpg" alt="メルキュール裏磐梯リゾート＆スパ" loading="lazy"><figcaption>宿：メルキュール裏磐梯リゾート＆スパ</figcaption></figure><figure><img src="img/g_grandeco.jpg" alt="グランデコスノーリゾート" loading="lazy"><figcaption>ゲレンデ：グランデコスノーリゾート</figcaption></figure></div><p class="photo-credit">写真：トラベルインのツアーページより</p>
         <div class="price-row">
           <div class="price-big num"><span class="yen">¥</span>38,627</div>
           <div class="price-unit">1人あたり（新幹線・宿2食・リフト2日・現地交通）</div>
@@ -468,6 +477,7 @@ footer { font-size: 12px; color: var(--ink-2); text-align: center; }
             <div class="badges"><span class="badge viewing" hidden>表示中</span><span class="badge">★★★</span><span class="badge">群馬</span><span class="badge">ビッグホリデー</span></div>
           </div>
         </div>
+        <div class="photos"><figure><img src="img/h_kusatsu_bh.jpg" alt="草津温泉ホテルヴィレッジ（ビッグホリデー）" loading="lazy"><figcaption>宿：草津温泉ホテルヴィレッジ</figcaption></figure><figure><img src="img/g_kusatsuonsen.jpg" alt="草津温泉スキー場" loading="lazy"><figcaption>ゲレンデ：草津温泉スキー場</figcaption></figure></div><p class="photo-credit">写真：トラベルインのツアーページより</p>
         <div class="price-row">
           <div class="price-big num"><span class="yen">¥</span>41,747<small>＋2日目リフト</small></div>
           <div class="price-unit">1人あたり（新幹線・宿2食・リフト2日・現地交通）</div>
@@ -495,6 +505,7 @@ footer { font-size: 12px; color: var(--ink-2); text-align: center; }
             <div class="badges"><span class="badge viewing" hidden>表示中</span><span class="badge">★★★</span><span class="badge">長野</span><span class="badge">トラベルイン</span></div>
           </div>
         </div>
+        <div class="photos"><figure><img src="img/h_goryu_kanoya.jpg" alt="旅館 叶家" loading="lazy"><figcaption>宿：旅館 叶家</figcaption></figure><figure><img src="img/g_goryu47.jpg" alt="エイブル白馬五竜＆Hakuba47" loading="lazy"><figcaption>ゲレンデ：エイブル白馬五竜＆Hakuba47</figcaption></figure></div><p class="photo-credit">写真：トラベルインのツアーページより</p>
         <div class="price-row">
           <div class="price-big num"><span class="yen">¥</span>42,000</div>
           <div class="price-unit">1人あたり（新幹線・宿2食・リフト2日・現地交通）</div>
@@ -522,6 +533,7 @@ footer { font-size: 12px; color: var(--ink-2); text-align: center; }
             <div class="badges"><span class="badge viewing" hidden>表示中</span><span class="badge">★★★</span><span class="badge">2日券込み</span><span class="badge fast">ゲレンデ目の前</span><span class="badge">新潟</span><span class="badge">トラベルイン</span></div>
           </div>
         </div>
+        <div class="photos"><figure><img src="img/h_joe_gp.jpg" alt="ホテルグリーンプラザ上越" loading="lazy"><figcaption>宿：ホテルグリーンプラザ上越</figcaption></figure><figure><img src="img/g_jkokusai.jpg" alt="上越国際スキー場" loading="lazy"><figcaption>ゲレンデ：上越国際スキー場</figcaption></figure></div><p class="photo-credit">写真：トラベルインのツアーページより</p>
         <div class="price-row">
           <div class="price-big num"><span class="yen">¥</span>46,033</div>
           <div class="price-unit">1人あたり（新幹線・宿2食・リフト2日・現地交通）</div>
@@ -549,6 +561,7 @@ footer { font-size: 12px; color: var(--ink-2); text-align: center; }
             <div class="badges"><span class="badge viewing" hidden>表示中</span><span class="badge">★★★</span><span class="badge">群馬</span><span class="badge">トラベルイン</span></div>
           </div>
         </div>
+        <div class="photos"><figure><img src="img/h_kusatsu_tin.jpg" alt="草津温泉ホテルヴィレッジ（トラベルイン）" loading="lazy"><figcaption>宿：草津温泉ホテルヴィレッジ</figcaption></figure><figure><img src="img/g_kusatsuonsen.jpg" alt="草津温泉スキー場" loading="lazy"><figcaption>ゲレンデ：草津温泉スキー場</figcaption></figure></div><p class="photo-credit">写真：トラベルインのツアーページより</p>
         <div class="price-row">
           <div class="price-big num"><span class="yen">¥</span>48,147</div>
           <div class="price-unit">1人あたり（新幹線・宿2食・リフト2日・現地交通）</div>
@@ -576,6 +589,7 @@ footer { font-size: 12px; color: var(--ink-2); text-align: center; }
             <div class="badges"><span class="badge viewing" hidden>表示中</span><span class="badge">★★☆</span><span class="badge">新潟</span><span class="badge">トラベルイン</span></div>
           </div>
         </div>
+        <div class="photos"><figure><img src="img/h_joe_hiromi.jpg" alt="プチハウスひろみ" loading="lazy"><figcaption>宿：プチハウスひろみ</figcaption></figure><figure><img src="img/g_jkokusai.jpg" alt="上越国際スキー場" loading="lazy"><figcaption>ゲレンデ：上越国際スキー場</figcaption></figure></div><p class="photo-credit">写真：トラベルインのツアーページより</p>
         <div class="price-row">
           <div class="price-big num"><span class="yen">¥</span>27,087</div>
           <div class="price-unit">1人あたり（新幹線・宿2食・リフト2日・現地交通）</div>
@@ -603,6 +617,7 @@ footer { font-size: 12px; color: var(--ink-2); text-align: center; }
             <div class="badges"><span class="badge viewing" hidden>表示中</span><span class="badge">★★☆</span><span class="badge">都民割の対象</span><span class="badge">福島</span><span class="badge">トラベルイン</span></div>
           </div>
         </div>
+        <div class="photos"><figure><img src="img/h_ina_mina.jpg" alt="レイクサイドホテルみなとや" loading="lazy"><figcaption>宿：レイクサイドホテルみなとや</figcaption></figure><figure><img src="img/g_inawashiro.jpg" alt="猪苗代スキー場" loading="lazy"><figcaption>ゲレンデ：猪苗代スキー場</figcaption></figure></div><p class="photo-credit">写真：トラベルインのツアーページより</p>
         <div class="price-row">
           <div class="price-big num"><span class="yen">¥</span>27,800</div>
           <div class="price-unit">1人あたり（新幹線・宿2食・リフト2日・現地交通）</div>
@@ -630,6 +645,7 @@ footer { font-size: 12px; color: var(--ink-2); text-align: center; }
             <div class="badges"><span class="badge viewing" hidden>表示中</span><span class="badge">★★☆</span><span class="badge fast">ゲレンデ目の前</span><span class="badge">新潟</span><span class="badge">トラベルイン</span></div>
           </div>
         </div>
+        <div class="photos"><figure><img src="img/h_ishi_urban.jpg" alt="アーバンヒル石打" loading="lazy"><figcaption>宿：アーバンヒル石打</figcaption></figure><figure><img src="img/g_ishiuchi.jpg" alt="石打丸山スキー場" loading="lazy"><figcaption>ゲレンデ：石打丸山スキー場</figcaption></figure></div><p class="photo-credit">写真：トラベルインのツアーページより</p>
         <div class="price-row">
           <div class="price-big num"><span class="yen">¥</span>30,100</div>
           <div class="price-unit">1人あたり（新幹線・宿2食・リフト2日・現地交通）</div>
@@ -657,6 +673,7 @@ footer { font-size: 12px; color: var(--ink-2); text-align: center; }
             <div class="badges"><span class="badge viewing" hidden>表示中</span><span class="badge">★★☆</span><span class="badge fast">ゲレンデ目の前</span><span class="badge">都民割の対象</span><span class="badge">福島</span><span class="badge">トラベルイン</span></div>
           </div>
         </div>
+        <div class="photos"><figure><img src="img/h_nekoma_mina.jpg" alt="LAKE SIDE HOTEL みなとや" loading="lazy"><figcaption>宿：LAKE SIDE HOTEL みなとや</figcaption></figure><figure><img src="img/g_nekoma.jpg" alt="星野リゾート ネコマ マウンテン" loading="lazy"><figcaption>ゲレンデ：星野リゾート ネコマ マウンテン</figcaption></figure></div><p class="photo-credit">写真：トラベルインのツアーページより</p>
         <div class="price-row">
           <div class="price-big num"><span class="yen">¥</span>30,900</div>
           <div class="price-unit">1人あたり（新幹線・宿2食・リフト2日・現地交通）</div>
@@ -684,6 +701,7 @@ footer { font-size: 12px; color: var(--ink-2); text-align: center; }
             <div class="badges"><span class="badge viewing" hidden>表示中</span><span class="badge">★★☆</span><span class="badge">長野</span><span class="badge">トラベルイン</span></div>
           </div>
         </div>
+        <div class="photos"><figure><img src="img/h_mada_eldia.jpg" alt="ホテルエルディア" loading="lazy"><figcaption>宿：ホテルエルディア</figcaption></figure><figure><img src="img/g_madarao.jpg" alt="斑尾高原スキー場" loading="lazy"><figcaption>ゲレンデ：斑尾高原スキー場</figcaption></figure></div><p class="photo-credit">写真：トラベルインのツアーページより</p>
         <div class="price-row">
           <div class="price-big num"><span class="yen">¥</span>37,100</div>
           <div class="price-unit">1人あたり（新幹線・宿2食・リフト2日・現地交通）</div>
@@ -711,6 +729,7 @@ footer { font-size: 12px; color: var(--ink-2); text-align: center; }
             <div class="badges"><span class="badge viewing" hidden>表示中</span><span class="badge">★★☆</span><span class="badge">2日券込み</span><span class="badge">レンタル込み</span><span class="badge">長野</span><span class="badge">オリオンツアー</span></div>
           </div>
         </div>
+        <div class="photos"><figure><img src="img/h_goryu_park.jpg" alt="白馬パークホテル（レンタル付）" loading="lazy"><figcaption>宿：白馬パークホテル</figcaption></figure><figure><img src="img/g_goryu47.jpg" alt="エイブル白馬五竜＆Hakuba47" loading="lazy"><figcaption>ゲレンデ：エイブル白馬五竜＆Hakuba47</figcaption></figure></div><p class="photo-credit">写真：トラベルインのツアーページより</p>
         <div class="price-row">
           <div class="price-big num"><span class="yen">¥</span>41,367</div>
           <div class="price-unit">1人あたり（新幹線・宿2食・リフト2日・現地交通）</div>
@@ -738,6 +757,7 @@ footer { font-size: 12px; color: var(--ink-2); text-align: center; }
             <div class="badges"><span class="badge viewing" hidden>表示中</span><span class="badge">★★☆</span><span class="badge">新潟</span><span class="badge">ビッグホリデー</span></div>
           </div>
         </div>
+        <div class="photos"><figure class="nophoto"><a href="https://dpf.bigs.jp/tour/tourDetail?tourId=S59164C11301" target="_blank" rel="noopener">宿の写真はビッグホリデーのページで見られます ↗</a></figure><figure><img src="img/g_naeba.jpg" alt="苗場スキー場（かぐら共通）" loading="lazy"><figcaption>ゲレンデ：苗場スキー場</figcaption></figure></div><p class="photo-credit">写真：トラベルインのツアーページより</p>
         <div class="price-row">
           <div class="price-big num"><span class="yen">¥</span>41,467<small>＋2日目リフト</small></div>
           <div class="price-unit">1人あたり（新幹線・宿2食・リフト2日・現地交通）</div>
@@ -765,6 +785,7 @@ footer { font-size: 12px; color: var(--ink-2); text-align: center; }
             <div class="badges"><span class="badge viewing" hidden>表示中</span><span class="badge">★★☆</span><span class="badge fast">ゲレンデ目の前</span><span class="badge">長野</span><span class="badge">トラベルイン</span></div>
           </div>
         </div>
+        <div class="photos"><figure><img src="img/h_iwatake_keyaki.jpg" alt="ホテル幸福の森 けやきの樹" loading="lazy"><figcaption>宿：ホテル幸福の森 けやきの樹</figcaption></figure><figure><img src="img/g_iwatake.jpg" alt="白馬岩岳スノーフィールド" loading="lazy"><figcaption>ゲレンデ：白馬岩岳スノーフィールド</figcaption></figure></div><p class="photo-credit">写真：トラベルインのツアーページより</p>
         <div class="price-row">
           <div class="price-big num"><span class="yen">¥</span>42,067</div>
           <div class="price-unit">1人あたり（新幹線・宿2食・リフト2日・現地交通）</div>
@@ -792,6 +813,7 @@ footer { font-size: 12px; color: var(--ink-2); text-align: center; }
             <div class="badges"><span class="badge viewing" hidden>表示中</span><span class="badge">★★☆</span><span class="badge">長野</span><span class="badge">トラベルイン</span></div>
           </div>
         </div>
+        <div class="photos"><figure><img src="img/h_goryu_keyaki.jpg" alt="ホテル幸福の森 けやきの樹" loading="lazy"><figcaption>宿：ホテル幸福の森 けやきの樹</figcaption></figure><figure><img src="img/g_goryu47.jpg" alt="エイブル白馬五竜＆Hakuba47" loading="lazy"><figcaption>ゲレンデ：エイブル白馬五竜＆Hakuba47</figcaption></figure></div><p class="photo-credit">写真：トラベルインのツアーページより</p>
         <div class="price-row">
           <div class="price-big num"><span class="yen">¥</span>42,300</div>
           <div class="price-unit">1人あたり（新幹線・宿2食・リフト2日・現地交通）</div>
@@ -819,6 +841,7 @@ footer { font-size: 12px; color: var(--ink-2); text-align: center; }
             <div class="badges"><span class="badge viewing" hidden>表示中</span><span class="badge">★★☆</span><span class="badge">長野</span><span class="badge">トラベルイン</span></div>
           </div>
         </div>
+        <div class="photos"><figure><img src="img/h_shiga_high.jpg" alt="志賀ハイランドホテル" loading="lazy"><figcaption>宿：志賀ハイランドホテル</figcaption></figure><figure><img src="img/g_shigakogen.jpg" alt="志賀高原（中央エリア）" loading="lazy"><figcaption>ゲレンデ：志賀高原</figcaption></figure></div><p class="photo-credit">写真：トラベルインのツアーページより</p>
         <div class="price-row">
           <div class="price-big num"><span class="yen">¥</span>44,133</div>
           <div class="price-unit">1人あたり（新幹線・宿2食・リフト2日・現地交通）</div>
@@ -846,6 +869,7 @@ footer { font-size: 12px; color: var(--ink-2); text-align: center; }
             <div class="badges"><span class="badge viewing" hidden>表示中</span><span class="badge">★★☆</span><span class="badge fast">ゲレンデ目の前</span><span class="badge">長野</span><span class="badge">トラベルイン</span></div>
           </div>
         </div>
+        <div class="photos"><figure><img src="img/h_goryu_oak.jpg" alt="ホテルオークフォレスト" loading="lazy"><figcaption>宿：ホテルオークフォレスト</figcaption></figure><figure><img src="img/g_goryu47.jpg" alt="エイブル白馬五竜＆Hakuba47" loading="lazy"><figcaption>ゲレンデ：エイブル白馬五竜＆Hakuba47</figcaption></figure></div><p class="photo-credit">写真：トラベルインのツアーページより</p>
         <div class="price-row">
           <div class="price-big num"><span class="yen">¥</span>45,833</div>
           <div class="price-unit">1人あたり（新幹線・宿2食・リフト2日・現地交通）</div>
@@ -873,6 +897,7 @@ footer { font-size: 12px; color: var(--ink-2); text-align: center; }
             <div class="badges"><span class="badge viewing" hidden>表示中</span><span class="badge cheap">最安</span><span class="badge">★☆☆</span><span class="badge">新潟</span><span class="badge">トラベルイン</span></div>
           </div>
         </div>
+        <div class="photos"><figure><img src="img/h_naka_maruki.jpg" alt="丸喜屋旅館" loading="lazy"><figcaption>宿：丸喜屋旅館</figcaption></figure></div><p class="photo-credit">写真：トラベルインのツアーページより</p>
         <div class="price-row">
           <div class="price-big num"><span class="yen">¥</span>25,933</div>
           <div class="price-unit">1人あたり（新幹線・宿2食・リフト2日・現地交通）</div>
@@ -900,6 +925,7 @@ footer { font-size: 12px; color: var(--ink-2); text-align: center; }
             <div class="badges"><span class="badge viewing" hidden>表示中</span><span class="badge">★☆☆</span><span class="badge">2日券込み</span><span class="badge">レンタル込み</span><span class="badge">新潟</span><span class="badge">オリオンツアー</span></div>
           </div>
         </div>
+        <div class="photos"><figure><img src="img/h_joe_familia.jpg" alt="ロッヂファミリア（レンタル付）" loading="lazy"><figcaption>宿：ロッヂファミリア</figcaption></figure><figure><img src="img/g_jkokusai.jpg" alt="上越国際スキー場" loading="lazy"><figcaption>ゲレンデ：上越国際スキー場</figcaption></figure></div><p class="photo-credit">写真：オリオンツアー・トラベルインのツアーページより</p>
         <div class="price-row">
           <div class="price-big num"><span class="yen">¥</span>27,387</div>
           <div class="price-unit">1人あたり（新幹線・宿2食・リフト2日・現地交通）</div>
@@ -927,6 +953,7 @@ footer { font-size: 12px; color: var(--ink-2); text-align: center; }
             <div class="badges"><span class="badge viewing" hidden>表示中</span><span class="badge">★☆☆</span><span class="badge fast">ゲレンデ目の前</span><span class="badge">長野</span><span class="badge">トラベルイン</span></div>
           </div>
         </div>
+        <div class="photos"><figure><img src="img/h_suga_shiro.jpg" alt="ホテル城山館" loading="lazy"><figcaption>宿：ホテル城山館</figcaption></figure><figure><img src="img/g_sugadaira.jpg" alt="菅平高原スノーリゾート" loading="lazy"><figcaption>ゲレンデ：菅平高原スノーリゾート</figcaption></figure></div><p class="photo-credit">写真：トラベルインのツアーページより</p>
         <div class="price-row">
           <div class="price-big num"><span class="yen">¥</span>28,300</div>
           <div class="price-unit">1人あたり（新幹線・宿2食・リフト2日・現地交通）</div>
@@ -954,6 +981,7 @@ footer { font-size: 12px; color: var(--ink-2); text-align: center; }
             <div class="badges"><span class="badge viewing" hidden>表示中</span><span class="badge">★☆☆</span><span class="badge fast">ゲレンデ目の前</span><span class="badge">長野</span><span class="badge">トラベルイン</span></div>
           </div>
         </div>
+        <div class="photos"><figure><img src="img/h_togari_megumi.jpg" alt="ロッヂめぐみ" loading="lazy"><figcaption>宿：ロッヂめぐみ</figcaption></figure><figure><img src="img/g_togari.jpg" alt="戸狩温泉スキー場" loading="lazy"><figcaption>ゲレンデ：戸狩温泉スキー場</figcaption></figure></div><p class="photo-credit">写真：トラベルインのツアーページより</p>
         <div class="price-row">
           <div class="price-big num"><span class="yen">¥</span>29,067</div>
           <div class="price-unit">1人あたり（新幹線・宿2食・リフト2日・現地交通）</div>
@@ -981,6 +1009,7 @@ footer { font-size: 12px; color: var(--ink-2); text-align: center; }
             <div class="badges"><span class="badge viewing" hidden>表示中</span><span class="badge">★☆☆</span><span class="badge fast">ゲレンデ目の前</span><span class="badge">新潟</span><span class="badge">トラベルイン</span></div>
           </div>
         </div>
+        <div class="photos"><figure><img src="img/h_joe_gojo.jpg" alt="護城館" loading="lazy"><figcaption>宿：護城館</figcaption></figure><figure><img src="img/g_jkokusai.jpg" alt="上越国際スキー場" loading="lazy"><figcaption>ゲレンデ：上越国際スキー場</figcaption></figure></div><p class="photo-credit">写真：トラベルインのツアーページより</p>
         <div class="price-row">
           <div class="price-big num"><span class="yen">¥</span>29,687</div>
           <div class="price-unit">1人あたり（新幹線・宿2食・リフト2日・現地交通）</div>
@@ -1008,6 +1037,7 @@ footer { font-size: 12px; color: var(--ink-2); text-align: center; }
             <div class="badges"><span class="badge viewing" hidden>表示中</span><span class="badge">★☆☆</span><span class="badge">新潟</span><span class="badge">トラベルイン</span></div>
           </div>
         </div>
+        <div class="photos"><figure><img src="img/h_ishi_sky.jpg" alt="スカイランド" loading="lazy"><figcaption>宿：スカイランド</figcaption></figure><figure><img src="img/g_ishiuchi.jpg" alt="石打丸山スキー場" loading="lazy"><figcaption>ゲレンデ：石打丸山スキー場</figcaption></figure></div><p class="photo-credit">写真：トラベルインのツアーページより</p>
         <div class="price-row">
           <div class="price-big num"><span class="yen">¥</span>30,000</div>
           <div class="price-unit">1人あたり（新幹線・宿2食・リフト2日・現地交通）</div>
@@ -1035,6 +1065,7 @@ footer { font-size: 12px; color: var(--ink-2); text-align: center; }
             <div class="badges"><span class="badge viewing" hidden>表示中</span><span class="badge">★☆☆</span><span class="badge fast">ゲレンデ目の前</span><span class="badge">都民割の対象</span><span class="badge">福島</span><span class="badge">トラベルイン</span></div>
           </div>
         </div>
+        <div class="photos"><figure><img src="img/h_ina_bonari.jpg" alt="磐梯名湯リゾート ボナリの森" loading="lazy"><figcaption>宿：磐梯名湯リゾート ボナリの森</figcaption></figure><figure><img src="img/g_inawashiro.jpg" alt="猪苗代スキー場" loading="lazy"><figcaption>ゲレンデ：猪苗代スキー場</figcaption></figure></div><p class="photo-credit">写真：トラベルインのツアーページより</p>
         <div class="price-row">
           <div class="price-big num"><span class="yen">¥</span>31,500</div>
           <div class="price-unit">1人あたり（新幹線・宿2食・リフト2日・現地交通）</div>
@@ -1062,6 +1093,7 @@ footer { font-size: 12px; color: var(--ink-2); text-align: center; }
             <div class="badges"><span class="badge viewing" hidden>表示中</span><span class="badge">★☆☆</span><span class="badge">新潟</span><span class="badge">トラベルイン</span></div>
           </div>
         </div>
+        <div class="photos"><figure><img src="img/h_maiko_gorin.jpg" alt="五倫荘" loading="lazy"><figcaption>宿：五倫荘</figcaption></figure><figure><img src="img/g_maiko.jpg" alt="舞子スノーリゾート" loading="lazy"><figcaption>ゲレンデ：舞子スノーリゾート</figcaption></figure></div><p class="photo-credit">写真：トラベルインのツアーページより</p>
         <div class="price-row">
           <div class="price-big num"><span class="yen">¥</span>32,367</div>
           <div class="price-unit">1人あたり（新幹線・宿2食・リフト2日・現地交通）</div>
@@ -1089,6 +1121,7 @@ footer { font-size: 12px; color: var(--ink-2); text-align: center; }
             <div class="badges"><span class="badge viewing" hidden>表示中</span><span class="badge">★☆☆</span><span class="badge fast">ゲレンデ目の前</span><span class="badge">長野</span><span class="badge">トラベルイン</span></div>
           </div>
         </div>
+        <div class="photos"><figure><img src="img/h_ryuo_hotel.jpg" alt="ホテル竜王" loading="lazy"><figcaption>宿：ホテル竜王</figcaption></figure><figure><img src="img/g_ryuoo.jpg" alt="竜王スキーパーク" loading="lazy"><figcaption>ゲレンデ：竜王スキーパーク</figcaption></figure></div><p class="photo-credit">写真：トラベルインのツアーページより</p>
         <div class="price-row">
           <div class="price-big num"><span class="yen">¥</span>32,953</div>
           <div class="price-unit">1人あたり（新幹線・宿2食・リフト2日・現地交通）</div>
@@ -1116,6 +1149,7 @@ footer { font-size: 12px; color: var(--ink-2); text-align: center; }
             <div class="badges"><span class="badge viewing" hidden>表示中</span><span class="badge">★☆☆</span><span class="badge">2日券込み</span><span class="badge">レンタル込み</span><span class="badge">長野</span><span class="badge">オリオンツアー</span></div>
           </div>
         </div>
+        <div class="photos"><figure><img src="img/h_nozawa_fukumoto.jpg" alt="ロッジ福本（レンタル付）" loading="lazy"><figcaption>宿：ロッジ福本</figcaption></figure><figure><img src="img/g_nozawa.jpg" alt="野沢温泉スキー場" loading="lazy"><figcaption>ゲレンデ：野沢温泉スキー場</figcaption></figure></div><p class="photo-credit">写真：オリオンツアー・トラベルインのツアーページより</p>
         <div class="price-row">
           <div class="price-big num"><span class="yen">¥</span>37,300</div>
           <div class="price-unit">1人あたり（新幹線・宿2食・リフト2日・現地交通）</div>
@@ -1143,6 +1177,7 @@ footer { font-size: 12px; color: var(--ink-2); text-align: center; }
             <div class="badges"><span class="badge viewing" hidden>表示中</span><span class="badge">★☆☆</span><span class="badge">新潟</span><span class="badge">トラベルイン</span></div>
           </div>
         </div>
+        <div class="photos"><figure><img src="img/h_naeba_pres.jpg" alt="プレジデントホテル別館" loading="lazy"><figcaption>宿：プレジデントホテル別館</figcaption></figure><figure><img src="img/g_naeba.jpg" alt="苗場スキー場（かぐら共通）" loading="lazy"><figcaption>ゲレンデ：苗場スキー場</figcaption></figure></div><p class="photo-credit">写真：トラベルインのツアーページより</p>
         <div class="price-row">
           <div class="price-big num"><span class="yen">¥</span>38,900</div>
           <div class="price-unit">1人あたり（新幹線・宿2食・リフト2日・現地交通）</div>
@@ -1170,6 +1205,7 @@ footer { font-size: 12px; color: var(--ink-2); text-align: center; }
             <div class="badges"><span class="badge viewing" hidden>表示中</span><span class="badge">★☆☆</span><span class="badge">長野</span><span class="badge">トラベルイン</span></div>
           </div>
         </div>
+        <div class="photos"><figure><img src="img/h_tsuga_meri.jpg" alt="ホテルメリベル栂池" loading="lazy"><figcaption>宿：ホテルメリベル栂池</figcaption></figure><figure><img src="img/g_tsugaike.jpg" alt="栂池高原（つがいけマウンテンリゾート）" loading="lazy"><figcaption>ゲレンデ：栂池高原</figcaption></figure></div><p class="photo-credit">写真：トラベルインのツアーページより</p>
         <div class="price-row">
           <div class="price-big num"><span class="yen">¥</span>43,767</div>
           <div class="price-unit">1人あたり（新幹線・宿2食・リフト2日・現地交通）</div>

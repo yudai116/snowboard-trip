@@ -96,6 +96,19 @@ def info(c):
     lis = "".join(f'<tr><td>{k}</td><td>{v if "<br>" in v else E(v)}</td></tr>' for k, v in items)
     return f'<table class="breakdown info">{lis}</table>'
 
+PHOTOS = json.load(open(os.path.join(S, "photos.json"), encoding="utf-8"))
+def photos(c):
+    p = PHOTOS.get(c["id"], {}); figs = []
+    if p.get("hotel"):
+        figs.append(f'<figure><img src="img/{p["hotel"]}.jpg" alt="{E(c["hotel"])}" loading="lazy"><figcaption>宿：{E(c["hotel"].split("（")[0])}</figcaption></figure>')
+    else:
+        figs.append(f'<figure class="nophoto"><a href="{E(c["url"])}" target="_blank" rel="noopener">宿の写真は{E(c["co"])}のページで見られます ↗</a></figure>')
+    if p.get("gel"):
+        figs.append(f'<figure><img src="img/{p["gel"]}.jpg" alt="{E(c["resort"])}" loading="lazy"><figcaption>ゲレンデ：{E(c["resort"].split("（")[0])}</figcaption></figure>')
+    credits = sorted({x for x in [p.get("hcredit"), "トラベルイン" if p.get("gel") else None] if x})
+    cr = f'<p class="photo-credit">写真：{"・".join(credits)}のツアーページより</p>' if credits else ""
+    return f'<div class="photos">{"".join(figs)}</div>{cr}'
+
 AVAIL = {"TIN": "4名1室・2名1室とも「〇」（空きあり。何室かは出ない）",
          "BH": "4名1室・2名1室とも在庫あり（表示上限9）。1予約9名まで、部屋タイプが違うと別予約",
          "ORION": "在庫表示「☆」（意味は未確認）。リクエスト予約で、成立は申込後の回答待ち"}
@@ -113,6 +126,7 @@ def card(c):
             <div class="badges"><span class="badge viewing"{"" if sel else " hidden"}>表示中</span>{badges(c)}</div>
           </div>
         </div>
+        {photos(c)}
         <div class="price-row">
           <div class="price-big num"><span class="yen">¥</span>{c["pp"]:,}{"<small>＋2日目リフト</small>" if c["incomplete"] else ""}</div>
           <div class="price-unit">1人あたり（新幹線・宿2食・リフト2日・現地交通）</div>
@@ -202,6 +216,12 @@ def others():
 EXTRA_CSS = """
 <style>
 [hidden] { display: none !important; }
+.photos { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 8px; margin: 0; }
+.photos figure { margin: 0; min-width: 0; }
+.photos img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; background: var(--surface-2, var(--bg)); }
+.photos figcaption { font-size: 13px; color: var(--ink-2); margin-top: 4px; line-height: 1.35; }
+.photos .nophoto { display: flex; align-items: center; justify-content: center; aspect-ratio: 3 / 2; border-radius: 10px; border: 1px dashed var(--line, var(--ink-2)); padding: 8px; text-align: center; font-size: 13px; }
+.photo-credit { font-size: 13px; color: var(--ink-2); margin: -6px 0 0; }
 .breakdown.info td:first-child { white-space: nowrap; color: var(--ink-2); font-size: 13px; width: 6.5em; vertical-align: top; }
 .breakdown.info td:last-child { text-align: left; white-space: normal; font-family: var(--font-body); font-size: 14px; }
 .breakdown.purpose td:last-child { white-space: normal; text-align: right; }
@@ -270,7 +290,7 @@ def build():
   <footer>料金・空きは 2026/12/12 時点。予約前に各サイトで確認してください。</footer>
 </div>
 {SCRIPT}'''
-    open(os.path.join(S, "index.html"), "w", encoding="utf-8").write("<!DOCTYPE html>\n<html lang=\"ja\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"claude:search\" content=\"新幹線で行く1泊2日のスノーボード旅行ツアーの比較ページ。6人分の1人あたり総額を横棒と候補カードで比べ、エリア（新潟・長野・福島・群馬）で絞り込める。各候補に料金の内訳、口コミ、日程、キャンセル料、予約先のリンクがある。スキーツアー比較・旅行プラン表。\">\n" + body + "\n</html>\n")
+    open(os.path.join(S, "index.html"), "w", encoding="utf-8").write("<!DOCTYPE html>\n<html lang=\"ja\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"claude:search\" content=\"新幹線で行く1泊2日のスノーボード旅行ツアーの比較ページ。6人分の1人あたり総額を横棒と候補カードで比べ、エリア（新潟・長野・福島・群馬）で絞り込める。各候補に宿とゲレンデの写真、料金の内訳、口コミ、日程、キャンセル料、予約先のリンクがある。スキーツアー比較・旅行プラン表。\">\n" + body + "\n</html>\n")
     print("ok", len(C), "cards")
 
 if __name__ == "__main__":

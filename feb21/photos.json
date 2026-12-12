@@ -1,0 +1,212 @@
+{
+"ishi_urban": {
+"hotel": "h_ishi_urban",
+"hsrc": "https://www.travel-inn.co.jp/ski/images/hotel/00879.jpg",
+"hcredit": "トラベルイン",
+"gel": "g_ishiuchi",
+"gsrc": "https://www.travel-inn.co.jp/ski/wp-content/uploads/2020/11/niigata_ishiuchi_1-14.jpg"
+},
+"ishi_sky": {
+"hotel": "h_ishi_sky",
+"hsrc": "https://www.travel-inn.co.jp/ski/images/hotel/00918.jpg",
+"hcredit": "トラベルイン",
+"gel": "g_ishiuchi",
+"gsrc": "https://www.travel-inn.co.jp/ski/wp-content/uploads/2020/11/niigata_ishiuchi_1-14.jpg"
+},
+"joe_hiromi": {
+"hotel": "h_joe_hiromi",
+"hsrc": "https://www.travel-inn.co.jp/ski/images/hotel/00851.jpg",
+"hcredit": "トラベルイン",
+"gel": "g_jkokusai",
+"gsrc": "https://www.travel-inn.co.jp/ski/wp-content/uploads/2020/11/niigata_jkokusai_1-12-1.jpg"
+},
+"joe_gojo": {
+"hotel": "h_joe_gojo",
+"hsrc": "https://www.travel-inn.co.jp/ski/images/hotel/00844.jpg",
+"hcredit": "トラベルイン",
+"gel": "g_jkokusai",
+"gsrc": "https://www.travel-inn.co.jp/ski/wp-content/uploads/2020/11/niigata_jkokusai_1-12-1.jpg"
+},
+"joe_familia": {
+"hotel": "h_joe_familia",
+"hsrc": "https://gazou.orion-tour.co.jp/Honban/Content/images/Item/tour/207/0003/700041/sh_shg1.jpg",
+"hcredit": "オリオンツアー",
+"gel": "g_jkokusai",
+"gsrc": "https://www.travel-inn.co.jp/ski/wp-content/uploads/2020/11/niigata_jkokusai_1-12-1.jpg"
+},
+"joe_gp": {
+"hotel": "h_joe_gp",
+"hsrc": "https://www.travel-inn.co.jp/ski/images/hotel/00842.jpg",
+"hcredit": "トラベルイン",
+"gel": "g_jkokusai",
+"gsrc": "https://www.travel-inn.co.jp/ski/wp-content/uploads/2020/11/niigata_jkokusai_1-12-1.jpg"
+},
+"maiko_gorin": {
+"hotel": "h_maiko_gorin",
+"hsrc": "https://www.travel-inn.co.jp/ski/images/hotel/00912.jpg",
+"hcredit": "トラベルイン",
+"gel": "g_maiko",
+"gsrc": "https://www.travel-inn.co.jp/ski/wp-content/uploads/2026/09/maiko_1.jpg"
+},
+"naka_maruki": {
+"hotel": "h_naka_maruki",
+"hsrc": "https://www.travel-inn.co.jp/ski/images/hotel/00953.jpg",
+"hcredit": "トラベルイン",
+"gel": null,
+"gsrc": null
+},
+"naeba_pres": {
+"hotel": "h_naeba_pres",
+"hsrc": "https://www.travel-inn.co.jp/ski/images/hotel/00810.jpg",
+"hcredit": "トラベルイン",
+"gel": "g_naeba",
+"gsrc": "https://www.travel-inn.co.jp/ski/wp-content/uploads/2020/11/niigata_naeba_1-14.jpg"
+},
+"naeba_springs": {
+"hotel": null,
+"hsrc": null,
+"hcredit": null,
+"gel": "g_naeba",
+"gsrc": "https://www.travel-inn.co.jp/ski/wp-content/uploads/2020/11/niigata_naeba_1-14.jpg"
+},
+"goryu_keyaki": {
+"hotel": "h_goryu_keyaki",
+"hsrc": "https://www.travel-inn.co.jp/ski/images/hotel/00672.jpg",
+"hcredit": "トラベルイン",
+"gel": "g_goryu47",
+"gsrc": "https://www.travel-inn.co.jp/ski/wp-content/uploads/2020/11/nagano_goryu47_1-16.jpg"
+},
+"goryu_kanoya": {
+"hotel": "h_goryu_kanoya",
+"hsrc": "https://www.travel-inn.co.jp/ski/images/hotel/00772.jpg",
+"hcredit": "トラベルイン",
+"gel": "g_goryu47",
+"gsrc": "https://www.travel-inn.co.jp/ski/wp-content/uploads/2020/11/nagano_goryu47_1-16.jpg"
+},
+"goryu_oak": {
+"hotel": "h_goryu_oak",
+"hsrc": "https://www.travel-inn.co.jp/ski/images/hotel/00733.jpg",
+"hcredit": "トラベルイン",
+"gel": "g_goryu47",
+"gsrc": "https://www.travel-inn.co.jp/ski/wp-content/uploads/2020/11/nagano_goryu47_1-16.jpg"
+},
+"goryu_park": {
+"hotel": "h_goryu_park",
+"hsrc": "https://www.travel-inn.co.jp/ski/images/hotel/02032.jpg",
+"hcredit": "トラベルイン",
+"gel": "g_goryu47",
+"gsrc": "https://www.travel-inn.co.jp/ski/wp-content/uploads/2020/11/nagano_goryu47_1-16.jpg"
+},
+"iwatake_keyaki": {
+"hotel": "h_iwatake_keyaki",
+"hsrc": "https://www.travel-inn.co.jp/ski/images/hotel/00672.jpg",
+"hcredit": "トラベルイン",
+"gel": "g_iwatake",
+"gsrc": "https://www.travel-inn.co.jp/ski/wp-content/uploads/2026/11/iwatake_1.jpg"
+},
+"tsuga_meri": {
+"hotel": "h_tsuga_meri",
+"hsrc": "https://www.travel-inn.co.jp/ski/images/hotel/00597.jpg",
+"hcredit": "トラベルイン",
+"gel": "g_tsugaike",
+"gsrc": "https://www.travel-inn.co.jp/ski/wp-content/uploads/2020/11/tsugaike_course_1.jpg"
+},
+"shiga_high": {
+"hotel": "h_shiga_high",
+"hsrc": "https://www.travel-inn.co.jp/ski/images/hotel/00177.jpg",
+"hcredit": "トラベルイン",
+"gel": "g_shigakogen",
+"gsrc": "https://www.travel-inn.co.jp/ski/wp-content/uploads/2020/11/nagano_shigakogen_1-18.jpg"
+},
+"ryuo_hotel": {
+"hotel": "h_ryuo_hotel",
+"hsrc": "https://www.travel-inn.co.jp/ski/images/hotel/00198.jpg",
+"hcredit": "トラベルイン",
+"gel": "g_ryuoo",
+"gsrc": "https://www.travel-inn.co.jp/ski/wp-content/uploads/2020/11/ryuoo-2.jpg"
+},
+"suga_shiro": {
+"hotel": "h_suga_shiro",
+"hsrc": "https://www.travel-inn.co.jp/ski/images/hotel/00995.jpg",
+"hcredit": "トラベルイン",
+"gel": "g_sugadaira",
+"gsrc": "https://www.travel-inn.co.jp/ski/wp-content/uploads/2020/11/nagano_sugadaira_1-18.jpg"
+},
+"togari_megumi": {
+"hotel": "h_togari_megumi",
+"hsrc": "https://www.travel-inn.co.jp/ski/images/hotel/00482.jpg",
+"hcredit": "トラベルイン",
+"gel": "g_togari",
+"gsrc": "https://www.travel-inn.co.jp/ski/wp-content/uploads/2020/11/togari_11.jpg"
+},
+"mada_eldia": {
+"hotel": "h_mada_eldia",
+"hsrc": "https://www.travel-inn.co.jp/ski/images/hotel/00443.jpg",
+"hcredit": "トラベルイン",
+"gel": "g_madarao",
+"gsrc": "https://www.travel-inn.co.jp/ski/wp-content/uploads/2020/11/nagano_madarao_1-17.jpg"
+},
+"nozawa_fukumoto": {
+"hotel": "h_nozawa_fukumoto",
+"hsrc": "https://gazou.orion-tour.co.jp/Honban/Content/images/Item/tour/207/0034/700151/sh_shg1.jpg",
+"hcredit": "オリオンツアー",
+"gel": "g_nozawa",
+"gsrc": "https://www.travel-inn.co.jp/ski/wp-content/uploads/2020/11/nagano_nozawa_1-17.jpg"
+},
+"nekoma_mina": {
+"hotel": "h_nekoma_mina",
+"hsrc": "https://www.travel-inn.co.jp/ski/images/hotel/00325.jpg",
+"hcredit": "トラベルイン",
+"gel": "g_nekoma",
+"gsrc": "https://www.travel-inn.co.jp/ski/wp-content/uploads/2022/12/nekoma.jpg"
+},
+"ina_mina": {
+"hotel": "h_ina_mina",
+"hsrc": "https://www.travel-inn.co.jp/ski/images/hotel/00325.jpg",
+"hcredit": "トラベルイン",
+"gel": "g_inawashiro",
+"gsrc": "https://www.travel-inn.co.jp/ski/wp-content/uploads/2020/11/fukushima_inawashiro_1-9.jpg"
+},
+"ina_bonari": {
+"hotel": "h_ina_bonari",
+"hsrc": "https://www.travel-inn.co.jp/ski/images/hotel/04548.jpg",
+"hcredit": "トラベルイン",
+"gel": "g_inawashiro",
+"gsrc": "https://www.travel-inn.co.jp/ski/wp-content/uploads/2020/11/fukushima_inawashiro_1-9.jpg"
+},
+"ina_listel": {
+"hotel": "h_ina_listel",
+"hsrc": "https://www.travel-inn.co.jp/ski/images/hotel/00327.jpg",
+"hcredit": "トラベルイン",
+"gel": "g_inawashiro",
+"gsrc": "https://www.travel-inn.co.jp/ski/wp-content/uploads/2020/11/fukushima_inawashiro_1-9.jpg"
+},
+"deco_mercure": {
+"hotel": "h_deco_mercure",
+"hsrc": "https://www.travel-inn.co.jp/ski/images/hotel/00338.jpg",
+"hcredit": "トラベルイン",
+"gel": "g_grandeco",
+"gsrc": "https://www.travel-inn.co.jp/ski/wp-content/uploads/2020/11/fukushima_grandeco_1-9.jpg"
+},
+"kusatsu_tin": {
+"hotel": "h_kusatsu_tin",
+"hsrc": "https://www.travel-inn.co.jp/ski/images/hotel/03857-1.jpg",
+"hcredit": "トラベルイン",
+"gel": "g_kusatsuonsen",
+"gsrc": "https://www.travel-inn.co.jp/ski/wp-content/uploads/2024/02/kusatsuonsen_01.jpg"
+},
+"kusatsu_bh": {
+"hotel": "h_kusatsu_bh",
+"hsrc": "https://www.travel-inn.co.jp/ski/images/hotel/03857-1.jpg",
+"hcredit": "トラベルイン",
+"gel": "g_kusatsuonsen",
+"gsrc": "https://www.travel-inn.co.jp/ski/wp-content/uploads/2024/02/kusatsuonsen_01.jpg"
+},
+"manza_bh": {
+"hotel": "h_manza_bh",
+"hsrc": "https://www.travel-inn.co.jp/ski/images/hotel/01034.jpg",
+"hcredit": "トラベルイン",
+"gel": "g_manza",
+"gsrc": "https://www.travel-inn.co.jp/ski/wp-content/uploads/2020/11/gunma_manza_1-9.jpg"
+}
+}

@@ -1,0 +1,705 @@
+<title>スノボ旅行 湯沢 12/20</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: 1列のスマホ幅（最大480px）。交通手段の切り替え → 結論 → 候補カード → 選んだプランの日程・車・キャンセル料 → 詳細。
+   色：夜明け前の雪山の紺＋氷の青。アクセントはリフト鉄塔のオレンジ。
+   コースの難易度色（初級=緑・中級=赤・上級=黒）をレベル表示に使う。 */
+:root {
+  --bg: #eef3f8;
+  --surface: #ffffff;
+  --surface-2: #e3ebf3;
+  --ink: #0f2233;
+  --ink-2: #4a5d70;
+  --line: #cfdae5;
+  --night: #12304d;
+  --night-2: #1d4a73;
+  --night-ink: #ffffff;
+  --ice: #2f7fc1;
+  --ice-soft: #dcecf9;
+  --accent: #e8590c;
+  --accent-ink: #ffffff;
+  --accent-soft: #fde8db;
+  --good: #1f8a4c;
+  --good-soft: #def3e6;
+  --warn: #b25b00;
+  --warn-soft: #fbecd6;
+  --bad: #c62828;
+  --bad-soft: #fbe1e1;
+  --run-green: #1f8a4c;
+  --run-red: #d32f2f;
+  --run-black: #1b1b1b;
+  --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+  --font-num: "Barlow Condensed", "Zen Kaku Gothic New", "Arial Narrow", sans-serif;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(15,34,51,.06), 0 4px 14px rgba(15,34,51,.07);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1622; --surface: #13212f; --surface-2: #1a2b3c; --ink: #e8f0f7; --ink-2: #9fb2c4;
+    --line: #26394c; --night: #0f2a44; --night-2: #18406a; --night-ink: #ffffff; --ice: #6cb4ee; --ice-soft: #16324a;
+    --accent: #ff7a33; --accent-ink: #1a0d04; --accent-soft: #3a2010;
+    --good: #4cc47f; --good-soft: #12301f; --warn: #f0a24a; --warn-soft: #33240f;
+    --bad: #ff6b6b; --bad-soft: #3a1717; --run-green: #4cc47f; --run-red: #ff6b6b; --run-black: #e8f0f7;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 14px rgba(0,0,0,.25);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b1622; --surface: #13212f; --surface-2: #1a2b3c; --ink: #e8f0f7; --ink-2: #9fb2c4;
+  --line: #26394c; --night: #0f2a44; --night-2: #18406a; --night-ink: #ffffff; --ice: #6cb4ee; --ice-soft: #16324a;
+  --accent: #ff7a33; --accent-ink: #1a0d04; --accent-soft: #3a2010;
+  --good: #4cc47f; --good-soft: #12301f; --warn: #f0a24a; --warn-soft: #33240f;
+  --bad: #ff6b6b; --bad-soft: #3a1717; --run-green: #4cc47f; --run-red: #ff6b6b; --run-black: #e8f0f7;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 14px rgba(0,0,0,.25);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.65;
+  -webkit-text-size-adjust: 100%;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap {
+  max-width: 480px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 48px;
+  display: flex; flex-direction: column; gap: 28px;
+}
+h1, h2, h3 { text-wrap: balance; margin: 0; line-height: 1.3; }
+h2 { font-size: 20px; font-weight: 900; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+h2 small { font-size: 13px; font-weight: 500; color: var(--ink-2); }
+p { margin: 0; }
+a { color: var(--ice); }
+button { font: inherit; color: inherit; }
+.num { font-family: var(--font-num); font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+.muted { color: var(--ink-2); font-size: 14px; }
+section { display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 64px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+/* ヘッダー：夜の雪山の帯 */
+.hero-band {
+  background: linear-gradient(170deg, var(--night) 0%, var(--night-2) 100%);
+  color: var(--night-ink);
+  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 22px 60px;
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.hero-band svg.ridge { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 44px; }
+.hero-band .ridge path { fill: var(--bg); }
+.eyebrow { font-size: 12px; letter-spacing: .12em; font-weight: 700; opacity: .8; }
+.hero-band h1 { font-size: 26px; font-weight: 900; margin-top: 4px; }
+.trip-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.trip-meta span { background: rgba(255,255,255,.14); border-radius: 999px; padding: 3px 10px; font-size: 13px; }
+.sample-flag { display: inline-block; background: var(--accent); color: #fff; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 4px; margin-left: 6px; vertical-align: middle; }
+
+/* 交通手段の切り替え */
+.mode-label { font-size: 12px; font-weight: 700; letter-spacing: .08em; opacity: .85; }
+.modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: rgba(255,255,255,.12); border-radius: 12px; padding: 4px; position: relative; z-index: 1; }
+.mode {
+  border: 0; background: transparent; color: var(--night-ink);
+  min-height: 44px; border-radius: 9px; font-weight: 700; font-size: 14px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.2;
+}
+.mode small { font-size: 11px; font-weight: 500; opacity: .8; font-family: var(--font-num); }
+.mode[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,.2); }
+.mode[aria-pressed="true"] small { color: var(--accent); opacity: 1; }
+
+/* 結論カード */
+.verdict {
+  margin-top: -48px; position: relative;
+  background: var(--surface); border-radius: 18px; box-shadow: var(--shadow);
+  border: 2px solid var(--accent);
+  padding: 18px; display: flex; flex-direction: column; gap: 14px;
+}
+.verdict .label { display: inline-flex; align-items: center; gap: 6px; background: var(--accent); color: var(--accent-ink); font-weight: 900; font-size: 13px; padding: 3px 10px; border-radius: 999px; width: fit-content; }
+.verdict h2 { font-size: 21px; display: block; }
+.price-row { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+.price-big { font-size: 46px; font-weight: 700; line-height: 1; color: var(--ink); }
+.price-big .yen { font-size: 24px; margin-right: 2px; }
+.price-unit { font-size: 14px; color: var(--ink-2); padding-bottom: 4px; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0; }
+.fact { background: var(--surface-2); border-radius: 10px; padding: 8px 10px; min-width: 0; }
+.fact dt { font-size: 11px; color: var(--ink-2); font-weight: 700; }
+.fact dd { margin: 0; font-weight: 700; font-size: 15px; }
+.reasons { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.reasons li { display: grid; grid-template-columns: 22px 1fr; gap: 6px; font-size: 15px; }
+.reasons li::before { content: "✓"; color: var(--good); font-weight: 900; text-align: center; }
+.deadline { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: 14px; font-weight: 700; }
+.deadline .num { font-size: 18px; }
+
+/* ボタン */
+.btns { display: flex; flex-direction: column; gap: 8px; }
+.btn {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  min-height: 48px; padding: 10px 16px; border-radius: 12px; border: 0; cursor: pointer; width: 100%;
+  text-decoration: none; font-weight: 700; font-size: 15px; text-align: left;
+  background: var(--accent); color: var(--accent-ink);
+}
+.btn.sub { background: var(--ice-soft); color: var(--ice); }
+.btn small { font-weight: 500; font-size: 12px; opacity: .85; }
+a.btn::after { content: "↗"; font-size: 16px; }
+.btn.show { background: var(--surface-2); color: var(--ink); }
+.btn.show::after { content: "↓"; font-size: 16px; }
+
+/* 目次（スクロールしても上に残る） */
+.toc {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--bg);
+  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 8px;
+  border-bottom: 1px solid var(--line);
+  display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+}
+.toc::-webkit-scrollbar { display: none; }
+.toc a { flex: none; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 700; }
+
+/* 費用の比較バー（タップでそのプランを選ぶ） */
+.bars { background: var(--surface); border-radius: var(--radius); padding: 8px; display: flex; flex-direction: column; gap: 2px; }
+.bar { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; border: 0; background: transparent; padding: 8px; border-radius: 10px; cursor: pointer; text-align: left; width: 100%; }
+.bar[aria-pressed="true"] { background: var(--surface-2); }
+.bar .name { font-size: 14px; font-weight: 700; min-width: 0; }
+.bar .val { font-size: 18px; font-weight: 700; text-align: right; }
+.bar .track { grid-column: 1 / -1; height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+.bar[aria-pressed="true"] .track { background: var(--bg); }
+.bar .fill { height: 100%; border-radius: 999px; background: var(--ice); transition: width .25s; }
+.bar.best .fill { background: var(--accent); }
+
+/* 候補カード */
+.cards { display: flex; flex-direction: column; gap: 14px; }
+.card { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; display: flex; flex-direction: column; gap: 12px; border: 2px solid transparent; scroll-margin-top: 64px; }
+.card.selected { border-color: var(--ice); }
+.card-head { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: start; }
+.rank { width: 34px; height: 34px; border-radius: 10px; background: var(--night); color: var(--night-ink); display: grid; place-items: center; font-size: 20px; font-weight: 700; }
+.card h3 { font-size: 17px; font-weight: 900; }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.badge { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--surface-2); color: var(--ink-2); }
+.badge.best { background: var(--accent-soft); color: var(--accent); }
+.badge.cheap { background: var(--good-soft); color: var(--good); }
+.badge.fast { background: var(--ice-soft); color: var(--ice); }
+.badge.viewing { background: var(--ice); color: var(--surface); }
+.card .price-row .price-big { font-size: 34px; }
+.card .price-row .price-big .yen { font-size: 18px; }
+.pc { display: grid; grid-template-columns: 1fr; gap: 6px; }
+.pc p { display: grid; grid-template-columns: 20px 1fr; gap: 6px; font-size: 14px; }
+.pc .pro::before { content: "＋"; color: var(--good); font-weight: 900; }
+.pc .con::before { content: "－"; color: var(--warn); font-weight: 900; }
+details { border-top: 1px solid var(--line); padding-top: 10px; }
+summary { cursor: pointer; font-weight: 700; font-size: 14px; color: var(--ice); list-style: none; min-height: 32px; display: flex; align-items: center; gap: 6px; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "▸"; transition: transform .15s; }
+details[open] summary::before { transform: rotate(90deg); }
+.breakdown { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
+.breakdown td { padding: 7px 0; border-bottom: 1px dashed var(--line); vertical-align: top; }
+.breakdown td:last-child { text-align: right; white-space: nowrap; font-family: var(--font-num); font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; padding-left: 12px; }
+.breakdown td small { display: block; color: var(--ink-2); font-size: 12px; }
+.breakdown tr.total td { border-bottom: none; font-weight: 900; padding-top: 10px; }
+.breakdown tr.total td:last-child { font-size: 22px; color: var(--accent); }
+.breakdown tr.rental td { color: var(--warn); }
+.empty { background: var(--surface); border-radius: var(--radius); padding: 16px; font-size: 14px; color: var(--ink-2); }
+
+/* レベル表示（コースの難易度色） */
+.levels { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; }
+.lv { display: inline-flex; align-items: center; gap: 5px; }
+.lv i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.lv.g i { background: var(--run-green); }
+.lv.r i { background: var(--run-red); }
+.lv.k i { background: var(--run-black); transform: rotate(45deg); border-radius: 1px; }
+
+/* 選んだプランの詳細 */
+.viewing-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: var(--ice-soft); color: var(--ice); border-radius: 10px; padding: 8px 12px; font-size: 13px; font-weight: 700; }
+.viewing-bar b { color: var(--ink); font-size: 14px; }
+
+/* スケジュール */
+.day { background: var(--surface); border-radius: var(--radius); padding: 14px 16px; }
+.day + .day { margin-top: 0; }
+.day h3 { font-size: 15px; margin-bottom: 8px; }
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline li { display: grid; grid-template-columns: 52px 14px 1fr; gap: 8px; position: relative; padding-bottom: 12px; }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline .t { font-family: var(--font-num); font-size: 18px; font-weight: 700; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.timeline .dot { position: relative; }
+.timeline .dot::before { content: ""; position: absolute; left: 3px; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: var(--ice); }
+.timeline li:not(:last-child) .dot::after { content: ""; position: absolute; left: 6px; top: 17px; bottom: -7px; width: 2px; background: var(--line); }
+.timeline li.key .dot::before { background: var(--accent); width: 10px; height: 10px; left: 2px; }
+.timeline .what { font-size: 15px; min-width: 0; }
+.timeline .what small { display: block; color: var(--ink-2); font-size: 13px; }
+.plan-block { display: flex; flex-direction: column; gap: 12px; }
+
+/* 迎えのルート */
+.route { background: var(--surface); border-radius: var(--radius); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.stop { display: grid; grid-template-columns: 30px 1fr auto; gap: 10px; align-items: center; }
+.stop .pin { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; background: var(--ice-soft); color: var(--ice); }
+.stop.car .pin { background: var(--night); color: var(--night-ink); }
+.stop.goal .pin { background: var(--accent); color: var(--accent-ink); }
+.stop .t { font-family: var(--font-num); font-size: 20px; font-weight: 700; }
+.stop .who { font-weight: 700; font-size: 15px; min-width: 0; }
+.stop .who small { display: block; font-weight: 400; color: var(--ink-2); font-size: 13px; }
+.leg { margin-left: 14px; border-left: 2px dashed var(--line); padding: 2px 0 2px 24px; font-size: 13px; color: var(--ink-2); }
+.car-facts { grid-template-columns: 1fr 1fr; }
+
+/* キャンセル料 */
+.cancel { background: var(--surface); border-radius: var(--radius); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.cancel h3 { font-size: 15px; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.step { border-radius: 8px; padding: 6px 4px; text-align: center; font-size: 12px; background: var(--good-soft); color: var(--good); min-width: 0; }
+.step b { display: block; font-family: var(--font-num); font-size: 18px; }
+.step.mid { background: var(--warn-soft); color: var(--warn); }
+.step.hi { background: var(--bad-soft); color: var(--bad); }
+
+/* 注意 */
+.notes { display: flex; flex-direction: column; gap: 8px; }
+.note { border-radius: 12px; padding: 12px 14px; font-size: 14px; background: var(--ice-soft); }
+.note.warn { background: var(--warn-soft); }
+.note b { display: block; margin-bottom: 2px; }
+
+/* 詳細（折りたたみ） */
+.more { background: var(--surface); border-radius: var(--radius); padding: 4px 16px 12px; }
+.more ul { margin: 8px 0 0; padding-left: 1.2em; font-size: 14px; display: flex; flex-direction: column; gap: 4px; }
+.more li { overflow-wrap: anywhere; }
+footer { font-size: 12px; color: var(--ink-2); text-align: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  summary::before, .bar .fill { transition: none; }
+  html { scroll-behavior: auto; }
+}
+</style>
+
+<!--
+  タップで切り替える仕組み（中身を入れ替えるときに守ること）
+  - 交通手段：data-mode="car" | "train" | "bus"。.mode ボタン、.verdict、.card、.bar に付ける。
+    結論カード（.verdict）は「すべて」用（data-mode="all"）と、候補がある交通手段ごとに1つずつ作る。
+    候補がない交通手段のボタンは消す。
+  - プラン：data-plan="p1" など。.card、.bar、.plan-block（日程・車・キャンセル料の中身）に付ける。
+    最初に表示するプラン（いちばんおすすめ）以外の .plan-block と .verdict には hidden を付けておく。
+  - 金額の棒：.bar の data-value に1人あたりの金額（数字だけ）を入れる。幅はスクリプトが計算する。
+-->
+<div class="wrap">
+
+  <header class="hero-band">
+    <div>
+      <div class="eyebrow">SNOWBOARD TRIP<span class="sample-flag">サンプル</span></div>
+      <h1>湯沢エリア 1泊2日</h1>
+      <div class="trip-meta">
+        <span>12/20（土）〜21（日）</span>
+        <span>3人</span>
+        <span>予算 3万円/人</span>
+        <span>2026/11/03 調査</span>
+      </div>
+    </div>
+    <div>
+      <div class="mode-label" id="mode-label">交通手段で選ぶ</div>
+      <div class="modes" role="group" aria-labelledby="mode-label">
+        <button class="mode" type="button" data-mode="all" aria-pressed="true">すべて<small>3件</small></button>
+        <button class="mode" type="button" data-mode="car" aria-pressed="false">車<small>¥24,860〜</small></button>
+        <button class="mode" type="button" data-mode="train" aria-pressed="false">新幹線<small>¥28,400〜</small></button>
+        <button class="mode" type="button" data-mode="bus" aria-pressed="false">バス<small>¥31,500〜</small></button>
+      </div>
+    </div>
+    <svg class="ridge" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44 L0 30 L40 18 L70 26 L120 6 L160 22 L200 12 L250 28 L300 4 L340 20 L370 14 L400 24 L400 44 Z"/></svg>
+  </header>
+
+  <!-- 結論：交通手段ごとに1つ。最初の画面で「結局どれがいいか」が分かるように -->
+  <section class="verdict" id="best" data-mode="all" data-plan="p1" aria-labelledby="best-all">
+    <span class="label">いちばんおすすめ</span>
+    <h2 id="best-all">○○スキー場＋△△旅館（車）</h2>
+    <div class="price-row">
+      <div class="price-big num"><span class="yen">¥</span>24,860</div>
+      <div class="price-unit">1人あたり（3人・総額 ¥74,580）</div>
+    </div>
+    <dl class="facts">
+      <div class="fact"><dt>移動</dt><dd>車 片道3h</dd></div>
+      <div class="fact"><dt>宿</dt><dd>2食・禁煙</dd></div>
+      <div class="fact"><dt>予算</dt><dd>−¥5,140</dd></div>
+    </dl>
+    <ul class="reasons">
+      <li>候補の中でいちばん安く、予算内に収まる</li>
+      <li>初心者コースと中級コースが同じリフトから選べる</li>
+      <li>宿からゲレンデまで徒歩3分。夕食はナイター後の19:30から</li>
+    </ul>
+    <div class="deadline">予約するなら <span class="num">12/6</span> まで（宿の無料キャンセル期限）</div>
+    <div class="btns">
+      <a class="btn" href="https://example.com/" target="_blank" rel="noopener">宿を予約する <small>じゃらん</small></a>
+      <a class="btn sub" href="https://example.com/" target="_blank" rel="noopener">カーシェアを予約する <small>タイムズ</small></a>
+      <button class="btn show" type="button" data-show="p1">日程・迎え・キャンセル料を見る</button>
+    </div>
+  </section>
+
+  <section class="verdict" data-mode="car" data-plan="p1" aria-labelledby="best-car" hidden>
+    <span class="label">車ならこれ</span>
+    <h2 id="best-car">○○スキー場＋△△旅館</h2>
+    <div class="price-row">
+      <div class="price-big num"><span class="yen">¥</span>24,860</div>
+      <div class="price-unit">1人あたり（迎え込み）</div>
+    </div>
+    <ul class="reasons">
+      <li>車の候補は1件。総合でもいちばんおすすめ</li>
+      <li>ミドルクラスでボード3枚が車内に積める</li>
+    </ul>
+    <div class="btns">
+      <a class="btn" href="https://example.com/" target="_blank" rel="noopener">カーシェアを予約する <small>タイムズ</small></a>
+      <button class="btn show" type="button" data-show="p1">日程・迎え・キャンセル料を見る</button>
+    </div>
+  </section>
+
+  <section class="verdict" data-mode="train" data-plan="p2" aria-labelledby="best-train" hidden>
+    <span class="label">新幹線ならこれ</span>
+    <h2 id="best-train">□□高原スキー場（新幹線パック）</h2>
+    <div class="price-row">
+      <div class="price-big num"><span class="yen">¥</span>28,400</div>
+      <div class="price-unit">1人あたり</div>
+    </div>
+    <ul class="reasons">
+      <li>片道1時間40分でいちばん早い</li>
+      <li>運転しなくていいので全員ゆっくりできる</li>
+    </ul>
+    <div class="btns">
+      <a class="btn" href="https://example.com/" target="_blank" rel="noopener">パックを予約する <small>びゅう</small></a>
+      <button class="btn show" type="button" data-show="p2">日程・キャンセル料を見る</button>
+    </div>
+  </section>
+
+  <section class="verdict" data-mode="bus" data-plan="p3" aria-labelledby="best-bus" hidden>
+    <span class="label">バスならこれ</span>
+    <h2 id="best-bus">◇◇スキー場（バスツアー）</h2>
+    <div class="price-row">
+      <div class="price-big num"><span class="yen">¥</span>31,500</div>
+      <div class="price-unit">1人あたり</div>
+    </div>
+    <ul class="reasons">
+      <li>リフト券・宿・往復バスがセット</li>
+      <li>新宿発なので乗り換えが少ない</li>
+    </ul>
+    <div class="btns">
+      <a class="btn" href="https://example.com/" target="_blank" rel="noopener">ツアーを予約する <small>旅行会社</small></a>
+      <button class="btn show" type="button" data-show="p3">日程・キャンセル料を見る</button>
+    </div>
+  </section>
+
+  <nav class="toc" aria-label="目次">
+    <a href="#best">結論</a>
+    <a href="#compare">候補</a>
+    <a href="#schedule">日程</a>
+    <a href="#car" data-toc="car">車・迎え</a>
+    <a href="#cancel">キャンセル料</a>
+    <a href="#notes">注意</a>
+    <a href="#more">詳細</a>
+  </nav>
+
+  <section id="compare" aria-labelledby="compare-title">
+    <h2 id="compare-title">候補を比べる <small id="compare-count">おすすめ順・全3件</small></h2>
+    <p class="muted">棒やカードの「詳しく見る」をタップすると、下の日程とキャンセル料がそのプランに切り替わります。</p>
+
+    <div class="bars" aria-label="1人あたりの費用の比較">
+      <button class="bar best" type="button" data-mode="car" data-plan="p1" data-value="24860" aria-pressed="true"><span class="name">1. ○○＋△△旅館（車）</span><span class="val num">¥24,860</span><span class="track"><span class="fill" style="display:block;width:79%"></span></span></button>
+      <button class="bar" type="button" data-mode="train" data-plan="p2" data-value="28400" aria-pressed="false"><span class="name">2. □□高原（新幹線パック）</span><span class="val num">¥28,400</span><span class="track"><span class="fill" style="display:block;width:90%"></span></span></button>
+      <button class="bar" type="button" data-mode="bus" data-plan="p3" data-value="31500" aria-pressed="false"><span class="name">3. ◇◇（バスツアー）</span><span class="val num">¥31,500</span><span class="track"><span class="fill" style="display:block;width:100%"></span></span></button>
+    </div>
+
+    <div class="cards">
+      <article class="card selected" id="card-p1" data-mode="car" data-plan="p1">
+        <div class="card-head">
+          <div class="rank num">1</div>
+          <div>
+            <h3>○○スキー場＋△△旅館</h3>
+            <div class="badges"><span class="badge viewing">表示中</span><span class="badge best">おすすめ</span><span class="badge cheap">最安</span><span class="badge">車</span></div>
+          </div>
+        </div>
+        <div class="price-row">
+          <div class="price-big num"><span class="yen">¥</span>24,860</div>
+          <div class="price-unit">1人あたり</div>
+        </div>
+        <div class="levels"><span class="lv g"><i></i>初級 30%</span><span class="lv r"><i></i>中級 45%</span><span class="lv k"><i></i>上級 25%</span></div>
+        <div class="pc">
+          <p class="pro">いちばん安い。宿がゲレンデの目の前</p>
+          <p class="pro">ナイターあり（〜20:00）</p>
+          <p class="con">運転は片道3時間＋迎えで約40分</p>
+        </div>
+        <details>
+          <summary>料金の内訳を見る</summary>
+          <table class="breakdown">
+            <tr><td>カーシェア（ミドル）<small>36時間上限 ¥11,000</small></td><td>¥11,000</td></tr>
+            <tr><td>距離料金<small>420km − 20km = 400km × ¥20</small></td><td>¥8,000</td></tr>
+            <tr><td>スタッドレス</td><td>¥4,400</td></tr>
+            <tr><td>高速代（往復）<small>ETC休日割引</small></td><td>¥9,180</td></tr>
+            <tr><td>宿（2食付き・禁煙）<small>¥12,800 × 3人</small></td><td>¥38,400</td></tr>
+            <tr><td>リフト券 1.5日<small>Web割 ¥1,200 × 3人 ※サンプル</small></td><td>¥3,600</td></tr>
+            <tr class="total"><td>合計（3人） ／ 1人あたり</td><td>¥74,580 ／ ¥24,860</td></tr>
+            <tr class="rental"><td>レンタル（友達Bのみ）<small>板・ブーツ・ウェア 2日</small></td><td>＋¥9,000</td></tr>
+          </table>
+        </details>
+        <div class="btns">
+          <a class="btn" href="https://example.com/" target="_blank" rel="noopener">この宿を予約 <small>じゃらん</small></a>
+          <button class="btn show" type="button" data-show="p1">日程・迎え・キャンセル料を見る</button>
+        </div>
+      </article>
+
+      <article class="card" id="card-p2" data-mode="train" data-plan="p2">
+        <div class="card-head">
+          <div class="rank num">2</div>
+          <div>
+            <h3>□□高原スキー場（新幹線パック）</h3>
+            <div class="badges"><span class="badge viewing" hidden>表示中</span><span class="badge fast">最短</span><span class="badge">新幹線</span></div>
+          </div>
+        </div>
+        <div class="price-row">
+          <div class="price-big num"><span class="yen">¥</span>28,400</div>
+          <div class="price-unit">1人あたり</div>
+        </div>
+        <div class="levels"><span class="lv g"><i></i>初級 40%</span><span class="lv r"><i></i>中級 40%</span><span class="lv k"><i></i>上級 20%</span></div>
+        <div class="pc">
+          <p class="pro">片道1時間40分。運転しなくていい</p>
+          <p class="con">駅からシャトルバスが1時間に1本</p>
+        </div>
+        <details>
+          <summary>料金の内訳を見る</summary>
+          <table class="breakdown">
+            <tr><td>新幹線＋宿パック<small>往復・2食付き・禁煙</small></td><td>¥26,800</td></tr>
+            <tr><td>リフト券 1.5日</td><td>¥1,600</td></tr>
+            <tr class="total"><td>1人あたり</td><td>¥28,400</td></tr>
+          </table>
+        </details>
+        <div class="btns">
+          <a class="btn" href="https://example.com/" target="_blank" rel="noopener">このパックを予約 <small>びゅう</small></a>
+          <button class="btn show" type="button" data-show="p2">日程・キャンセル料を見る</button>
+        </div>
+      </article>
+
+      <article class="card" id="card-p3" data-mode="bus" data-plan="p3">
+        <div class="card-head">
+          <div class="rank num">3</div>
+          <div>
+            <h3>◇◇スキー場（バスツアー）</h3>
+            <div class="badges"><span class="badge viewing" hidden>表示中</span><span class="badge">リフト券込み</span><span class="badge">バス</span></div>
+          </div>
+        </div>
+        <div class="price-row">
+          <div class="price-big num"><span class="yen">¥</span>31,500</div>
+          <div class="price-unit">1人あたり</div>
+        </div>
+        <div class="pc">
+          <p class="pro">申し込みが1回で済む</p>
+          <p class="con">集合が早朝6:30・新宿</p>
+          <p class="con">予算を1,500円オーバー</p>
+        </div>
+        <details>
+          <summary>料金の内訳を見る</summary>
+          <table class="breakdown">
+            <tr><td>バスツアー<small>往復バス・宿2食・リフト券2日</small></td><td>¥31,500</td></tr>
+            <tr class="total"><td>1人あたり</td><td>¥31,500</td></tr>
+          </table>
+        </details>
+        <div class="btns">
+          <a class="btn" href="https://example.com/" target="_blank" rel="noopener">このツアーを予約 <small>旅行会社</small></a>
+          <button class="btn show" type="button" data-show="p3">日程・キャンセル料を見る</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="schedule" aria-labelledby="schedule-title">
+    <h2 id="schedule-title">日程</h2>
+    <div class="viewing-bar">表示中：<b data-plan-name>○○スキー場＋△△旅館（車）</b></div>
+
+    <div class="plan-block" data-plan="p1">
+      <div class="day">
+        <h3>1日目 12/20（土）</h3>
+        <ol class="timeline">
+          <li class="key"><span class="t">5:00</span><span class="dot"></span><span class="what">ステーションで車を借りる<small>○○駅前ステーション</small></span></li>
+          <li><span class="t">5:20</span><span class="dot"></span><span class="what">友達Aを迎え<small>○○駅</small></span></li>
+          <li><span class="t">8:40</span><span class="dot"></span><span class="what">スキー場着・滑走</span></li>
+          <li><span class="t">19:30</span><span class="dot"></span><span class="what">宿で夕食</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="plan-block" data-plan="p2" hidden>
+      <div class="day">
+        <h3>1日目 12/20（土）</h3>
+        <ol class="timeline">
+          <li class="key"><span class="t">6:52</span><span class="dot"></span><span class="what">東京駅発 新幹線</span></li>
+          <li><span class="t">8:32</span><span class="dot"></span><span class="what">駅着・シャトルバス</span></li>
+          <li><span class="t">9:10</span><span class="dot"></span><span class="what">スキー場着・滑走</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="plan-block" data-plan="p3" hidden>
+      <div class="day">
+        <h3>1日目 12/20（土）</h3>
+        <ol class="timeline">
+          <li class="key"><span class="t">6:30</span><span class="dot"></span><span class="what">新宿集合・出発</span></li>
+          <li><span class="t">10:00</span><span class="dot"></span><span class="what">スキー場着・滑走</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="car" aria-labelledby="car-title" data-car-section>
+    <h2 id="car-title">車と迎えのルート</h2>
+    <div class="viewing-bar">表示中：<b data-plan-name>○○スキー場＋△△旅館（車）</b></div>
+    <div class="plan-block" data-plan="p1">
+      <div class="route">
+        <div class="stop car"><span class="pin">車</span><span class="who">○○駅前ステーション<small>自宅から徒歩8分・ミドル（5人乗り）</small></span><span class="t num">5:00</span></div>
+        <div class="leg">一般道 15分</div>
+        <div class="stop"><span class="pin">A</span><span class="who">友達A<small>○○駅</small></span><span class="t num">5:20</span></div>
+        <div class="leg">一般道 20分</div>
+        <div class="stop"><span class="pin">B</span><span class="who">友達B<small>△△駅</small></span><span class="t num">5:45</span></div>
+        <div class="leg">高速（△△IC → ○○IC）2時間40分</div>
+        <div class="stop goal"><span class="pin">着</span><span class="who">○○スキー場</span><span class="t num">8:40</span></div>
+      </div>
+      <dl class="facts car-facts">
+        <div class="fact"><dt>ボード</dt><dd>3枚 積める</dd></div>
+        <div class="fact"><dt>空き状況</dt><dd>予約可（11/3時点）</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="cancel" aria-labelledby="cancel-title">
+    <h2 id="cancel-title">キャンセル料</h2>
+    <div class="viewing-bar">表示中：<b data-plan-name>○○スキー場＋△△旅館（車）</b></div>
+    <div class="plan-block" data-plan="p1">
+      <div class="cancel">
+        <h3>△△旅館（じゃらん）</h3>
+        <div class="steps">
+          <div class="step">〜15日前<b>0%</b></div>
+          <div class="step mid">14〜3日前<b>20%</b></div>
+          <div class="step mid">前日<b>50%</b></div>
+          <div class="step hi">当日<b>100%</b></div>
+        </div>
+        <p class="muted">無料で取り消せるのは 12/6 まで</p>
+      </div>
+    </div>
+    <div class="plan-block" data-plan="p2" hidden>
+      <div class="cancel">
+        <h3>新幹線＋宿パック（びゅう）</h3>
+        <div class="steps">
+          <div class="step">〜21日前<b>0%</b></div>
+          <div class="step mid">20〜8日前<b>20%</b></div>
+          <div class="step mid">7〜2日前<b>30%</b></div>
+          <div class="step hi">前日以降<b>40〜100%</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="plan-block" data-plan="p3" hidden>
+      <div class="cancel">
+        <h3>バスツアー</h3>
+        <div class="steps">
+          <div class="step">〜21日前<b>0%</b></div>
+          <div class="step mid">20〜8日前<b>20%</b></div>
+          <div class="step mid">7〜2日前<b>30%</b></div>
+          <div class="step hi">前日以降<b>40〜100%</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="notes" aria-labelledby="notes-title">
+    <h2 id="notes-title">注意</h2>
+    <div class="notes">
+      <div class="note warn"><b>チェーン規制の可能性</b>大雪の日は関越道で規制が出ることがあります。前日に道路情報を確認してください。</div>
+    </div>
+  </section>
+
+  <section id="more" aria-labelledby="more-title">
+    <h2 id="more-title">詳細</h2>
+    <div class="more">
+      <details>
+        <summary>除外した候補（1件）</summary>
+        <ul><li>◎◎ホテル：△△旅館より高く、距離も食事条件も同じ</li></ul>
+      </details>
+      <details>
+        <summary>出典URL</summary>
+        <ul><li><a href="https://share.timescar.jp/fare/use.html" target="_blank" rel="noopener">タイムズカーシェア 利用料金</a></li></ul>
+      </details>
+    </div>
+  </section>
+
+  <footer>料金は調査日時点のものです。予約前に各サイトで確認してください。</footer>
+</div>
+
+<script>
+(function () {
+  var $ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var state = { mode: "all", plan: null };
+  var firstVerdict = document.querySelector('.verdict[data-mode="all"]');
+  state.plan = firstVerdict ? firstVerdict.dataset.plan : null;
+
+  function planName(id) {
+    var card = document.querySelector('.card[data-plan="' + id + '"] h3');
+    var bar = document.querySelector('.bar[data-plan="' + id + '"] .name');
+    return card ? card.textContent : (bar ? bar.textContent : "");
+  }
+  function inMode(el) { return state.mode === "all" || el.dataset.mode === state.mode; }
+
+  function render() {
+    $(".mode").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.mode === state.mode)); });
+    $(".verdict").forEach(function (v) { v.hidden = v.dataset.mode !== state.mode; });
+
+    var cards = $(".card");
+    var shown = 0;
+    cards.forEach(function (c) { c.hidden = !inMode(c); if (!c.hidden) shown++; });
+    var count = document.getElementById("compare-count");
+    if (count) count.textContent = (state.mode === "all" ? "おすすめ順・全" : "おすすめ順・") + shown + "件";
+
+    var bars = $(".bar").filter(function (b) { b.hidden = !inMode(b); return !b.hidden; });
+    var max = Math.max.apply(null, bars.map(function (b) { return Number(b.dataset.value) || 0; }).concat([1]));
+    bars.forEach(function (b) {
+      var fill = b.querySelector(".fill");
+      if (fill) fill.style.width = Math.round((Number(b.dataset.value) || 0) / max * 100) + "%";
+    });
+
+    $(".bar").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.plan === state.plan)); });
+    cards.forEach(function (c) {
+      var on = c.dataset.plan === state.plan;
+      c.classList.toggle("selected", on);
+      var tag = c.querySelector(".badge.viewing");
+      if (tag) tag.hidden = !on;
+    });
+    $(".plan-block").forEach(function (p) { p.hidden = p.dataset.plan !== state.plan; });
+    $("[data-plan-name]").forEach(function (n) { n.textContent = planName(state.plan); });
+
+    var carSection = document.querySelector("[data-car-section]");
+    if (carSection) {
+      var hasCar = !!carSection.querySelector('.plan-block[data-plan="' + state.plan + '"]');
+      carSection.hidden = !hasCar;
+      $('[data-toc="car"]').forEach(function (a) { a.hidden = !hasCar; });
+    }
+  }
+
+  function setMode(mode) {
+    state.mode = mode;
+    var v = document.querySelector('.verdict[data-mode="' + mode + '"]');
+    if (v && v.dataset.plan) state.plan = v.dataset.plan;
+    render();
+  }
+  function showPlan(id, scroll) {
+    state.plan = id;
+    render();
+    if (scroll) {
+      var target = document.getElementById("schedule");
+      if (target) target.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    }
+  }
+
+  $(".mode").forEach(function (b) { b.addEventListener("click", function () { setMode(b.dataset.mode); }); });
+  $(".bar").forEach(function (b) { b.addEventListener("click", function () {
+    showPlan(b.dataset.plan, false);
+    var card = document.getElementById("card-" + b.dataset.plan);
+    if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+  }); });
+  $("[data-show]").forEach(function (b) { b.addEventListener("click", function () { showPlan(b.dataset.show, true); }); });
+
+  render();
+})();
+</script>

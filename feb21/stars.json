@@ -1,0 +1,340 @@
+{
+"ishi_urban": {
+"score": 3.14,
+"count": 17,
+"items": {
+"部屋": 3.0,
+"風呂": 2.86,
+"夕食": 3.33
+},
+"food": "鍋の食べ放題で満腹になる",
+"worry": "建物が古い・風呂やトイレに鍵がない・布団が古い",
+"bath": null,
+"smoke": null,
+"star": 2,
+"url": "https://travel.rakuten.co.jp/HOTEL/164611/review.html"
+},
+"ishi_sky": {
+"star": 1,
+"note": "楽天トラベルで見つからず未確認"
+},
+"joe_hiromi": {
+"score": 3.33,
+"count": 19,
+"items": {
+"部屋": 3.33,
+"風呂": 2.5,
+"夕食": 2.0
+},
+"food": "ちゃんこ鍋食べ放題・ご飯おかわり可（2024年は「手抜き」の声も）",
+"worry": "壁が薄い・部屋が古い・風呂が古い",
+"bath": "大浴場なし（楽天の設備欄）",
+"smoke": null,
+"star": 2,
+"url": "https://travel.rakuten.co.jp/HOTEL/70292/review.html"
+},
+"joe_gojo": {
+"star": 1,
+"note": "楽天トラベルの口コミは未調査（未確認）"
+},
+"joe_familia": {
+"star": 1,
+"note": "楽天トラベルの宿ページが見つからず未確認"
+},
+"joe_gp": {
+"score": 3.7,
+"count": 1851,
+"items": {
+"部屋": 3.38,
+"風呂": 3.7,
+"夕食": 3.78
+},
+"food": "バイキングでメニューが多く美味しい",
+"worry": "部屋が古い・朝食会場が混む（20分並んだ例）",
+"bath": "天然温泉（自家源泉 樺野沢温泉）の大浴場2か所・露天・サウナ",
+"smoke": "部屋は禁煙（喫煙スペースあり）",
+"star": 3,
+"url": "https://travel.rakuten.co.jp/HOTEL/5410/review.html"
+},
+"maiko_gorin": {
+"star": 1,
+"note": "楽天トラベルに掲載なし（未確認）"
+},
+"naka_maruki": {
+"score": null,
+"count": 19,
+"items": null,
+"food": null,
+"worry": null,
+"bath": null,
+"smoke": null,
+"star": 1,
+"url": "https://travel.rakuten.co.jp/HOTEL/109530/review.html",
+"note": "楽天トラベルの評価は表示なし（19件・2020年まで）"
+},
+"naeba_pres": {
+"star": 1,
+"note": "楽天トラベルで見つからず未確認"
+},
+"naeba_springs": {
+"score": 3.0,
+"count": 29,
+"items": {
+"部屋": 3.0,
+"風呂": 3.25,
+"朝食": 3.25
+},
+"food": "夕食はフレンチ。量はやや少なめの声",
+"worry": "設備が古い・風呂が小さい",
+"bath": "家庭用を大きくした程度の風呂（口コミ）",
+"smoke": "全館禁煙",
+"star": 2,
+"url": "https://travel.rakuten.co.jp/HOTEL/2445/review.html"
+},
+"goryu_keyaki": {
+"score": 3.75,
+"count": 27,
+"items": {
+"部屋": 3.75,
+"風呂": 2.5
+},
+"food": "夕食の口コミは少なく実態は不明。朝食は種類が多い",
+"worry": "風呂が遠い・建物が古い",
+"bath": null,
+"smoke": "全館禁煙",
+"star": 2,
+"url": "https://travel.rakuten.co.jp/HOTEL/104725/review.html"
+},
+"goryu_kanoya": {
+"score": 3.69,
+"count": 445,
+"items": {
+"部屋": 3.66,
+"風呂": 3.86,
+"夕食": 3.69
+},
+"food": "鍋（2泊目以降は日替わり）。連泊だと変化が少ない",
+"worry": "建物が古い・風呂が小さい・湯が熱すぎた例",
+"bath": "天然温泉（大町温泉郷）の大浴場・露天",
+"smoke": "全客室・館内禁煙",
+"star": 3,
+"url": "https://travel.rakuten.co.jp/HOTEL/39905/review.html"
+},
+"goryu_oak": {
+"score": 3.85,
+"count": 45,
+"items": {
+"部屋": 3.64,
+"風呂": 3.79,
+"夕食": 3.33
+},
+"food": "和洋会席。「もう少し美味しければ」の声",
+"worry": "夕食の味への不満",
+"bath": "天然温泉（白馬姫川温泉）の大浴場・屋根付き露天",
+"smoke": null,
+"star": 2,
+"url": "https://travel.rakuten.co.jp/HOTEL/145020/review.html"
+},
+"goryu_park": {
+"score": 3.92,
+"count": 18,
+"items": {
+"部屋": 3.83,
+"風呂": 3.82,
+"夕食": 4.25
+},
+"food": "すき焼き。ボリュームがあって満足",
+"worry": "風呂が小さい・シャトル停留所まで約500m",
+"bath": "大浴場（天然温泉かは未確認）",
+"smoke": null,
+"star": 2,
+"url": "https://travel.rakuten.co.jp/HOTEL/165761/review.html"
+},
+"iwatake_keyaki": {
+"score": 3.75,
+"count": 27,
+"items": {
+"部屋": 3.75,
+"風呂": 2.5
+},
+"food": "夕食の口コミは少なく実態は不明",
+"worry": "風呂が遠い・建物が古い",
+"bath": null,
+"smoke": "全館禁煙",
+"star": 2,
+"url": "https://travel.rakuten.co.jp/HOTEL/104725/review.html"
+},
+"tsuga_meri": {
+"score": 3.5,
+"count": 13,
+"items": {
+"部屋": 3.5,
+"風呂": 3.25,
+"夕食": 4.5
+},
+"food": "肉・野菜・魚がそろって美味しい（2022年）",
+"worry": "朝食7:30でゴンドラ始発に間に合わない・大浴場が使えない時期あり",
+"bath": null,
+"smoke": null,
+"star": 1,
+"url": "https://travel.rakuten.co.jp/HOTEL/17826/review.html"
+},
+"shiga_high": {
+"score": 4.0,
+"count": 23,
+"items": null,
+"food": null,
+"worry": "本館の大浴場は人工温泉（天然温泉は別館）",
+"bath": "人工温泉の大浴場（天然温泉は別館ANNEX）",
+"smoke": null,
+"star": 2,
+"url": "https://travel.rakuten.co.jp/HOTEL/16542/review.html"
+},
+"ryuo_hotel": {
+"score": 1.5,
+"count": 20,
+"items": null,
+"food": null,
+"worry": "評価が低い（口コミ本文は取得できず理由は不明）",
+"bath": null,
+"smoke": null,
+"star": 1,
+"url": "https://travel.rakuten.co.jp/HOTEL/20400/review.html"
+},
+"suga_shiro": {
+"star": 1,
+"note": "楽天トラベルは掲載終了（未確認）"
+},
+"togari_megumi": {
+"star": 1,
+"note": "楽天トラベルで見つからず未確認"
+},
+"mada_eldia": {
+"score": 3.8,
+"count": 22,
+"items": {
+"部屋": 3.6,
+"風呂": 3.5,
+"夕食": 3.78
+},
+"food": "すき焼き・鍋でボリュームたっぷり",
+"worry": "建物が古い・朝はロビーが混む",
+"bath": null,
+"smoke": null,
+"star": 2,
+"url": "https://travel.rakuten.co.jp/HOTEL/39696/review.html"
+},
+"nozawa_fukumoto": {
+"star": 1,
+"note": "楽天トラベルで見つからず未確認"
+},
+"nekoma_mina": {
+"score": 4.14,
+"count": 196,
+"items": {
+"部屋": 3.86,
+"風呂": 3.63,
+"夕食": 4.64
+},
+"food": "本格中華のコース。「量ちょうど良く美味しい」",
+"worry": "部屋の清潔さに不満の声・廊下が暗い",
+"bath": "人工温泉の大浴場（天然温泉ではない）・湖畔テントサウナ",
+"smoke": null,
+"star": 2,
+"url": "https://travel.rakuten.co.jp/HOTEL/13884/review.html"
+},
+"ina_mina": {
+"score": 4.14,
+"count": 196,
+"items": {
+"部屋": 3.86,
+"風呂": 3.63,
+"夕食": 4.64
+},
+"food": "本格中華のコース。「量ちょうど良く美味しい」",
+"worry": "部屋の清潔さに不満の声・廊下が暗い",
+"bath": "人工温泉の大浴場（天然温泉ではない）・湖畔テントサウナ",
+"smoke": null,
+"star": 2,
+"url": "https://travel.rakuten.co.jp/HOTEL/13884/review.html"
+},
+"ina_bonari": {
+"star": 1,
+"note": "楽天トラベルの口コミは未調査（未確認）"
+},
+"ina_listel": {
+"score": 4.1,
+"count": 3673,
+"items": {
+"部屋": 4.14,
+"風呂": 3.93,
+"夕食": 4.05
+},
+"food": "バイキング。地のものが多く美味しい",
+"worry": "敷地が広く風呂まで遠い",
+"bath": "天然温泉（自家源泉）・展望露天・サウナ",
+"smoke": "禁煙ルームあり（全室かは未確認）",
+"star": 3,
+"url": "https://travel.rakuten.co.jp/HOTEL/5300/review.html"
+},
+"deco_mercure": {
+"score": 4.13,
+"count": 2998,
+"items": {
+"部屋": 3.98,
+"風呂": 4.12,
+"夕食": 4.2
+},
+"food": "多国籍＋郷土料理のビュッフェ。ラウンジの飲み放題込み",
+"worry": "チェックイン待ちが長い・夕食会場が混む",
+"bath": "天然温泉（裏磐梯五色温泉）の大浴場・露天・サウナ",
+"smoke": "全館禁煙（喫煙コーナーあり）",
+"star": 3,
+"url": "https://travel.rakuten.co.jp/HOTEL/16676/review.html"
+},
+"kusatsu_tin": {
+"score": 4.32,
+"count": 5175,
+"items": {
+"部屋": 4.18,
+"風呂": 4.33,
+"夕食": 4.33
+},
+"food": "和洋中ブッフェ。地元食材で「彩り豊か」",
+"worry": "ロッジ棟は本館から車5分（ツアーはタワー館）",
+"bath": "天然温泉（湯畑源泉）の大浴場・露天",
+"smoke": "タワー館は全客室禁煙",
+"star": 3,
+"url": "https://travel.rakuten.co.jp/HOTEL/5270/review.html"
+},
+"kusatsu_bh": {
+"score": 4.32,
+"count": 5175,
+"items": {
+"部屋": 4.18,
+"風呂": 4.33,
+"夕食": 4.33
+},
+"food": "和洋中ブッフェ。地元食材で「彩り豊か」",
+"worry": "ロッジ棟は本館から車5分（ツアーはタワー館）",
+"bath": "天然温泉（湯畑源泉）の大浴場・露天",
+"smoke": "タワー館は全客室禁煙",
+"star": 3,
+"url": "https://travel.rakuten.co.jp/HOTEL/5270/review.html"
+},
+"manza_bh": {
+"score": 4.19,
+"count": 2748,
+"items": {
+"部屋": 4.02,
+"風呂": 4.57,
+"夕食": 4.02
+},
+"food": "バイキング。種類は多いが「普通」の声も",
+"worry": "設備が古い",
+"bath": "天然温泉（万座温泉・硫黄・かけ流し）、総檜の大浴場・露天・貸切風呂",
+"smoke": "禁煙の部屋（ゆけむり館・別館和室）",
+"star": 3,
+"url": "https://travel.rakuten.co.jp/HOTEL/3033/review.html"
+}
+}

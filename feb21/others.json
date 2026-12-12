@@ -1,0 +1,925 @@
+{
+"intro": "2/21に4名1室と2名1室（または3名1室×2）の空きがあり、朝夕2食付きで、1人5万円以下のツアー。金額は1人あたり。トラベルインは2日券への変更（上限）と駅からの各自払いの交通を含む。ビッグホリデーはリフト1日券込みの基本代金だけ（2日目のリフトと駅からの交通は別）。宿の★は調べていない（★＝未確認）。",
+"list": [
+{
+"resort": "石打・舞子・上越国際",
+"hotel": "上越国際協定施設（ロッヂクラス）",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S59164F70101",
+"pp": 22400,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "石打・舞子・上越国際",
+"hotel": "ロッヂ一代",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S59164C72101",
+"pp": 23133,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "石打・舞子・上越国際",
+"hotel": "中央ロッヂ",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S59164C71601",
+"pp": 23500,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "石打・舞子・上越国際",
+"hotel": "ロッヂファミリア",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S59164C71801",
+"pp": 23667,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "石打・舞子・上越国際",
+"hotel": "プチハウスひろみ",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S59164C75301",
+"pp": 23867,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "菅平高原・須坂",
+"hotel": "菅平高原プラザホテル",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S58164C10501",
+"pp": 24133,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "石打・舞子・上越国際",
+"hotel": "アルペンホフ護城館",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S59164C71101",
+"pp": 24367,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "湯沢・苗場",
+"hotel": "中里協定施設",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S59164F40101",
+"pp": 24433,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "湯沢・苗場",
+"hotel": "ファミリーハウスしらゆき",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S59164C41201",
+"pp": 24533,
+"note": "禁煙未確認・2日目リフト・駅からの交通は別"
+},
+{
+"resort": "北志賀・木島平",
+"hotel": "北志賀グランドホテルウエスト",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S57164C30201",
+"pp": 24967,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "石打・舞子・上越国際",
+"hotel": "ロッヂKOMATSU",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S59164C55301",
+"pp": 25067,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "北志賀・木島平",
+"hotel": "ぷち・りぞーと・ほんま",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S57164C40901",
+"pp": 25067,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "石打・舞子・上越国際",
+"hotel": "ロッヂ山美響",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S59164C55601",
+"pp": 25333,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "石打・舞子・上越国際",
+"hotel": "ほりでーいんこばやし",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S59164C55401",
+"pp": 25433,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "石打・舞子・上越国際",
+"hotel": "スポーツプラザ上越",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S59164C72301",
+"pp": 25567,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "石打・舞子・上越国際",
+"hotel": "ジョイハウスゆたか",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S59164C55201",
+"pp": 25567,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "北志賀・木島平",
+"hotel": "ロッヂタカユキアネックス",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S57164C41001",
+"pp": 25700,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "北志賀・木島平",
+"hotel": "北志賀グランドホテル本館",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S57164C30101",
+"pp": 25767,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "石打・舞子・上越国際",
+"hotel": "アーバンヒル石打",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S59164C62401",
+"pp": 26133,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "石打・舞子・上越国際",
+"hotel": "スカイランド",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S59164C65101",
+"pp": 26167,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "北志賀・木島平",
+"hotel": "ホテル竜王",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S57164C25301",
+"pp": 26200,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "湯沢・苗場",
+"hotel": "湯沢 玉城屋",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S59164C41301",
+"pp": 26267,
+"note": "禁煙未確認・2日目リフト・駅からの交通は別"
+},
+{
+"resort": "石打・舞子・上越国際",
+"hotel": "ペンションオズ",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S59164C65401",
+"pp": 26300,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "北志賀・木島平",
+"hotel": "ホッサムイン北志賀",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S57164C40301",
+"pp": 26333,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "上越国際・岩原 上越国際スキー場",
+"hotel": "上越国際スーパープライス協定",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=3021&c3=301001&br=5G",
+"pp": 26500,
+"note": "禁煙未確認・宿おまかせ・駅から無料/込み"
+},
+{
+"resort": "石打・舞子・上越国際",
+"hotel": "ロッヂはやし",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S59164C55801",
+"pp": 26767,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "北志賀・木島平",
+"hotel": "ホテル竜王ヴィレッヂ",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S57164C26001",
+"pp": 26767,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "上越国際・岩原 上越国際スキー場",
+"hotel": "ロッヂ一代",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=3021&c3=006001&br=5G",
+"pp": 26900,
+"note": "3名1室×2・駅から無料/込み"
+},
+{
+"resort": "北志賀・木島平",
+"hotel": "ロマコティーキーピス",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S57164C40501",
+"pp": 27033,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "水上温泉",
+"hotel": "坐山みなかみ（旧：水上館）",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S51164D35101",
+"pp": 27267,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "北志賀・木島平",
+"hotel": "ホテルノース志賀",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S57164C24001",
+"pp": 27400,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "北志賀・木島平",
+"hotel": "竜王マウンテンホテル",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S57164C25801",
+"pp": 28067,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "北志賀・木島平",
+"hotel": "ホテルシャレー竜王",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S57164C25401",
+"pp": 28167,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "菅平高原スノーリゾート",
+"hotel": "菅平高原協定＜スーパープライス＞",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=5521&c3=301001&br=5G",
+"pp": 28300,
+"note": "禁煙未確認・宿おまかせ・駅から無料/込み"
+},
+{
+"resort": "北志賀・木島平",
+"hotel": "竜王パークホテル",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S57164C25901",
+"pp": 28367,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "野沢温泉・戸狩温泉",
+"hotel": "ビレッジヒル壽番館",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S56164C40301",
+"pp": 28600,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "戸狩温泉スキー場",
+"hotel": "戸狩温泉スーパープライスロッジ協定",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=7321&c3=301001&br=5G",
+"pp": 28733,
+"note": "禁煙未確認・宿おまかせ・現地交通込み"
+},
+{
+"resort": "上越国際・岩原 上越国際スキー場",
+"hotel": "スポーツプラザ上越",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=3021&c3=031001&br=5G",
+"pp": 28733,
+"note": "駅から無料/込み"
+},
+{
+"resort": "菅平高原スノーリゾート",
+"hotel": "リゾートハイランド美やざき",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=5521&c3=031001&br=5G",
+"pp": 28767,
+"note": "駅から無料/込み"
+},
+{
+"resort": "野沢温泉・戸狩温泉",
+"hotel": "ロッジ福本",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S56164C40801",
+"pp": 28900,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "北志賀・木島平",
+"hotel": "ホテルアルパイン",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S57164C25701",
+"pp": 28933,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "猪苗代スキー場",
+"hotel": "レイクサイドホテルみなとや",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=1121&c3=061001&br=5G",
+"pp": 29033,
+"note": "駅から無料/込み"
+},
+{
+"resort": "野沢温泉・戸狩温泉",
+"hotel": "フォーシーズン",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S56164C40401",
+"pp": 29100,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "石打・舞子・上越国際",
+"hotel": "グランドールタカノ",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S59164C61101",
+"pp": 29200,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "竜王スキーパーク",
+"hotel": "竜王スーパープライス協定",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=6521&c3=301001&br=5G",
+"pp": 29233,
+"note": "禁煙未確認・宿おまかせ・駅から無料/込み"
+},
+{
+"resort": "戸狩温泉スキー場",
+"hotel": "ロッヂ福本",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=7321&c3=096001&br=5G",
+"pp": 29333,
+"note": "現地交通込み"
+},
+{
+"resort": "那須・塩原",
+"hotel": "ゆとりろ那須塩原",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S51164D23401",
+"pp": 29600,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "竜王スキーパーク",
+"hotel": "竜王ドラゴンヒット協定",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=6521&c3=306001&br=5G",
+"pp": 29633,
+"note": "禁煙未確認・宿おまかせ・駅から無料/込み"
+},
+{
+"resort": "戸狩温泉スキー場",
+"hotel": "ベルグかどや",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=7321&c3=081001&br=5G",
+"pp": 29667,
+"note": "現地交通込み"
+},
+{
+"resort": "戸狩温泉スキー場",
+"hotel": "シュライン新宅",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=7321&c3=016001&br=5G",
+"pp": 29667,
+"note": "現地交通込み"
+},
+{
+"resort": "竜王スキーパーク",
+"hotel": "ホテルノース志賀",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=6521&c3=006001&br=5G",
+"pp": 29867,
+"note": "駅から無料/込み"
+},
+{
+"resort": "石打丸山スキー場",
+"hotel": "石打丸山スーパープライス協定",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=2821&c3=301001&br=5G",
+"pp": 30000,
+"note": "禁煙未確認・宿おまかせ・駅から無料/込み"
+},
+{
+"resort": "戸狩温泉スキー場",
+"hotel": "ホテルレシェント",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=7321&c3=036001&br=5G",
+"pp": 30233,
+"note": "現地交通込み"
+},
+{
+"resort": "上越国際・岩原 上越国際スキー場",
+"hotel": "旬彩の庄 坂戸城",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=3021&c3=056001&br=5G",
+"pp": 30300,
+"note": "禁煙未確認・駅から無料/込み"
+},
+{
+"resort": "石打丸山スキー場",
+"hotel": "ペンションオズ",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=2821&c3=056001&br=5G",
+"pp": 30300,
+"note": "駅から無料/込み"
+},
+{
+"resort": "竜王スキーパーク",
+"hotel": "ホテル竜王ヴィレッヂ",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=6521&c3=086001&br=5G",
+"pp": 30400,
+"note": "駅から無料/込み"
+},
+{
+"resort": "竜王スキーパーク",
+"hotel": "ホテルヴィラチェリオ",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=6521&c3=061001&br=5G",
+"pp": 30400,
+"note": "駅から無料/込み"
+},
+{
+"resort": "戸狩温泉スキー場",
+"hotel": "手打ちそばの宿 石田屋",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=7321&c3=001001&br=5G",
+"pp": 30500,
+"note": "3名1室×2・現地交通込み"
+},
+{
+"resort": "竜王スキーパーク",
+"hotel": "竜王ﾊﾟｰｸホテルまたは竜王ﾏｳﾝﾃﾝホテル",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=6521&c3=316001&br=5G",
+"pp": 30567,
+"note": "禁煙未確認・宿おまかせ・駅から無料/込み"
+},
+{
+"resort": "石打・舞子・上越国際",
+"hotel": "ロッヂアルプス",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S59164C61401",
+"pp": 30700,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "北志賀・木島平",
+"hotel": "ホテルタガワ",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S57164C25501",
+"pp": 30767,
+"note": "禁煙未確認・2日目リフト・駅からの交通は別"
+},
+{
+"resort": "竜王スキーパーク",
+"hotel": "ホテルシャレー竜王",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=6521&c3=016001&br=5G",
+"pp": 30800,
+"note": "駅から無料/込み"
+},
+{
+"resort": "竜王スキーパーク",
+"hotel": "竜王マウンテンホテル",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=6521&c3=091001&br=5G",
+"pp": 31167,
+"note": "駅から無料/込み"
+},
+{
+"resort": "竜王スキーパーク",
+"hotel": "竜王パークホテル",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=6521&c3=041001&br=5G",
+"pp": 31167,
+"note": "駅から無料/込み"
+},
+{
+"resort": "菅平高原スノーリゾート",
+"hotel": "菅平イナリールホテル",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=5521&c3=036001&br=5G",
+"pp": 31300,
+"note": "駅から無料/込み"
+},
+{
+"resort": "菅平高原スノーリゾート",
+"hotel": "ホテルニューダボス",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=5521&c3=056001&br=5G",
+"pp": 31567,
+"note": "駅から無料/込み"
+},
+{
+"resort": "菅平高原・須坂",
+"hotel": "リゾートイン菅平スイスホテル",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S58164C10101",
+"pp": 31900,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "星野リゾート ネコマ マウンテン",
+"hotel": "LAKE SIDE HOTEL MINATOYA",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=1421&c3=021001&br=5G",
+"pp": 32133,
+"note": "現地交通込み"
+},
+{
+"resort": "菅平高原スノーリゾート",
+"hotel": "菅平国際ホテルベルニナ",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=5521&c3=006001&br=5G",
+"pp": 32367,
+"note": "駅から無料/込み"
+},
+{
+"resort": "舞子スノーリゾート",
+"hotel": "舞子スーパープライス協定",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=2921&c3=306001&br=5G",
+"pp": 32367,
+"note": "禁煙未確認・宿おまかせ・駅から無料/込み"
+},
+{
+"resort": "竜王スキーパーク",
+"hotel": "ホテルアルパイン",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=6521&c3=011001&br=5G",
+"pp": 32533,
+"note": "駅から無料/込み"
+},
+{
+"resort": "舞子スノーリゾート",
+"hotel": "ロッヂKOMATSU",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=2921&c3=031001&br=5G",
+"pp": 32800,
+"note": "駅から無料/込み"
+},
+{
+"resort": "石打丸山スキー場",
+"hotel": "ホテルプレステージ",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=2821&c3=001001&br=5G",
+"pp": 33067,
+"note": "駅から無料/込み"
+},
+{
+"resort": "舞子スノーリゾート",
+"hotel": "ほりでーいんこばやし",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=2921&c3=036001&br=5G",
+"pp": 33367,
+"note": "駅から無料/込み"
+},
+{
+"resort": "岩原スキー場 上越国際・岩原",
+"hotel": "ロッヂ飯塚",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=2321&c3=006001&br=5G",
+"pp": 33500,
+"note": "3名1室×2・駅から無料/込み"
+},
+{
+"resort": "☆SKI近郊【長野】☆",
+"hotel": "車山高原スカイパークホテル",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S51164C53601",
+"pp": 33867,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "竜王スキーパーク",
+"hotel": "ホテルタガワ",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=6521&c3=031001&br=5G",
+"pp": 33900,
+"note": "駅から無料/込み"
+},
+{
+"resort": "石打・舞子・上越国際",
+"hotel": "ペンションMS館",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S59164C63201",
+"pp": 34067,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "嬬恋・万座温泉",
+"hotel": "パルコール嬬恋リゾートホテル",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S51164C36901",
+"pp": 34233,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "石打丸山スキー場",
+"hotel": "グランドールタカノ",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=2821&c3=016001&br=5G",
+"pp": 34900,
+"note": "駅から無料/込み"
+},
+{
+"resort": "水上温泉",
+"hotel": "金盛館せゝらぎ（せせらぎ）",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S51164D32501",
+"pp": 35000,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "白馬八方・五竜・岩岳",
+"hotel": "ペンションアンデルセン",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S54164C40201",
+"pp": 36633,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "菅平高原スノーリゾート",
+"hotel": "菅平高原ホテル柄澤",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=5521&c3=061001&br=5G",
+"pp": 37067,
+"note": "禁煙未確認・駅から無料/込み"
+},
+{
+"resort": "舞子スノーリゾート",
+"hotel": "旬彩の庄 坂戸城",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=2921&c3=066001&br=5G",
+"pp": 37500,
+"note": "禁煙未確認・駅から無料/込み"
+},
+{
+"resort": "菅平高原スノーリゾート",
+"hotel": "ホテルダボスタカシマヤ",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=5521&c3=R01001&br=5G",
+"pp": 37567,
+"note": "駅から無料/込み"
+},
+{
+"resort": "菅平高原スノーリゾート",
+"hotel": "ホテルマッキンレー",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=5521&c3=091001&br=5G",
+"pp": 38000,
+"note": "3名1室×2・駅から無料/込み"
+},
+{
+"resort": "万座温泉スキー場",
+"hotel": "万座温泉日進館（別館）",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=5321&c3=001001&br=5G",
+"pp": 38367,
+"note": "2日目リフト未確認・現地交通込み"
+},
+{
+"resort": "苗場スキー場 かぐらスキー場",
+"hotel": "シュプールイン苗場",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=2021&c3=066001&br=5G",
+"pp": 39000,
+"note": "現地交通込み"
+},
+{
+"resort": "妙高杉ノ原スキー場",
+"hotel": "ロッジ杉の原",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=4221&c3=016001&br=5G",
+"pp": 39287,
+"note": "禁煙未確認・現地交通込み"
+},
+{
+"resort": "菅平高原スノーリゾート",
+"hotel": "リゾートイン菅平スイスホテル",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=5521&c3=111001&br=5G",
+"pp": 39300,
+"note": "駅から無料/込み"
+},
+{
+"resort": "赤倉・新赤倉温泉",
+"hotel": "妙高サンシャインホテル",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S55164C31901",
+"pp": 39300,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "タングラムスキーサーカス",
+"hotel": "バートンホテル",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=7121&c3=001001&br=5G",
+"pp": 39500,
+"note": "3名1室×2・現地交通込み"
+},
+{
+"resort": "妙高杉ノ原スキー場",
+"hotel": "美雪荘",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=4221&c3=021001&br=5G",
+"pp": 39653,
+"note": "現地交通込み"
+},
+{
+"resort": "嬬恋・万座温泉",
+"hotel": "万座亭",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S51164C31501",
+"pp": 39733,
+"note": "2日目リフト・駅からの交通は別"
+},
+{
+"resort": "リステルスキーファンタジア",
+"hotel": "ホテルリステル猪苗代ウイングタワー",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=1221&c3=006001&br=5G",
+"pp": 40493,
+"note": "2日目リフト未確認・現地交通込み"
+},
+{
+"resort": "パルコール嬬恋リゾート",
+"hotel": "パルコール嬬恋リゾートホテル",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=5121&c3=001001&br=5G",
+"pp": 40600,
+"note": "禁煙未確認・駅から無料/込み"
+},
+{
+"resort": "天元台高原スキー場",
+"hotel": "アルブ天元台",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=T621&c3=003002&br=5G",
+"pp": 40640,
+"note": "現地交通込み"
+},
+{
+"resort": "エイブル白馬五竜&HAKUBA47",
+"hotel": "コンドミニアムエクセ白馬",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=8521&c3=036001&br=5G",
+"pp": 41167,
+"note": "現地交通込み"
+},
+{
+"resort": "グランデコスノーリゾート",
+"hotel": "裏磐梯レイクリゾート",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=1321&c3=021001&br=5G",
+"pp": 41233,
+"note": "駅から無料/込み"
+},
+{
+"resort": "エイブル白馬五竜&HAKUBA47",
+"hotel": "コンドミニアム五竜",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=8521&c3=031001&br=5G",
+"pp": 43100,
+"note": "現地交通込み"
+},
+{
+"resort": "北軽井沢・浅間高原",
+"hotel": "軽井沢倶楽部 ﾎﾃﾙ軽井沢1130／ﾋｭｰｲｯﾄﾘｿﾞｰﾄ",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S51164D34101",
+"pp": 43167,
+"note": "禁煙未確認・2日目リフト・駅からの交通は別"
+},
+{
+"resort": "草津温泉スキー場",
+"hotel": "草津温泉ホテルヴィレッジ",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=5621&c3=011001&br=5G",
+"pp": 43447,
+"note": "2日目リフト未確認・現地交通込み"
+},
+{
+"resort": "草津温泉",
+"hotel": "亀の井ホテル 草津リゾート（旧：草津温泉ホテルリゾート）",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S51164C30801",
+"pp": 44467,
+"note": "禁煙未確認・2日目リフト・駅からの交通は別"
+},
+{
+"resort": "妙高・新井",
+"hotel": "ホテルアルペンブリック",
+"co": "ビッグホリデー",
+"url": "https://dpf.bigs.jp/tour/tourDetail?tourId=S55164C20101",
+"pp": 44933,
+"note": "禁煙未確認・2日目リフト・駅からの交通は別"
+},
+{
+"resort": "竜王スキーパーク",
+"hotel": "HOTEL&RESORT 山の内ヒルズ",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=6521&c3=121001&br=5G",
+"pp": 44967,
+"note": "駅から無料/込み"
+},
+{
+"resort": "エイブル白馬五竜&HAKUBA47",
+"hotel": "黒部ビューホテル",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=8521&c3=081001&br=5G",
+"pp": 45233,
+"note": "禁煙未確認・現地交通込み"
+},
+{
+"resort": "軽井沢スノーパーク",
+"hotel": "ANAホリデイインリゾート軽井沢",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=5221&c3=001001&br=5G",
+"pp": 45300,
+"note": "3名1室×2・2日目リフト未確認・駅から無料/込み"
+},
+{
+"resort": "エイブル白馬五竜&HAKUBA47",
+"hotel": "黒部観光ホテル",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=8521&c3=071001&br=5G",
+"pp": 45667,
+"note": "現地交通込み"
+},
+{
+"resort": "志賀高原スキー場",
+"hotel": "ホテル金栄",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=6121&c3=006001&br=5G",
+"pp": 45800,
+"note": "現地交通込み"
+},
+{
+"resort": "万座温泉スキー場",
+"hotel": "万座亭",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=5321&c3=011001&br=5G",
+"pp": 46033,
+"note": "禁煙未確認・2日目リフト未確認・現地交通込み"
+},
+{
+"resort": "苗場スキー場 かぐらスキー場",
+"hotel": "Hotel Fairy House(シュプールイン苗場別館",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=2021&c3=072001&br=5G",
+"pp": 46933,
+"note": "現地交通込み"
+},
+{
+"resort": "志賀高原スキー場",
+"hotel": "志賀ハイランドホテル",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=6021&c3=016001&br=5G",
+"pp": 49100,
+"note": "現地交通込み"
+},
+{
+"resort": "妙高池の平温泉スキー場",
+"hotel": "ホテル　アルペンブリック",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=4321&c3=001001&br=5G",
+"pp": 49167,
+"note": "現地交通込み"
+},
+{
+"resort": "たざわ湖スキー場",
+"hotel": "秋田県立田沢湖スポーツセンター",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=T221&c3=R01001&br=5G",
+"pp": 49700,
+"note": "禁煙未確認・現地交通込み"
+},
+{
+"resort": "白馬コルチナスキー場",
+"hotel": "ホテルグリーンプラザ白馬",
+"co": "トラベルイン",
+"url": "https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&tp=412&c1=18&c2=8021&c3=001006&br=5G",
+"pp": 50000,
+"note": "現地交通込み"
+}
+]
+}

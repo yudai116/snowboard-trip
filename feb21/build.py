@@ -1,0 +1,273 @@
+# data.py と stars.json から、template.html のデザインで比較ページ（index.html）を作る
+import json, os, re, html, sys
+S = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, S)
+from data import C, ROUTE, LV, TIN
+E = html.escape
+TPL = open(os.path.join(S, "template.html"), encoding="utf-8").read()
+STYLE = re.search(r"<style>.*?</style>", TPL, re.S).group(0)
+SCRIPT = re.search(r"<script>.*?</script>", TPL, re.S).group(0)
+STARS = json.load(open(os.path.join(S, "stars.json"), encoding="utf-8"))
+OTHERS = json.load(open(os.path.join(S, "others.json"), encoding="utf-8"))
+AREAS = [("niigata", "新潟"), ("nagano", "長野"), ("fukushima", "福島"), ("gunma", "群馬")]
+AREA_JA = dict(AREAS)
+TOMIN = 3000
+
+def yen(v): return f"¥{v:,}"
+
+for c in C:
+    s = STARS.get(c["id"], {})
+    c["star"] = s.get("star", 1); c["rev"] = s
+# 並び：★の多い順 → 同じ★の中は安い順
+C.sort(key=lambda c: (-c["star"], c["pp"]))
+for i, c in enumerate(C, 1): c["rank"] = i
+BY = {c["id"]: c for c in C}
+cheapest = min(c["pp"] for c in C if not c["incomplete"])
+
+REC = json.load(open(os.path.join(S, "rec.json"), encoding="utf-8"))  # おすすめ（全体・エリア別・目的別）
+
+def stars_txt(n): return "★" * n + "☆" * (3 - n)
+def title(c): return f'{c["resort"]}＋{c["hotel"]}'
+
+def badges(c):
+    b = []
+    if c["id"] == REC["all"]["id"]: b.append('<span class="badge best">おすすめ</span>')
+    if c["pp"] == cheapest: b.append('<span class="badge cheap">最安</span>')
+    b.append(f'<span class="badge">{stars_txt(c["star"])}</span>')
+    if c["l2"] == 0 and "込み" in c["l2txt"]: b.append('<span class="badge">2日券込み</span>')
+    if c["rb"] == 0 or (c["src"] == "ORION"): b.append('<span class="badge">レンタル込み</span>')
+    if "0分" in c["slope"] or "1分" in c["slope"]: b.append('<span class="badge fast">ゲレンデ目の前</span>')
+    if c.get("tomin"): b.append('<span class="badge">都民割の対象</span>')
+    b.append(f'<span class="badge">{AREA_JA[c["area"]]}</span><span class="badge">{E(c["co"])}</span>')
+    return "".join(b)
+
+def levels(c):
+    for k, v in LV.items():
+        if k in c["resort"]:
+            return f'<div class="levels"><span class="lv g"><i></i>初級 {v[0]}%</span><span class="lv r"><i></i>中級 {v[1]}%</span><span class="lv k"><i></i>上級 {v[2]}%</span></div>'
+    return ""
+
+def breakdown(c):
+    rows = [f'<tr><td>ツアー代金 4名1室<small>{yen(c["p4"])} × 4人（往復新幹線・宿2食・リフト）</small></td><td>{yen(c["p4"]*4)}</td></tr>',
+            f'<tr><td>ツアー代金 2名1室<small>{yen(c["p2"])} × 2人</small></td><td>{yen(c["p2"]*2)}</td></tr>']
+    if c["l2"]:
+        rows.append(f'<tr><td>2日目のリフト<small>{E(c["l2txt"])} × 6人</small></td><td>{yen(c["l2"]*6)}</td></tr>')
+    elif c["l2"] is None:
+        rows.append(f'<tr><td>2日目のリフト<small>{E(c["l2txt"])}</small></td><td>未確認</td></tr>')
+    else:
+        rows.append(f'<tr><td>リフト<small>{E(c["l2txt"])}</small></td><td>込み</td></tr>')
+    if c["local"]:
+        rows.append(f'<tr><td>駅⇔宿・ゲレンデの交通（各自払い）<small>{E(c["localtxt"])} × 6人</small></td><td>{yen(c["local"]*6)}</td></tr>')
+    else:
+        rows.append(f'<tr><td>駅⇔宿・ゲレンデの交通<small>{E(c["localtxt"])}</small></td><td>¥0</td></tr>')
+    tot = c["pp"] * 6
+    lab = "合計（6人） ／ 1人あたり" + ("（2日目リフト別）" if c["incomplete"] else "")
+    rows.append(f'<tr class="total"><td>{lab}</td><td>{yen(tot)} ／ {yen(c["pp"])}</td></tr>')
+    if c.get("tomin"):
+        rows.append(f'<tr><td>都民なら<small>東京都「被災地応援ツアー」1人1泊¥3,000引き（トラベルインに申請・後日返金。枠がなくなると終了）</small></td><td>{yen(c["pp"]-TOMIN)}</td></tr>')
+    if c["rb"] is None:
+        rows.append('<tr class="rental"><td>レンタル（借りる人だけ）<small>ツアーに込みのレンタルなし。現地で借りる（料金は未確認）</small></td><td>未確認</td></tr>')
+    else:
+        note = c.get("rentnote") or f'ボードセット 2日 {yen(c["rb"])}＋ウェア 2日 {yen(c["rw"])}'
+        rows.append(f'<tr class="rental"><td>レンタル（借りる人だけ・1人あたり）<small>{E(note)}</small></td><td>＋{yen(c["rb"]+c["rw"])}</td></tr>')
+    return '<table class="breakdown">' + "".join(rows) + "</table>"
+
+def review_block(c):
+    r = c["rev"]
+    if not r or not r.get("score"):
+        return f'<p class="muted">口コミ（楽天トラベル）：{E(r.get("note","未確認")) if r else "未確認"}</p>'
+    sub = "・".join(f"{k}{v}" for k, v in (r.get("items") or {}).items())
+    s = f'<p class="muted">楽天トラベル <b>{r["score"]}</b>（{r["count"]}件）{("｜" + E(sub)) if sub else ""}</p>'
+    if r.get("food"): s += f'<p class="pro">ご飯の実態：{E(r["food"])}</p>'
+    if r.get("worry"): s += f'<p class="con">口コミで気になる点：{E(r["worry"])}</p>'
+    return s
+
+def info(c):
+    r = c["rev"] or {}
+    bath = r.get("bath") or c["bath"]
+    items = [("滑れる時間", f'1日目：{c["ski1"]}<br>2日目：{c["ski2"]}'),
+             ("宿⇔ゲレンデ", c["slope"]), ("駅から宿", f'{ROUTE[c["route"]]}<br>{c["station"]}'),
+             ("食事", c["meal"]), ("お風呂", bath), ("レンタル", c["rent"]), ("リフト券", c["lift"]),
+             ("空き（2/21）", c.get("avail") or AVAIL[c["src"]]), ("禁煙", r.get("smoke") or "全室禁煙（ツアーの表示）" if c["src"]=="TIN" else (r.get("smoke") or "禁煙の部屋（ツアーの表示）"))]
+    lis = "".join(f'<tr><td>{k}</td><td>{v if "<br>" in v else E(v)}</td></tr>' for k, v in items)
+    return f'<table class="breakdown info">{lis}</table>'
+
+AVAIL = {"TIN": "4名1室・2名1室とも「〇」（空きあり。何室かは出ない）",
+         "BH": "4名1室・2名1室とも在庫あり（表示上限9）。1予約9名まで、部屋タイプが違うと別予約",
+         "ORION": "在庫表示「☆」（意味は未確認）。リクエスト予約で、成立は申込後の回答待ち"}
+
+def card(c):
+    pc = "".join(f'<p class="pro">{E(p)}</p>' for p in c["pros"]) + "".join(f'<p class="con">{E(p)}</p>' for p in c["cons"])
+    if c["incomplete"]: pc += '<p class="con">金額は2日目のリフト代を含まない</p>'
+    sel = " selected" if c["id"] == REC["all"]["id"] else ""
+    return f'''
+      <article class="card{sel}" id="card-{c["id"]}" data-mode="{c["area"]}" data-plan="{c["id"]}">
+        <div class="card-head">
+          <div class="rank num">{c["rank"]}</div>
+          <div>
+            <h3>{E(title(c))}</h3>
+            <div class="badges"><span class="badge viewing"{"" if sel else " hidden"}>表示中</span>{badges(c)}</div>
+          </div>
+        </div>
+        <div class="price-row">
+          <div class="price-big num"><span class="yen">¥</span>{c["pp"]:,}{"<small>＋2日目リフト</small>" if c["incomplete"] else ""}</div>
+          <div class="price-unit">1人あたり（新幹線・宿2食・リフト2日・現地交通）</div>
+        </div>
+        {levels(c)}
+        <div class="pc">{pc}{review_block(c)}</div>
+        <details>
+          <summary>宿・滑走・レンタルの詳細</summary>
+          {info(c)}
+        </details>
+        <details>
+          <summary>料金の内訳を見る</summary>
+          {breakdown(c)}
+        </details>
+        <div class="btns">
+          <a class="btn" href="{E(c["url"])}" target="_blank" rel="noopener">このツアーを見る・予約 <small>{E(c["co"])}</small></a>
+          <button class="btn show" type="button" data-show="{c["id"]}">日程・キャンセル料を見る</button>
+        </div>
+      </article>'''
+
+STN = {"yuzawa": "越後湯沢", "nagano": "長野", "iiyama": "飯山", "ueda": "上田", "koriyama": "郡山", "karuizawa": "軽井沢"}
+TRAIN = {"yuzawa": "上越新幹線", "nagano": "北陸新幹線", "iiyama": "北陸新幹線", "ueda": "北陸新幹線", "koriyama": "東北新幹線", "karuizawa": "北陸新幹線"}
+def schedule(c):
+    st = STN[c["route"]]
+    d1 = [("朝", f'東京駅 発（{TRAIN[c["route"]]}）', "列車の時間帯は予約のときに選ぶ。上野・大宮からも乗れる", True),
+          ("", f'{st}駅 着', ROUTE[c["route"]].split(" ", 1)[1], False),
+          ("", "宿・ゲレンデへ", c["station"], False),
+          ("昼", "滑走", c["ski1"], True),
+          ("夜", "宿で夕食・お風呂", c["meal"].split("／")[0], False)]
+    d2 = [("朝", "朝食・チェックアウト", "荷物は宿かスキー場に預ける", False),
+          ("", "滑走", c["ski2"], True),
+          ("夕方", f'{st}駅へ戻る', c["station"].split("→")[1] if "→" in c["station"] else "", False),
+          ("夜", "東京駅 着", ROUTE[c["route"]].split(" ", 1)[1], True)]
+    def ol(lst): return "".join(f'<li{" class=\"key\"" if k else ""}><span class="t">{t}</span><span class="dot"></span><span class="what">{E(w)}<small>{E(s)}</small></span></li>' for t, w, s, k in lst)
+    hid = "" if c["id"] == REC["all"]["id"] else " hidden"
+    return f'''<div class="plan-block" data-plan="{c["id"]}"{hid}>
+      <div class="day"><h3>1日目 2/21（日）</h3><ol class="timeline">{ol(d1)}</ol></div>
+      <div class="day"><h3>2日目 2/22（月）</h3><ol class="timeline">{ol(d2)}</ol></div>
+      <p class="muted">時刻・所要時間は目安です。列車は予約の画面で時間帯を選びます（駅からのバスに間に合う時間を選ぶ）。</p>
+    </div>'''
+
+def cancel(c):
+    k = c["cancel"]; hid = "" if c["id"] == REC["all"]["id"] else " hidden"
+    steps = "".join(f'<div class="step {cl}">{E(a)}<b>{E(b)}</b></div>' for a, b, cl in k["steps"])
+    extra = ""
+    if c["route"] == "koriyama" or "シャトル" in c["localtxt"] and "予約" in c["localtxt"]:
+        extra = '<p class="muted">駅からのシャトルバスは別に予約（前日16〜17時まで）。</p>'
+    return f'''<div class="plan-block" data-plan="{c["id"]}"{hid}>
+      <div class="cancel"><h3>{E(k["who"])}（コース番号 {E(c["course"] or "")}）</h3><div class="steps">{steps}</div><p class="muted">{E(k["note"])}</p>{extra}</div>
+      <div class="cancel"><h3>リフト券・レンタル</h3><p class="muted">ツアーに込みのリフト券・レンタルはツアーのキャンセル料に含まれます。スキー場のWebで別に買うリフト券は、多くが購入後のキャンセル不可（八方・野沢・ネコマ・Hakuba Valley共通券）。猪苗代のWeb予約は当日中なら無料。</p></div>
+    </div>'''
+
+def verdict(rec, mode, label, hidden):
+    c = BY[rec["id"]]
+    rs = "".join(f"<li>{E(x)}</li>" for x in rec["reasons"])
+    facts = f'''<dl class="facts"><div class="fact"><dt>移動</dt><dd>{E(ROUTE[c["route"]].split(" ")[0].replace("東京→",""))}</dd></div>
+      <div class="fact"><dt>宿</dt><dd>{stars_txt(c["star"])}</dd></div>
+      <div class="fact"><dt>予算5万</dt><dd>{("−" + yen(50000 - c["pp"])) if c["pp"] <= 50000 else ("+" + yen(c["pp"] - 50000))}</dd></div></dl>'''
+    return f'''
+  <section class="verdict"{' id="best"' if mode=="all" else ""} data-mode="{mode}" data-plan="{c["id"]}" aria-labelledby="best-{mode}"{" hidden" if hidden else ""}>
+    <span class="label">{E(label)}</span>
+    <h2 id="best-{mode}">{E(title(c))}</h2>
+    <div class="price-row">
+      <div class="price-big num"><span class="yen">¥</span>{c["pp"]:,}</div>
+      <div class="price-unit">1人あたり（6人・総額 {yen(c["pp"]*6)}）</div>
+    </div>
+    {facts}
+    <ul class="reasons">{rs}</ul>
+    <div class="deadline">無料で取り消せるのは <span class="num">1/31</span> まで。申込は <span class="num">2/11</span> まで</div>
+    <div class="btns">
+      <a class="btn" href="{E(c["url"])}" target="_blank" rel="noopener">このツアーを予約 <small>{E(c["co"])}</small></a>
+      <button class="btn show" type="button" data-show="{c["id"]}">日程・キャンセル料を見る</button>
+    </div>
+  </section>'''
+
+def purpose():
+    lis = ""
+    for p in REC["purpose"]:
+        c = BY[p["id"]]
+        lis += f'<tr><td><b>{E(p["what"])}</b><small>{E(p["why"])}</small></td><td><button class="btn show" type="button" data-show="{c["id"]}" style="min-height:40px">{E(c["hotel"].split("（")[0])} {yen(c["pp"])}</button></td></tr>'
+    return f'<section id="purpose" aria-labelledby="purpose-title"><h2 id="purpose-title">目的別のおすすめ</h2><table class="breakdown purpose">{lis}</table></section>'
+
+def others():
+    trs = "".join(f'<tr><td>{E(o["resort"])}＋{E(o["hotel"])}<small>{E(o["co"])}・{E(o["note"])}</small></td><td><a href="{E(o["url"])}" target="_blank" rel="noopener">{yen(o["pp"])}</a></td></tr>' for o in OTHERS["list"])
+    return f'<details><summary>そのほかの候補（{len(OTHERS["list"])}件・カードにしていないもの）</summary><p class="muted">{E(OTHERS["intro"])}</p><table class="breakdown">{trs}</table></details>'
+
+EXTRA_CSS = """
+<style>
+[hidden] { display: none !important; }
+.breakdown.info td:first-child { white-space: nowrap; color: var(--ink-2); font-size: 13px; width: 6.5em; vertical-align: top; }
+.breakdown.info td:last-child { text-align: left; white-space: normal; font-family: var(--font-body); font-size: 14px; }
+.breakdown.purpose td:last-child { white-space: normal; text-align: right; }
+.breakdown.purpose td small { display: block; }
+.price-big small { font-size: 14px; font-family: var(--font-body); color: var(--ink-2); margin-left: 4px; }
+.pc .muted { margin: 4px 0 0; display: block; }
+</style>"""
+
+def build():
+    allrec = REC["all"]
+    modes = '<button class="mode" type="button" data-mode="all" aria-pressed="true">すべて<small>%d件</small></button>' % len(C)
+    for a, ja in AREAS:
+        n = [c for c in C if c["area"] == a]
+        modes += f'<button class="mode" type="button" data-mode="{a}" aria-pressed="false">{ja}<small>{yen(min(c["pp"] for c in n))}〜</small></button>'
+    verdicts = verdict(allrec, "all", "いちばんおすすめ", False)
+    for a, ja in AREAS:
+        verdicts += verdict(REC[a], a, f"{ja}ならこれ", True)
+    bars = "".join(f'<button class="bar{" best" if c["id"]==allrec["id"] else ""}" type="button" data-mode="{c["area"]}" data-plan="{c["id"]}" data-value="{c["pp"]}" aria-pressed="{str(c["id"]==allrec["id"]).lower()}"><span class="name">{c["rank"]}. {E(c["resort"].split("（")[0])}＋{E(c["hotel"].split("（")[0])}{"※" if c["incomplete"] else ""}</span><span class="val num">{yen(c["pp"])}</span><span class="track"><span class="fill" style="display:block;width:80%"></span></span></button>' for c in C)
+    cards = "".join(card(c) for c in C)
+    sch = "".join(schedule(c) for c in C); can = "".join(cancel(c) for c in C)
+    first = BY[allrec["id"]]
+    notes = "".join(f'<div class="note{(" " + n.get("cls","")) if n.get("cls") else ""}"><b>{E(n["t"])}</b>{E(n["b"])}</div>' for n in REC["notes"])
+    excl = "".join(f"<li>{E(x)}</li>" for x in REC["excluded"])
+    srcs = "".join(f'<li><a href="{E(u)}" target="_blank" rel="noopener">{E(t)}</a></li>' for t, u in REC["sources"])
+    body = f'''<title>スノボ旅行 新幹線おまかせ 2/21〜22</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+{STYLE}{EXTRA_CSS}
+<div class="wrap">
+  <header class="hero-band">
+    <div>
+      <div class="eyebrow">SNOWBOARD TRIP</div>
+      <h1>新幹線で行く 1泊2日（行き先おまかせ）</h1>
+      <div class="trip-meta"><span>2/21（日）〜22（月）</span><span>6人（男4・女2）</span><span>予算 4〜5万円/人</span><span>2026/12/12 調査</span></div>
+    </div>
+    <div>
+      <div class="mode-label" id="mode-label">エリアで選ぶ（全部 新幹線）</div>
+      <div class="modes" role="group" aria-labelledby="mode-label">{modes}</div>
+    </div>
+    <svg class="ridge" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44 L0 30 L40 18 L70 26 L120 6 L160 22 L200 12 L250 28 L300 4 L340 20 L370 14 L400 24 L400 44 Z"/></svg>
+  </header>
+  {verdicts}
+  <nav class="toc" aria-label="目次"><a href="#best">結論</a><a href="#purpose">目的別</a><a href="#compare">候補</a><a href="#schedule">日程</a><a href="#cancel">キャンセル料</a><a href="#notes">注意</a><a href="#more">詳細</a></nav>
+  {purpose()}
+  <section id="compare" aria-labelledby="compare-title">
+    <h2 id="compare-title">候補を比べる <small id="compare-count">おすすめ順・全{len(C)}件</small></h2>
+    <p class="muted">並びは宿の★が多い順、同じ★の中は安い順。金額は1人あたり（4名1室×4人＋2名1室×2人の平均）で、往復新幹線・宿2食・リフト2日・駅からの交通を含み、レンタルは別。※は2日目のリフト代が未確認。★★★＝天然温泉の大浴場・楽天トラベル3.5以上・100件以上、★★＝3.0以上・15件以上、★＝それ以外（悪いという意味ではなく、確かめられた特長が少ないという意味）。</p>
+    <div class="bars" aria-label="1人あたりの費用の比較">{bars}</div>
+    <div class="cards">{cards}</div>
+  </section>
+  <section id="schedule" aria-labelledby="schedule-title"><h2 id="schedule-title">日程</h2>
+    <div class="viewing-bar">表示中：<b data-plan-name>{E(title(first))}</b></div>{sch}</section>
+  <section id="cancel" aria-labelledby="cancel-title"><h2 id="cancel-title">キャンセル料</h2>
+    <div class="viewing-bar">表示中：<b data-plan-name>{E(title(first))}</b></div>{can}</section>
+  <section id="notes" aria-labelledby="notes-title"><h2 id="notes-title">注意</h2><div class="notes">{notes}</div></section>
+  <section id="more" aria-labelledby="more-title"><h2 id="more-title">詳細</h2>
+    <div class="more">
+      {others()}
+      <details><summary>除外した候補と理由</summary><ul>{excl}</ul></details>
+      <details><summary>出典URL</summary><ul>{srcs}</ul></details>
+    </div>
+    <p class="muted">{E(REC["volume"])}</p>
+  </section>
+  <footer>料金・空きは 2026/12/12 時点。予約前に各サイトで確認してください。</footer>
+</div>
+{SCRIPT}'''
+    open(os.path.join(S, "index.html"), "w", encoding="utf-8").write("<!DOCTYPE html>\n<html lang=\"ja\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"claude:search\" content=\"新幹線で行く1泊2日のスノーボード旅行ツアーの比較ページ。6人分の1人あたり総額を横棒と候補カードで比べ、エリア（新潟・長野・福島・群馬）で絞り込める。各候補に料金の内訳、口コミ、日程、キャンセル料、予約先のリンクがある。スキーツアー比較・旅行プラン表。\">\n" + body + "\n</html>\n")
+    print("ok", len(C), "cards")
+
+if __name__ == "__main__":
+    build()

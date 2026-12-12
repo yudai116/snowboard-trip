@@ -7,6 +7,10 @@ E = html.escape
 TPL = open(os.path.join(S, "template.html"), encoding="utf-8").read()
 STYLE = re.search(r"<style>.*?</style>", TPL, re.S).group(0)
 SCRIPT = re.search(r"<script>.*?</script>", TPL, re.S).group(0)
+SCRIPT = SCRIPT.replace("state.plan = firstVerdict ? firstVerdict.dataset.plan : null;",
+  "state.plan = firstVerdict ? firstVerdict.dataset.plan : (document.querySelector('.card') || {dataset: {}}).dataset.plan || null;")
+SCRIPT = SCRIPT.replace("if (v && v.dataset.plan) state.plan = v.dataset.plan;",
+  "if (v && v.dataset.plan) state.plan = v.dataset.plan; else { var fc = document.querySelector(mode === 'all' ? '.card' : '.card[data-mode=' + mode + ']'); if (fc) state.plan = fc.dataset.plan; }")
 STARS = json.load(open(os.path.join(S, "stars.json"), encoding="utf-8"))
 OTHERS = json.load(open(os.path.join(S, "others.json"), encoding="utf-8"))
 AREAS = [("niigata", "新潟"), ("nagano", "長野"), ("fukushima", "福島"), ("gunma", "群馬")]
@@ -22,6 +26,7 @@ for c in C:
 C.sort(key=lambda c: (-c["star"], c["pp"]))
 for i, c in enumerate(C, 1): c["rank"] = i
 BY = {c["id"]: c for c in C}
+DEF = C[0]["id"]  # 最初に選ばれている候補（一覧の先頭）
 cheapest = min(c["pp"] for c in C if not c["incomplete"])
 
 REC = json.load(open(os.path.join(S, "rec.json"), encoding="utf-8"))  # おすすめ（全体・エリア別・目的別）
@@ -31,7 +36,6 @@ def title(c): return f'{c["resort"]}＋{c["hotel"]}'
 
 def badges(c):
     b = []
-    if c["id"] == REC["all"]["id"]: b.append('<span class="badge best">おすすめ</span>')
     if c["pp"] == cheapest: b.append('<span class="badge cheap">最安</span>')
     b.append(f'<span class="badge">{stars_txt(c["star"])}</span>')
     if c["l2"] == 0 and "込み" in c["l2txt"]: b.append('<span class="badge">2日券込み</span>')
@@ -99,7 +103,7 @@ AVAIL = {"TIN": "4名1室・2名1室とも「〇」（空きあり。何室か�
 def card(c):
     pc = "".join(f'<p class="pro">{E(p)}</p>' for p in c["pros"]) + "".join(f'<p class="con">{E(p)}</p>' for p in c["cons"])
     if c["incomplete"]: pc += '<p class="con">金額は2日目のリフト代を含まない</p>'
-    sel = " selected" if c["id"] == REC["all"]["id"] else ""
+    sel = " selected" if c["id"] == DEF else ""
     return f'''
       <article class="card{sel}" id="card-{c["id"]}" data-mode="{c["area"]}" data-plan="{c["id"]}">
         <div class="card-head">
@@ -143,7 +147,7 @@ def schedule(c):
           ("夕方", f'{st}駅へ戻る', c["station"].split("→")[1] if "→" in c["station"] else "", False),
           ("夜", "東京駅 着", ROUTE[c["route"]].split(" ", 1)[1], True)]
     def ol(lst): return "".join(f'<li{" class=\"key\"" if k else ""}><span class="t">{t}</span><span class="dot"></span><span class="what">{E(w)}<small>{E(s)}</small></span></li>' for t, w, s, k in lst)
-    hid = "" if c["id"] == REC["all"]["id"] else " hidden"
+    hid = "" if c["id"] == DEF else " hidden"
     return f'''<div class="plan-block" data-plan="{c["id"]}"{hid}>
       <div class="day"><h3>1日目 2/21（日）</h3><ol class="timeline">{ol(d1)}</ol></div>
       <div class="day"><h3>2日目 2/22（月）</h3><ol class="timeline">{ol(d2)}</ol></div>
@@ -151,7 +155,7 @@ def schedule(c):
     </div>'''
 
 def cancel(c):
-    k = c["cancel"]; hid = "" if c["id"] == REC["all"]["id"] else " hidden"
+    k = c["cancel"]; hid = "" if c["id"] == DEF else " hidden"
     steps = "".join(f'<div class="step {cl}">{E(a)}<b>{E(b)}</b></div>' for a, b, cl in k["steps"])
     extra = ""
     if c["route"] == "koriyama" or "シャトル" in c["localtxt"] and "予約" in c["localtxt"]:
@@ -212,13 +216,13 @@ def build():
     for a, ja in AREAS:
         n = [c for c in C if c["area"] == a]
         modes += f'<button class="mode" type="button" data-mode="{a}" aria-pressed="false">{ja}<small>{yen(min(c["pp"] for c in n))}〜</small></button>'
-    verdicts = verdict(allrec, "all", "いちばんおすすめ", False)
+    verdicts = ""
     for a, ja in AREAS:
         verdicts += verdict(REC[a], a, f"{ja}ならこれ", True)
-    bars = "".join(f'<button class="bar{" best" if c["id"]==allrec["id"] else ""}" type="button" data-mode="{c["area"]}" data-plan="{c["id"]}" data-value="{c["pp"]}" aria-pressed="{str(c["id"]==allrec["id"]).lower()}"><span class="name">{c["rank"]}. {E(c["resort"].split("（")[0])}＋{E(c["hotel"].split("（")[0])}{"※" if c["incomplete"] else ""}</span><span class="val num">{yen(c["pp"])}</span><span class="track"><span class="fill" style="display:block;width:80%"></span></span></button>' for c in C)
+    bars = "".join(f'<button class="bar" type="button" data-mode="{c["area"]}" data-plan="{c["id"]}" data-value="{c["pp"]}" aria-pressed="{str(c["id"]==DEF).lower()}"><span class="name">{c["rank"]}. {E(c["resort"].split("（")[0])}＋{E(c["hotel"].split("（")[0])}{"※" if c["incomplete"] else ""}</span><span class="val num">{yen(c["pp"])}</span><span class="track"><span class="fill" style="display:block;width:80%"></span></span></button>' for c in C)
     cards = "".join(card(c) for c in C)
     sch = "".join(schedule(c) for c in C); can = "".join(cancel(c) for c in C)
-    first = BY[allrec["id"]]
+    first = BY[DEF]
     notes = "".join(f'<div class="note{(" " + n.get("cls","")) if n.get("cls") else ""}"><b>{E(n["t"])}</b>{E(n["b"])}</div>' for n in REC["notes"])
     excl = "".join(f"<li>{E(x)}</li>" for x in REC["excluded"])
     srcs = "".join(f'<li><a href="{E(u)}" target="_blank" rel="noopener">{E(t)}</a></li>' for t, u in REC["sources"])
@@ -242,7 +246,7 @@ def build():
     <svg class="ridge" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44 L0 30 L40 18 L70 26 L120 6 L160 22 L200 12 L250 28 L300 4 L340 20 L370 14 L400 24 L400 44 Z"/></svg>
   </header>
   {verdicts}
-  <nav class="toc" aria-label="目次"><a href="#best">結論</a><a href="#purpose">目的別</a><a href="#compare">候補</a><a href="#schedule">日程</a><a href="#cancel">キャンセル料</a><a href="#notes">注意</a><a href="#more">詳細</a></nav>
+  <nav class="toc" aria-label="目次"><a href="#purpose">目的別</a><a href="#compare">候補</a><a href="#schedule">日程</a><a href="#cancel">キャンセル料</a><a href="#notes">注意</a><a href="#more">詳細</a></nav>
   {purpose()}
   <section id="compare" aria-labelledby="compare-title">
     <h2 id="compare-title">候補を比べる <small id="compare-count">おすすめ順・全{len(C)}件</small></h2>

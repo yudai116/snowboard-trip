@@ -250,6 +250,12 @@ def others():
 EXTRA_CSS = """
 <style>
 [hidden] { display: none !important; }
+.sorts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0 4px; }
+.sorts span { font-size: 13px; color: var(--ink-2); margin-right: 2px; }
+.sortbtn { min-height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.sortbtn[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.sortbtn:focus-visible { outline: 3px solid var(--ice); outline-offset: 2px; }
+.sort-note { margin: 0 0 8px; font-size: 13px; }
 .gspec { display: flex; flex-wrap: wrap; gap: 6px; }
 .gs { font-size: 13px; padding: 4px 10px; border-radius: 8px; background: var(--surface-2); color: var(--ink-2); }
 .gs b { font-size: 18px; color: var(--ink); margin: 0 2px; }
@@ -280,7 +286,7 @@ def build():
     verdicts = ""
     for a, ja in AREAS:
         verdicts += verdict(REC[a], a, f"{ja}ならこれ", True)
-    bars = "".join(f'<button class="bar" type="button" data-mode="{c["area"]}" data-plan="{c["id"]}" data-value="{c["pp"]}" aria-pressed="{str(c["id"]==DEF).lower()}"><span class="name">{c["rank"]}. {E(c["resort"].split("（")[0])}＋{E(c["hotel"].split("（")[0])}{"※" if c["incomplete"] else ""}（リフト{c["gel"]["lifts"]}本{"・少" if c["few"] else ""}）</span><span class="val num">{yen(c["pp"])}</span><span class="track"><span class="fill" style="display:block;width:80%"></span></span></button>' for c in C)
+    bars = "".join(f'<button class="bar" type="button" data-mode="{c["area"]}" data-plan="{c["id"]}" data-value="{c["pp"]}" data-lifts="{c["gel"]["lifts"]}" data-star="{c["star"]}" data-rank="{c["rank"]}" aria-pressed="{str(c["id"]==DEF).lower()}"><span class="name">{c["rank"]}. {E(c["resort"].split("（")[0])}＋{E(c["hotel"].split("（")[0])}{"※" if c["incomplete"] else ""}（{"★"*c["star"]}・リフト{c["gel"]["lifts"]}本{"・少" if c["few"] else ""}）</span><span class="val num">{yen(c["pp"])}</span><span class="track"><span class="fill" style="display:block;width:80%"></span></span></button>' for c in C)
     cards = "".join(card(c) for c in C)
     sch = "".join(schedule(c) for c in C); can = "".join(cancel(c) for c in C)
     first = BY[DEF]
@@ -312,7 +318,9 @@ def build():
   <section id="compare" aria-labelledby="compare-title">
     <h2 id="compare-title">候補を比べる <small id="compare-count">おすすめ順・全{len(C)}件</small></h2>
     <p class="muted">並びは宿の★が多い順、同じ★の中はリフト5本以下のゲレンデを後ろにして安い順。リフト5本以下は滑れる範囲が狭いので赤で示しています。金額は1人あたり（4名1室×4人＋2名1室×2人の平均）で、往復新幹線・宿2食・リフト2日・駅からの交通を含み、レンタルは別。※は2日目のリフト代が未確認。★★★＝天然温泉の大浴場・楽天トラベル3.5以上・100件以上、★★＝3.0以上・15件以上、★＝それ以外（悪いという意味ではなく、確かめられた特長が少ないという意味）。</p>
-    <div class="bars" aria-label="1人あたりの費用の比較">{bars}</div>
+    <div class="sorts" role="group" aria-label="棒グラフの並べ替え"><span>並べ替え</span><button type="button" class="sortbtn" data-sort="rank" aria-pressed="true">総合</button><button type="button" class="sortbtn" data-sort="price" aria-pressed="false">金額</button><button type="button" class="sortbtn" data-sort="lifts" aria-pressed="false">リフト数</button><button type="button" class="sortbtn" data-sort="star" aria-pressed="false">ホテルの★</button></div>
+    <p class="muted sort-note" id="sort-note">総合＝★の多い順→リフト5本以下を後ろ→安い順</p>
+    <div class="bars" id="bars" aria-label="1人あたりの費用の比較">{bars}</div>
     <div class="cards">{cards}</div>
   </section>
   <section id="schedule" aria-labelledby="schedule-title"><h2 id="schedule-title">日程</h2>
@@ -330,8 +338,26 @@ def build():
   </section>
   <footer>料金・空きは 2026/12/12 時点。予約前に各サイトで確認してください。</footer>
 </div>
-{SCRIPT}'''
-    open(os.path.join(S, "index.html"), "w", encoding="utf-8").write("<!DOCTYPE html>\n<html lang=\"ja\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"claude:search\" content=\"新幹線で行く1泊2日のスノーボード旅行ツアーの比較ページ。6人分の1人あたり総額を横棒と候補カードで比べ、エリア（新潟・長野・福島・群馬）で絞り込める。各候補に宿とゲレンデの写真、料金の内訳、口コミ、日程、キャンセル料、予約先のリンクがある。スキーツアー比較・旅行プラン表。\">\n" + body + "\n</html>\n")
+{SCRIPT}
+<script>
+{{
+  const box = document.getElementById("bars"), note = document.getElementById("sort-note");
+  const num = (b, k) => Number(b.dataset[k]) || 0;
+  const rules = {{
+    rank: [(a, b) => num(a, "rank") - num(b, "rank"), "総合＝★の多い順→リフト5本以下を後ろ→安い順"],
+    price: [(a, b) => num(a, "value") - num(b, "value") || num(a, "rank") - num(b, "rank"), "1人あたりの金額が安い順"],
+    lifts: [(a, b) => num(b, "lifts") - num(a, "lifts") || num(a, "value") - num(b, "value"), "リフトが多い順（同じ本数なら安い順）"],
+    star: [(a, b) => num(b, "star") - num(a, "star") || num(a, "value") - num(b, "value"), "ホテルの★が多い順（同じ★なら安い順）"]
+  }};
+  document.querySelectorAll(".sortbtn").forEach(btn => btn.addEventListener("click", () => {{
+    const [cmp, text] = rules[btn.dataset.sort];
+    [...box.querySelectorAll(".bar")].sort(cmp).forEach(b => box.appendChild(b));
+    document.querySelectorAll(".sortbtn").forEach(x => x.setAttribute("aria-pressed", String(x === btn)));
+    note.textContent = text;
+  }}));
+}}
+</script>'''
+    open(os.path.join(S, "index.html"), "w", encoding="utf-8").write("<!DOCTYPE html>\n<html lang=\"ja\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"claude:search\" content=\"新幹線で行く1泊2日のスノーボード旅行ツアーの比較ページ。6人分の1人あたり総額を横棒と候補カードで比べ、エリア（新潟・長野・福島・群馬）で絞り込める。費用の棒は総合・金額・リフト数・ホテルの★で並べ替えられる。各候補に宿とゲレンデの写真、料金の内訳、口コミ、日程、キャンセル料、予約先のリンクがある。スキーツアー比較・旅行プラン表。\">\n" + body + "\n</html>\n")
     print("ok", len(C), "cards")
 
 if __name__ == "__main__":

@@ -293,7 +293,7 @@ def build():
     notes = "".join(f'<div class="note{(" " + n.get("cls","")) if n.get("cls") else ""}"><b>{E(n["t"])}</b>{E(n["b"])}</div>' for n in REC["notes"])
     excl = "".join(f"<li>{E(x)}</li>" for x in REC["excluded"])
     srcs = "".join(f'<li><a href="{E(u)}" target="_blank" rel="noopener">{E(t)}</a></li>' for t, u in REC["sources"])
-    body = f'''<title>スノボ旅行 新幹線おまかせ 2/21〜22</title>
+    body = f'''<title>鎌パスノボv2</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

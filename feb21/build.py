@@ -303,7 +303,7 @@ def build():
   <header class="hero-band">
     <div>
       <div class="eyebrow">SNOWBOARD TRIP</div>
-      <h1>新幹線で行く 1泊2日（行き先おまかせ）</h1>
+      <h1>鎌パスノボv2</h1>
       <div class="trip-meta"><span>2/21（日）〜22（月）</span><span>6人（男4・女2）</span><span>予算 4〜5万円/人</span><span>2026/12/12 調査</span></div>
     </div>
     <div>

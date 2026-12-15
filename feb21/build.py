@@ -232,20 +232,49 @@ def verdict(rec, mode, label, hidden):
     </div>
   </section>'''
 
+def fcheck(c):
+    F = REC["filter"]; r = c["rev"] or {}
+    cl = (r.get("items") or {}).get("清潔さ"); n = r.get("count") or 0
+    if cl and n >= 15: a = ("○ " if cl >= 3.5 else "× ") + f"清潔さ{cl}（{n:,}件）"
+    elif cl: a = f"△ 清潔さ{cl}（口コミ{n}件で少ない）"
+    else: a = "△ 楽天の清潔さの評価なし"
+    b = F["bath"].get(c["id"], "△ 未確認")
+    ml = c["meal"]; parts = ml.split("／")
+    if "未確認" in ml: m = "△ 食事の内容は未確認"
+    elif len(parts) == 2 and all(re.search("バイキング|ビュッフェ", p) and "ハーフ" not in p for p in parts): m = "○ " + ml
+    else: m = "× " + ml
+    st = c["station"]
+    if re.search("JR上越線|長野電鉄|磐越西線|しなの鉄道", st.split("、または")[0]): t = "× " + st.split("→")[0] + "から在来線に乗り換え"
+    else: t = "○ " + "→".join(st.split("→")[:2])
+    if c["incomplete"]: p = f"△ {yen(c['pp'])}＋2日目リフト（未確認）"
+    elif c["pp"] <= 45000: p = f"○ {yen(c['pp'])}"
+    else: p = f"× {yen(c['pp'])}"
+    return [a, b, m, t, p]
+
 def filt():
     F = REC.get("filter")
     if not F: return ""
-    heads = ["綺麗", "バス・トイレ", "朝夕バイキング", "駅からバス", "¥45,000以下"]
-    rows = ""
-    for x in F["rows"]:
+    heads = ["綺麗", "バス・トイレ", "朝夕バイキング", "新幹線駅からバス", "¥45,000以下"]
+    items = []
+    for c in C:
+        ch = fcheck(c); ok = all(v.startswith("○") for v in ch)
+        note = F["manual_notes"].get(c["id"]) or ("" if ok else "外れた条件：" + "・".join(h for h, v in zip(heads, ch) if not v.startswith("○")))
+        items.append((not ok, -sum(v.startswith("○") for v in ch), c["pp"], dict(id=c["id"], ok=ok, c=ch, note=note)))
+    for x in F["extra"]:
+        items.append((True, -sum(v.startswith("○") for v in x["c"]), 99999, x))
+    items.sort(key=lambda t: t[:3])
+    rows = ""; npass = 0
+    for *_, x in items:
+        npass += x["ok"]
         if x.get("id"):
-            c = BY[x["id"]]; name = title(c); url = c["url"]
+            c = BY[x["id"]]; name = f'{c["rank"]}. ' + title(c); url = c["url"]
             btn = f'<button class="btn show" type="button" data-show="{c["id"]}" style="min-height:44px">カードの日程・キャンセル料を見る</button>'
         else:
-            name = x["name"]; url = x["url"]; btn = ""
+            name = x["name"] + "（カード外）"; url = x["url"]; btn = ""
         chips = "".join(f'<li class="{"ok" if v.startswith("○") else ("ng" if v.startswith("×") else "un")}"><span>{E(h)}</span>{E(v)}</li>' for h, v in zip(heads, x["c"]))
-        rows += f'''<div class="fl{" pass" if x["ok"] else ""}"><div class="fl-h"><b>{"✓ 条件に合う" if x["ok"] else "外れた"}</b><a href="{E(url)}" target="_blank" rel="noopener">{E(name)} ↗</a></div><ul>{chips}</ul><p class="muted">{E(x["note"])}</p>{btn}</div>'''
-    return f'<section id="filter" aria-labelledby="filter-title"><h2 id="filter-title">条件で絞った結果</h2><p class="muted">{E(F["intro"])}</p><div class="fl-grid">{rows}</div></section>'
+        n_ok = sum(v.startswith("○") for v in x["c"])
+        rows += f'''<div class="fl{" pass" if x["ok"] else ""}"><div class="fl-h"><b>{"✓ 条件に合う" if x["ok"] else f"外れた（○ {n_ok}/5）"}</b><a href="{E(url)}" target="_blank" rel="noopener">{E(name)} ↗</a></div><ul>{chips}</ul>{f'<p class="muted">{E(x["note"])}</p>' if x["note"] else ""}{btn}</div>'''
+    return f'<section id="filter" aria-labelledby="filter-title"><h2 id="filter-title">条件で絞った結果 <small>{npass}件が合う・全{len(items)}件</small></h2><p class="muted">{E(F["intro"])}</p><div class="fl-grid">{rows}</div></section>'
 
 def purpose():
     lis = ""

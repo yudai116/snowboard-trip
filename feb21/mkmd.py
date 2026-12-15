@@ -20,11 +20,15 @@ for p in REC["purpose"]:
 F = REC.get("filter")
 if F:
     w("\n### 条件で絞った結果\n"); w(F["intro"] + "\n")
-    w("| 結果 | プラン | 綺麗 | バス・トイレ | 朝夕バイキング | 駅からバス | ¥45,000以下 | 補足 |\n|---|---|---|---|---|---|---|---|")
-    for x in F["rows"]:
-        n = nm(BY[x["id"]]) if x.get("id") else x["name"]
-        u = BY[x["id"]]["url"] if x.get("id") else x["url"]
-        w(f'| {"✓ 合う" if x["ok"] else "外れ"} | [{n}]({u}) | ' + " | ".join(x["c"]) + f' | {x["note"]} |')
+    w("| 結果 | プラン | 綺麗 | バス・トイレ | 朝夕バイキング | 新幹線駅からバス | ¥45,000以下 |\n|---|---|---|---|---|---|---|")
+    rows = []
+    for c in C:
+        ch = B.fcheck(c); ok = all(v.startswith("○") for v in ch)
+        rows.append((not ok, -sum(v.startswith("○") for v in ch), c["pp"], f"{c['rank']}. {nm(c)}", c["url"], ok, ch))
+    for x in F["extra"]:
+        rows.append((True, -sum(v.startswith("○") for v in x["c"]), 99999, x["name"] + "（カード外）", x["url"], False, x["c"]))
+    for nf, no, _, n, u, ok, ch in sorted(rows, key=lambda t: t[:3]):
+        w(f'| {"✓ 合う" if ok else f"外れ（○{-no}/5）"} | [{n}]({u}) | ' + " | ".join(ch) + " |")
 w("\n## 2. 比較表（★の多い順→安い順）\n")
 w("同じ★の中はリフト5本以下を後ろにして安い順。★★★＝天然温泉の大浴場・楽天トラベル3.5以上・100件以上、★★＝3.0以上・15件以上、★＝それ以外（悪いのではなく、確かめられた特長が少ないという意味）。口コミはすべて楽天トラベルにそろえた。\n")
 w("| # | ★ | エリア | プラン | リフト/コース | 会社 | 東京→駅 | 1人あたり | 都民なら | レンタル/人（2日） | 楽天 |\n|---|---|---|---|---|---|---|---|---|---|---|")

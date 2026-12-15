@@ -208,5 +208,12 @@
 "hcredit": "トラベルイン",
 "gel": "g_manza",
 "gsrc": "https://www.travel-inn.co.jp/ski/wp-content/uploads/2020/11/gunma_manza_1-9.jpg"
+},
+"suga_swiss": {
+"hotel": "h_suga_swiss",
+"hsrc": "https://www.travel-inn.co.jp/ski/images/hotel/09158.jpg",
+"hcredit": "トラベルイン",
+"gel": "g_sugadaira",
+"gsrc": "https://www.travel-inn.co.jp/ski/wp-content/uploads/2020/11/nagano_sugadaira_1-18.jpg"
 }
 }

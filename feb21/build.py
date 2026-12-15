@@ -232,6 +232,21 @@ def verdict(rec, mode, label, hidden):
     </div>
   </section>'''
 
+def filt():
+    F = REC.get("filter")
+    if not F: return ""
+    heads = ["綺麗", "バス・トイレ", "朝夕バイキング", "駅からバス", "¥45,000以下"]
+    rows = ""
+    for x in F["rows"]:
+        if x.get("id"):
+            c = BY[x["id"]]; name = title(c); url = c["url"]
+            btn = f'<button class="btn show" type="button" data-show="{c["id"]}" style="min-height:44px">カードの日程・キャンセル料を見る</button>'
+        else:
+            name = x["name"]; url = x["url"]; btn = ""
+        chips = "".join(f'<li class="{"ok" if v.startswith("○") else ("ng" if v.startswith("×") else "un")}"><span>{E(h)}</span>{E(v)}</li>' for h, v in zip(heads, x["c"]))
+        rows += f'''<div class="fl{" pass" if x["ok"] else ""}"><div class="fl-h"><b>{"✓ 条件に合う" if x["ok"] else "外れた"}</b><a href="{E(url)}" target="_blank" rel="noopener">{E(name)} ↗</a></div><ul>{chips}</ul><p class="muted">{E(x["note"])}</p>{btn}</div>'''
+    return f'<section id="filter" aria-labelledby="filter-title"><h2 id="filter-title">条件で絞った結果</h2><p class="muted">{E(F["intro"])}</p>{rows}</section>'
+
 def purpose():
     lis = ""
     for p in REC["purpose"]:
@@ -250,6 +265,19 @@ def others():
 EXTRA_CSS = """
 <style>
 [hidden] { display: none !important; }
+.fl { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px 16px; margin: 10px 0; border: 2px solid transparent; display: grid; gap: 8px; }
+.fl.pass { border-color: var(--good); }
+.fl-h { display: grid; gap: 2px; }
+.fl-h b { font-size: 13px; color: var(--ink-2); }
+.fl.pass .fl-h b { color: var(--good); }
+.fl-h a { font-weight: 700; font-size: 16px; color: var(--ink); }
+.fl ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.fl li { font-size: 14px; display: grid; grid-template-columns: 7.5em minmax(0,1fr); gap: 6px; padding: 4px 8px; border-radius: 8px; }
+.fl li span { color: var(--ink-2); font-size: 13px; }
+.fl li.ok { background: var(--good-soft); }
+.fl li.ng { background: var(--bad-soft); color: var(--bad); font-weight: 700; }
+.fl li.un { background: var(--warn-soft); }
+.fl p { margin: 0; }
 .sorts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0 4px; }
 .sorts span { font-size: 13px; color: var(--ink-2); margin-right: 2px; }
 .sortbtn { min-height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
@@ -313,7 +341,8 @@ def build():
     <svg class="ridge" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44 L0 30 L40 18 L70 26 L120 6 L160 22 L200 12 L250 28 L300 4 L340 20 L370 14 L400 24 L400 44 Z"/></svg>
   </header>
   {verdicts}
-  <nav class="toc" aria-label="目次"><a href="#purpose">目的別</a><a href="#compare">候補</a><a href="#schedule">日程</a><a href="#cancel">キャンセル料</a><a href="#notes">注意</a><a href="#more">詳細</a></nav>
+  <nav class="toc" aria-label="目次"><a href="#filter">絞り込み</a><a href="#purpose">目的別</a><a href="#compare">候補</a><a href="#schedule">日程</a><a href="#cancel">キャンセル料</a><a href="#notes">注意</a><a href="#more">詳細</a></nav>
+  {filt()}
   {purpose()}
   <section id="compare" aria-labelledby="compare-title">
     <h2 id="compare-title">候補を比べる <small id="compare-count">おすすめ順・全{len(C)}件</small></h2>
@@ -357,7 +386,7 @@ def build():
   }}));
 }}
 </script>'''
-    open(os.path.join(S, "index.html"), "w", encoding="utf-8").write("<!DOCTYPE html>\n<html lang=\"ja\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"claude:search\" content=\"新幹線で行く1泊2日のスノーボード旅行ツアーの比較ページ。6人分の1人あたり総額を横棒と候補カードで比べ、エリア（新潟・長野・福島・群馬）で絞り込める。費用の棒は総合・金額・リフト数・ホテルの★で並べ替えられる。各候補に宿とゲレンデの写真、料金の内訳、口コミ、日程、キャンセル料、予約先のリンクがある。スキーツアー比較・旅行プラン表。\">\n" + body + "\n</html>\n")
+    open(os.path.join(S, "index.html"), "w", encoding="utf-8").write("<!DOCTYPE html>\n<html lang=\"ja\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"claude:search\" content=\"新幹線で行く1泊2日のスノーボード旅行ツアーの比較ページ。6人分の1人あたり総額を横棒と候補カードで比べ、エリア（新潟・長野・福島・群馬）で絞り込める。条件（綺麗・バストイレ・朝夕バイキング・駅からバス・予算）で絞った結果もある。費用の棒は総合・金額・リフト数・ホテルの★で並べ替えられる。各候補に宿とゲレンデの写真、料金の内訳、口コミ、日程、キャンセル料、予約先のリンクがある。スキーツアー比較・旅行プラン表。\">\n" + body + "\n</html>\n")
     print("ok", len(C), "cards")
 
 if __name__ == "__main__":

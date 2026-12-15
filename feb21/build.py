@@ -245,7 +245,7 @@ def filt():
             name = x["name"]; url = x["url"]; btn = ""
         chips = "".join(f'<li class="{"ok" if v.startswith("○") else ("ng" if v.startswith("×") else "un")}"><span>{E(h)}</span>{E(v)}</li>' for h, v in zip(heads, x["c"]))
         rows += f'''<div class="fl{" pass" if x["ok"] else ""}"><div class="fl-h"><b>{"✓ 条件に合う" if x["ok"] else "外れた"}</b><a href="{E(url)}" target="_blank" rel="noopener">{E(name)} ↗</a></div><ul>{chips}</ul><p class="muted">{E(x["note"])}</p>{btn}</div>'''
-    return f'<section id="filter" aria-labelledby="filter-title"><h2 id="filter-title">条件で絞った結果</h2><p class="muted">{E(F["intro"])}</p>{rows}</section>'
+    return f'<section id="filter" aria-labelledby="filter-title"><h2 id="filter-title">条件で絞った結果</h2><p class="muted">{E(F["intro"])}</p><div class="fl-grid">{rows}</div></section>'
 
 def purpose():
     lis = ""
@@ -278,6 +278,26 @@ EXTRA_CSS = """
 .fl li.ng { background: var(--bad-soft); color: var(--bad); font-weight: 700; }
 .fl li.un { background: var(--warn-soft); }
 .fl p { margin: 0; }
+.fl-grid { display: grid; gap: 0 14px; }
+@media (min-width: 900px) {
+  .wrap { max-width: 1240px; padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+  .hero-band { margin-left: calc(-1 * max(32px, env(safe-area-inset-left, 0px))); margin-right: calc(-1 * max(32px, env(safe-area-inset-right, 0px))); padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); border-radius: 0 0 16px 16px; }
+  .hero-band h1 { font-size: 40px; line-height: 1.1; }
+  .modes { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 760px; }
+  .verdict { max-width: 760px; }
+  .toc { justify-content: center; }
+  .fl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .fl-grid .fl.pass { align-self: stretch; }
+  .breakdown.purpose { max-width: 900px; }
+  .bars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  #schedule .plan-block, #cancel .plan-block { max-width: 900px; }
+  #notes, #more { max-width: 900px; }
+}
+@media (min-width: 1200px) {
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 .sorts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0 4px; }
 .sorts span { font-size: 13px; color: var(--ink-2); margin-right: 2px; }
 .sortbtn { min-height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
@@ -386,7 +406,7 @@ def build():
   }}));
 }}
 </script>'''
-    open(os.path.join(S, "index.html"), "w", encoding="utf-8").write("<!DOCTYPE html>\n<html lang=\"ja\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"claude:search\" content=\"新幹線で行く1泊2日のスノーボード旅行ツアーの比較ページ。6人分の1人あたり総額を横棒と候補カードで比べ、エリア（新潟・長野・福島・群馬）で絞り込める。条件（綺麗・バストイレ・朝夕バイキング・駅からバス・予算）で絞った結果もある。費用の棒は総合・金額・リフト数・ホテルの★で並べ替えられる。各候補に宿とゲレンデの写真、料金の内訳、口コミ、日程、キャンセル料、予約先のリンクがある。スキーツアー比較・旅行プラン表。\">\n" + body + "\n</html>\n")
+    open(os.path.join(S, "index.html"), "w", encoding="utf-8").write("<!DOCTYPE html>\n<html lang=\"ja\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"claude:search\" content=\"新幹線で行く1泊2日のスノーボード旅行ツアーの比較ページ。6人分の1人あたり総額を横棒と候補カードで比べ、エリア（新潟・長野・福島・群馬）で絞り込める。条件（綺麗・バストイレ・朝夕バイキング・駅からバス・予算）で絞った結果もある。パソコンでは候補カードが2〜3列に並ぶ。費用の棒は総合・金額・リフト数・ホテルの★で並べ替えられる。各候補に宿とゲレンデの写真、料金の内訳、口コミ、日程、キャンセル料、予約先のリンクがある。スキーツアー比較・旅行プラン表。\">\n" + body + "\n</html>\n")
     print("ok", len(C), "cards")
 
 if __name__ == "__main__":

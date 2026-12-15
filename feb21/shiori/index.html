@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>猪苗代スノボ旅行 2/21 しおり</title>
+<meta name="claude:search" content="絶景・猪苗代スキー場とホテルリステル猪苗代ウイングタワーに泊まる、6人・新幹線の1泊2日スノーボード旅行のしおり。タイムスケジュール、予約することリスト、郡山駅のシャトル乗り場、ゲレンデマップ、リフト券（いなスキ！クラブ）、レンタル、宿、1人あたりの費用、キャンセル料、持ち物を見られる。">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#ffffff;--band:#f6f7f9;--surface:#ffffff;--frame:#ffffff;
+  --ink:#2f3337;--text:#4d5257;--muted:#6b7178;--line:#e3e6ea;
+  --accent:#107ef4;--accent-strong:#0a64c8;--accent-soft:#e9f3fe;--rail:#b9d8fb;
+  --good:#2b8a3e;--good-soft:#e8f5ec;
+  --warn-soft:#fff3e0;--warn-ink:#9a5800;--bad-soft:#fdecec;--bad-ink:#b3261e;
+  --photo-shadow:0 1px 3px rgba(0,0,0,.12),0 4px 12px rgba(0,0,0,.06);
+  --f-body:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+  --f-num:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --bg:#15181c;--band:#1b1f24;--surface:#1f242a;--frame:#262c33;
+    --ink:#eceff2;--text:#c5ccd3;--muted:#98a1ab;--line:#2e353d;
+    --accent:#4c9dff;--accent-strong:#7db8ff;--accent-soft:#18283b;--rail:#2c4f78;
+    --good:#5cc27a;--good-soft:#16281c;
+    --warn-soft:#33270f;--warn-ink:#f0b25a;--bad-soft:#3a1c1c;--bad-ink:#ff8a80;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:56px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--f-body);font-size:15px;line-height:1.8;overflow-wrap:break-word}
+h1,h2,h3,h4{font-weight:700;color:var(--ink);margin:0}
+b,strong{color:var(--ink);font-weight:700}
+img{max-width:100%}
+a{color:var(--accent-strong);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+p{margin:0}
+.muted{font-size:13.5px;line-height:1.75;color:var(--muted)}
+.wrap{max-width:1180px;margin:0 auto;padding:12px max(24px,env(safe-area-inset-right)) 80px max(24px,env(safe-area-inset-left))}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 48px;align-items:center;padding:28px 0 0}
+.hero-date{font:600 14px/1.6 var(--f-num);letter-spacing:.12em;color:var(--accent-strong);margin:0 0 14px}
+.hero h1{font-size:40px;line-height:1.25;letter-spacing:.04em;margin:0 0 16px}
+.hero-sub{font-size:15px;line-height:1.8;margin:0 0 24px}
+.hero-cd{display:inline-flex;align-items:baseline;gap:10px;padding:10px 18px;background:var(--accent-soft);border-radius:999px;color:var(--accent-strong)}
+.hero-cd .cd-label,.hero-cd .cd-unit{font-size:13px;font-weight:700}
+.hero-cd .cd-num{font:700 30px/1 var(--f-num);font-variant-numeric:tabular-nums}
+.hero-photo{margin:0;min-width:0}
+.hero-photo img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;background:var(--band)}
+.hero-photo figcaption{font-size:12px;color:var(--muted);margin-top:4px;text-align:right}
+.hero-route{grid-column:1/-1;list-style:none;margin:32px 0 0;padding:22px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--line)}
+.hero-route li{position:relative;min-width:0;padding:0 14px 0 0;display:flex;flex-direction:column}
+.hr-day{font:700 12px/1.4 var(--f-num);letter-spacing:.08em;color:var(--accent-strong);min-height:17px;margin-bottom:10px}
+.hr-dot{position:relative;display:block;height:14px;margin-bottom:14px}
+.hr-dot::before{content:"";position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.hr-dot::after{content:"";position:absolute;left:24px;right:-6px;top:6px;height:2px;background:var(--rail)}
+.hero-route li:last-child .hr-dot::after{display:none}
+.hero-route li.night .hr-dot::after{background:repeating-linear-gradient(90deg,var(--rail) 0 6px,transparent 6px 12px)}
+.hr-t{font:700 28px/1.15 var(--f-num);font-variant-numeric:tabular-nums;color:var(--ink)}
+.hr-k{font-size:14px;font-weight:700;color:var(--ink);margin-top:6px}
+.hr-d{font-size:13px;line-height:1.6}
+.hero-note{grid-column:1/-1;margin:16px 0 0;font-size:12.5px;line-height:1.7;color:var(--muted)}
+.hero-facts{grid-column:1/-1;list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.hero-facts li{min-width:0;padding:16px 18px;display:flex;flex-direction:column;gap:2px}
+.hero-facts li+li{border-left:1px solid var(--line)}
+.hero-facts li:first-child{padding-left:0}
+.hf-k{font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--muted)}
+.hf-t{font:700 24px/1.3 var(--f-num);font-variant-numeric:tabular-nums;color:var(--ink)}
+.hf-d{font-size:13px;line-height:1.6}
+
+.alert{margin:28px 0 0;padding:14px 18px;background:var(--warn-soft);color:var(--warn-ink);font-size:14px;line-height:1.75;border-radius:4px}
+.alert b{color:inherit}
+
+/* nav */
+.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);display:flex;justify-content:center;flex-wrap:wrap;gap:0 26px;padding:12px 0;margin-top:28px}
+.toc a{font-size:14px;font-weight:600;line-height:1.6;color:var(--accent-strong);text-decoration:none;white-space:nowrap}
+
+/* panels */
+.dp-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:48px;margin-top:44px}
+@media (min-width:960px){.dp-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px 56px}}
+.dp-wide{grid-column:1/-1}
+.panel{min-width:0;scroll-margin-top:60px}
+.panel h3{font-size:19px;line-height:1.4;border-left:4px solid var(--accent);padding:2px 0 2px 14px;margin:0 0 16px}
+.panel h3+p.muted{margin-bottom:14px}
+.panel p.muted{margin-top:10px}
+.panel h3+p.muted{margin-top:0}
+
+/* tables */
+.mini{width:100%;border-collapse:collapse;font-size:14px;line-height:1.7}
+.mini td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+.mini td:last-child{padding-right:0}
+.mini tr:first-child td{border-top:1px solid var(--line)}
+.mini td:first-child{font-size:13px;color:var(--muted);white-space:nowrap;width:1%}
+.mini tr.head td{background:var(--band);font-size:13px;font-weight:700;color:var(--ink)}
+.mini tr.head td:first-child{padding-left:10px}
+.mini td.n{text-align:right;font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mini tr.sum td{background:var(--accent-soft)}
+.mini tr.sum td:first-child{padding-left:10px;color:var(--ink)}
+.mini.cmp{table-layout:fixed}
+.mini.cmp td:first-child{width:24%;white-space:normal}
+@media (max-width:600px){.mini td:first-child{white-space:normal;width:5.5em}.mini.cmp td:first-child{width:28%}}
+.panel table.mini+table.mini,.panel .tw+.tw{margin-top:22px}
+.tw{overflow-x:auto}
+
+/* photos & maps */
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px 18px;margin-top:20px}
+.photos figure{margin:0;min-width:0;background:var(--frame);padding:8px 8px 0;border-radius:2px;box-shadow:var(--photo-shadow)}
+.photos img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--band)}
+.photos figcaption{font-size:12.5px;line-height:1.6;padding:8px 2px 10px}
+figure.map{margin:0;min-width:0}
+figure.map a{display:block}
+figure.map img{display:block;width:100%;height:auto;border:1px solid var(--line);background:#fff}
+figure.map figcaption{font-size:12.5px;line-height:1.6;color:var(--muted);margin-top:8px}
+.maps2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:22px}
+@media (max-width:800px){.maps2{grid-template-columns:minmax(0,1fr)}}
+
+/* level chips */
+.lv{display:inline-block;font-size:12px;font-weight:700;padding:0 7px;border-radius:3px;margin-right:6px;color:#fff;line-height:1.7}
+.lv.g{background:#2b8a3e}.lv.r{background:#c92a2a}.lv.k{background:#222}
+
+/* checklist */
+.todo{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.todo li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:12px 14px;background:var(--band);border-radius:6px}
+.todo .no{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font:700 13px/26px var(--f-num);text-align:center}
+.todo b{display:block}
+.todo .when{display:inline-block;font-size:12.5px;font-weight:700;color:var(--warn-ink);background:var(--warn-soft);padding:0 8px;border-radius:3px;margin:2px 0}
+.todo small{display:block;font-size:13px;color:var(--muted);line-height:1.65}
+
+/* cancellation steps */
+.dp-steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
+.dp-steps .step{padding:10px 8px;font-size:12.5px;line-height:1.5;text-align:center;background:var(--accent-soft)}
+.dp-steps .step b{display:block;font:700 16px/1.4 var(--f-num);color:var(--ink);margin-bottom:2px}
+.dp-steps .step.mid{background:var(--warn-soft);color:var(--warn-ink)}
+.dp-steps .step.hi{background:var(--bad-soft);color:var(--bad-ink)}
+.dp-steps .step.mid b,.dp-steps .step.hi b{color:inherit}
+@media (max-width:600px){.dp-steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* schedule */
+#schedule{background:var(--band);box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax);padding:36px 0 44px}
+.sch-days{display:grid;gap:32px;margin-top:18px}
+.sch-day h4{font-size:17px;line-height:1.5;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid var(--accent);display:inline-block}
+.sch-parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.sch-part{padding:0 24px;min-width:0}
+.sch-part+.sch-part{border-left:1px solid var(--line)}
+.sch-part:first-child{padding-left:0}
+.sch-phase{display:inline-block;margin:0 0 8px;padding:2px 10px;background:var(--accent-soft);color:var(--accent-strong);font-size:12.5px;font-weight:700;line-height:1.6;border-radius:2px}
+.sch{list-style:none;margin:0;padding:0;position:relative}
+.sch::before{content:"";position:absolute;left:65px;top:8px;bottom:8px;width:2px;background:var(--rail)}
+.sch>li{display:grid;grid-template-columns:46px 20px minmax(0,1fr);column-gap:10px;align-items:start;padding:4px 0}
+.sch .t{font:600 14px/20px var(--f-num);font-variant-numeric:tabular-nums;text-align:right;color:var(--accent-strong)}
+.sch .t.est{font-weight:400;color:var(--muted)}
+.sch .dot{position:relative;z-index:1;display:block;width:12px;height:12px;margin:4px 0 0 4px;border-radius:50%;background:var(--band);border:2px solid var(--rail)}
+.sch li.fix .dot{background:var(--accent);border-color:var(--accent)}
+.sch li>div{font-size:14px;line-height:20px;min-width:0}
+.sch li>div small{display:block;margin-top:2px;font-size:12.5px;line-height:1.6;color:var(--muted)}
+@media (max-width:1023px){.sch-parts{grid-template-columns:minmax(0,1fr)}.sch-part{padding:0}.sch-part+.sch-part{border-left:0;margin-top:14px}}
+
+.dp-list{padding-left:1.4em;margin:0}
+.dp-list li{margin:5px 0}
+.pack{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px 28px}
+.pack h4{font-size:15px;margin-bottom:6px}
+.pack ul{list-style:none;margin:0;padding:0}
+.pack li{padding:4px 0 4px 26px;position:relative;font-size:14px;line-height:1.6;border-bottom:1px solid var(--line)}
+.pack li::before{content:"";position:absolute;left:2px;top:8px;width:14px;height:14px;border:1.5px solid var(--rail);border-radius:3px}
+.pack li.must{font-weight:700;color:var(--ink)}
+.pro{color:var(--good)}.con{color:var(--warn-ink)}
+footer{margin-top:56px;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+@media (max-width:880px){
+  .hero{grid-template-columns:minmax(0,1fr);padding-top:12px}
+  .hero-photo{order:-1;margin-bottom:20px}
+  .hero h1{font-size:30px}
+  .hero-route{grid-template-columns:minmax(0,1fr);margin-top:24px;padding-top:20px}
+  .hero-route li{padding:0 0 20px 34px}
+  .hero-route li:last-child{padding-bottom:0}
+  .hr-day{min-height:0;margin:0 0 2px}
+  .hr-day:empty{display:none}
+  .hr-dot{position:absolute;left:0;top:4px;bottom:0;width:14px;height:auto;margin:0}
+  .hr-dot::after{left:6px;right:auto;top:24px;bottom:2px;width:2px;height:auto}
+  .hero-route li.night .hr-dot::after{background:repeating-linear-gradient(180deg,var(--rail) 0 6px,transparent 6px 12px)}
+  .hr-t{font-size:22px}
+  .hero-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-facts li{padding:12px 12px 12px 0}
+  .hero-facts li+li{border-left:0}
+  .hero-facts li:nth-child(even){padding-left:12px;border-left:1px solid var(--line)}
+  .hero-facts li:nth-child(n+3){border-top:1px solid var(--line)}
+  .hf-t{font-size:20px}
+}
+@media (max-width:720px){
+  .wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+  .toc{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:0 20px}
+  #schedule{padding:28px 0 32px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="hero-text">
+    <p class="hero-date">2027.2.21 日 — 2.22 月</p>
+    <h1>猪苗代 スノボ旅行</h1>
+    <p class="hero-sub">絶景・猪苗代スキー場で2日間滑って、ホテルリステル猪苗代 ウイングタワーに1泊。6人（男子4人・女子2人）・2部屋・東北新幹線で行きます。</p>
+    <p class="hero-cd" data-countdown><span class="cd-label">出発まで</span><span class="cd-num" data-cd-num>--</span><span class="cd-unit">日</span></p>
+  </div>
+  <figure class="hero-photo"><img src="img/slope.jpg" alt="猪苗代湖を見下ろす絶景・猪苗代スキー場のゲレンデ"><figcaption>写真：トラベルイン</figcaption></figure>
+  <ol class="hero-route">
+    <li><span class="hr-day">2/21 日</span><i class="hr-dot"></i><b class="hr-t">朝</b><span class="hr-k">東京駅を出る</span><span class="hr-d">東北新幹線で郡山へ（約1時間20分）。列車は予約のときに決まる</span></li>
+    <li><span class="hr-day"></span><i class="hr-dot"></i><b class="hr-t">9:00</b><span class="hr-k">郡山駅西口からシャトル</span><span class="hr-d">無料・要予約。約80分</span></li>
+    <li class="night"><span class="hr-day"></span><i class="hr-dot"></i><b class="hr-t">10:20</b><span class="hr-k">スキー場に着く</span><span class="hr-d">16:20の連絡バスで宿へ（約50分）</span></li>
+    <li><span class="hr-day">2/22 月</span><i class="hr-dot"></i><b class="hr-t">8:50</b><span class="hr-k">宿からスキー場へ</span><span class="hr-d">連絡バス 約20分。荷物を持って出る</span></li>
+    <li><span class="hr-day"></span><i class="hr-dot"></i><b class="hr-t">17:00</b><span class="hr-k">スキー場を出る</span><span class="hr-d">シャトルで郡山駅西口 18:20着</span></li>
+    <li><span class="hr-day"></span><i class="hr-dot"></i><b class="hr-t">夜</b><span class="hr-k">東京駅に着く</span><span class="hr-d">郡山から新幹線（約1時間20分）</span></li>
+  </ol>
+  <p class="hero-note">新幹線の時刻はツアーを予約するときに選び、列車名はあとから決まります。行きは郡山 9:00 のシャトルに間に合う列車を選んでください。</p>
+  <ul class="hero-facts">
+    <li><span class="hf-k">1人あたり</span><span class="hf-t">¥35,700〜</span><span class="hf-d">新幹線・宿2食・リフト2日（男子4人部屋の場合）</span></li>
+    <li><span class="hf-k">リフト</span><span class="hf-t">9基・18コース</span><span class="hf-d">最大斜度42°・最長3.5km</span></li>
+    <li><span class="hf-k">宿</span><span class="hf-t">楽天 4.1</span><span class="hf-d">3,673件。夕朝ビュッフェ・天然温泉</span></li>
+    <li><span class="hf-k">無料キャンセル</span><span class="hf-t">1/31まで</span><span class="hf-d">申込は2/11 14時まで</span></li>
+  </ul>
+</header>
+
+<p class="alert"><b>予約がいくつも必要です。</b>ツアーのほかに、郡山駅のシャトル（前日16時まで・Web）と、宿⇔スキー場の連絡バス（前日17〜21時・電話）は<b>自分たちで予約</b>しないと乗れません。下の「予約すること」を順に済ませてください。</p>
+
+<nav class="toc" aria-label="目次">
+  <a href="#todo">予約すること</a><a href="#schedule">スケジュール</a><a href="#access">駅とバス</a><a href="#map">ゲレンデ</a><a href="#ticket">リフト券</a><a href="#rental">レンタル</a><a href="#hotel">宿</a><a href="#cost">費用</a><a href="#cancel">キャンセル料</a><a href="#packing">持ち物</a>
+</nav>
+
+<div class="dp-grid">
+
+<div class="panel dp-wide" id="todo"><h3>予約すること</h3>
+  <p class="muted">上から順に。人数分まとめて代表者がやってよいもの（1〜4・6）と、全員がそれぞれやるもの（5）があります。</p>
+  <ol class="todo">
+    <li><span class="no">1</span><div><b>ツアーを申し込む（トラベルイン）</b><span class="when">2/11（木）14時まで ・ 無料で取り消せるのは1/31まで</span><small>コース番号 18-1121-046001。部屋は4名1室（男子）と2名1室（女子）。リフト券は「a：1日券付・b：2日券付・c：リフト券なし」から選ぶ（下の「リフト券」を見て決める）。板を借りる人はレンタルもここで付ける。都内に住んでいる・通勤・通学している人は「東京都在住・在勤・在学割引」も選ぶ。<br><a href="https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&amp;tp=412&amp;c1=18&amp;c2=1121&amp;c3=046001&amp;br=5G" target="_blank" rel="noopener">ツアーのページ</a></small></div></li>
+    <li><span class="no">2</span><div><b>東京都の割引（3,000円引き）の書類を送る</b><span class="when">申し込みの3日後まで（郵送）</span><small>対象の人だけ。申込書（ボールペンで記入）と、住所・勤務先・学校が分かる証明書のコピーを、トラベルインの「福島被災地応援ツアー係」へ郵送。あとで3,000円が返金される。</small></div></li>
+    <li><span class="no">3</span><div><b>郡山駅⇔スキー場の無料シャトルを予約</b><span class="when">行き：2/20（土）16時まで ・ 帰り：2/21（日）16時まで</span><small>スキー場のWebで予約。行きは郡山駅西口 9:00発、帰りはスキー場 17:00発。<b>板はケースに入れて持つ</b>決まり。<br><a href="https://www.inawashiro-ski.com/access/#freeBus" target="_blank" rel="noopener">シャトルの時刻と予約</a></small></div></li>
+    <li><span class="no">4</span><div><b>宿の連絡バスを電話で予約</b><span class="when">2/20（土）17〜21時に電話 ・ 2日目の分は2/21の17〜21時</span><small>リステル猪苗代 0242-66-2233。1日目はスキー場 16:20発→宿、2日目は宿 8:50発→スキー場。2日目の分は宿のフロントでも聞いてみる。</small></div></li>
+    <li><span class="no">5</span><div><b>「いなスキ！クラブ」に登録（無料）</b><span class="when">出発までに・全員</span><small>会員は1日券が<b>土日祝 ¥3,300・平日 無料</b>（会員でないと¥6,600）。リフト券を「なし」で申し込むならこれで買う。<br><a href="https://www.inawashiro-ski.com/lift/" target="_blank" rel="noopener">リフト料金と会員登録</a></small></div></li>
+    <li><span class="no">6</span><div><b>レンタルのサイズを登録</b><span class="when">2/21（日）7:00まで</span><small>ツアーでレンタルを付けた人だけ。スキー場のレンタル登録フォームに身長・体重・足のサイズを入れる。当日は<b>身分証</b>（免許証・マイナンバーカードなど）を見せる。</small></div></li>
+  </ol>
+</div>
+
+<div class="panel dp-wide" id="schedule"><h3>当日のタイムスケジュール</h3>
+  <p class="muted"><b>太字の時刻</b>はバスなどで決まっている時刻。細い字は目安で、その日の様子で変えてよい。</p>
+  <div class="sch-days">
+  <div class="sch-day"><h4>1日目　2/21（日）</h4><div class="sch-parts">
+    <div class="sch-part"><p class="sch-phase">朝・移動</p><ol class="sch">
+      <li><span class="t est">朝</span><i class="dot"></i><div><b>東京駅から東北新幹線</b><small>やまびこ・なすのの指定席。時刻は予約のときに選ぶ（大宮からも乗れる。往復で¥2,800安い）</small></div></li>
+      <li><span class="t est">8:45</span><i class="dot"></i><div><b>郡山駅西口へ</b><small>バスターミナルの先、「団体バス用」の乗り場（下の地図）</small></div></li>
+      <li class="fix"><span class="t">9:00</span><i class="dot"></i><div><b>無料シャトルで出発</b><small>要予約。約80分</small></div></li>
+    </ol></div>
+    <div class="sch-part"><p class="sch-phase">昼・滑る</p><ol class="sch">
+      <li class="fix"><span class="t">10:20</span><i class="dot"></i><div><b>センターハウスばんだいに着く</b><small>更衣室・リフト券・レンタル（8:00〜16:30）がここに集まっている</small></div></li>
+      <li><span class="t est">11:00</span><i class="dot"></i><div><b>滑る</b><small>初心者はベースエリアの中央ゲレンデから</small></div></li>
+      <li><span class="t est">12:30</span><i class="dot"></i><div><b>お昼ごはん：レストラン み・ら・ら</b><small>センターハウス2階。ソースカツ丼・カツカレー ¥1,500、喜多方ラーメン ¥1,100</small></div></li>
+      <li><span class="t est">15:45</span><i class="dot"></i><div><b>滑り終わり・着替え</b><small>レンタルは2日目も使うので返す方法をレンタル店で聞く（未確認）</small></div></li>
+    </ol></div>
+    <div class="sch-part"><p class="sch-phase">夜・宿</p><ol class="sch">
+      <li class="fix"><span class="t">16:20</span><i class="dot"></i><div><b>宿の連絡バスで出発</b><small>要予約。約50分</small></div></li>
+      <li><span class="t est">17:10</span><i class="dot"></i><div><b>宿に着く・チェックイン</b><small>17時を過ぎると連絡がいる場合あり。遅れそうなら宿に電話</small></div></li>
+      <li><span class="t est">18:30</span><i class="dot"></i><div><b>夕食ビュッフェ</b><small>時間はチェックインのときに決まる（未確認）</small></div></li>
+      <li><span class="t est">20:00</span><i class="dot"></i><div><b>温泉</b><small>大浴場は24:00まで</small></div></li>
+    </ol></div>
+  </div></div>
+  <div class="sch-day"><h4>2日目　2/22（月）</h4><div class="sch-parts">
+    <div class="sch-part"><p class="sch-phase">朝</p><ol class="sch">
+      <li><span class="t est">6:30</span><i class="dot"></i><div><b>朝風呂</b><small>大浴場は5:00から。露天風呂は6:00〜9:00</small></div></li>
+      <li><span class="t est">7:15</span><i class="dot"></i><div><b>朝食ビュッフェ</b></div></li>
+      <li><span class="t est">8:35</span><i class="dot"></i><div><b>チェックアウト</b><small>荷物を全部持って出る</small></div></li>
+      <li class="fix"><span class="t">8:50</span><i class="dot"></i><div><b>宿の連絡バスでスキー場へ</b><small>要予約。約20分</small></div></li>
+    </ol></div>
+    <div class="sch-part"><p class="sch-phase">昼・滑る</p><ol class="sch">
+      <li><span class="t est">9:15</span><i class="dot"></i><div><b>着く・荷物を置く・滑る</b><small>ロッカーの有無は未確認。6人の荷物が多ければ特別個室（1室¥7,000・8:30〜16:30・Web予約）もある</small></div></li>
+      <li><span class="t est">12:00</span><i class="dot"></i><div><b>お昼ごはん</b></div></li>
+      <li><span class="t est">15:30</span><i class="dot"></i><div><b>滑り終わり</b><small>レンタルは16:30まで。着替えて荷物をまとめる</small></div></li>
+    </ol></div>
+    <div class="sch-part"><p class="sch-phase">帰り</p><ol class="sch">
+      <li class="fix"><span class="t">17:00</span><i class="dot"></i><div><b>シャトルで郡山駅へ</b><small>センターハウスばんだいから。要予約</small></div></li>
+      <li class="fix"><span class="t">18:20</span><i class="dot"></i><div><b>郡山駅西口に着く</b><small>着く時刻は目安。夕ごはんは駅で</small></div></li>
+      <li><span class="t est">夜</span><i class="dot"></i><div><b>東北新幹線で東京へ</b><small>約1時間20分</small></div></li>
+    </ol></div>
+  </div></div>
+  </div>
+</div>
+
+<div class="panel dp-wide" id="access"><h3>郡山駅とスキー場のバス乗り場</h3>
+  <p class="muted">郡山駅は<b>西口</b>。シャトルはバスターミナルではなく、その先の「団体バス用乗降場」から出ます。スキー場ではセンターハウスばんだいの前で乗り降りします。</p>
+  <div class="maps2">
+    <figure class="map"><a href="img/koriyama.jpg" target="_blank" rel="noopener"><img src="img/koriyama.jpg" alt="郡山駅西口のバスターミナルの先にある団体用バス乗降場の地図" loading="lazy"></a><figcaption>郡山駅西口のシャトル乗り場（赤い矢印）。図：絶景・猪苗代スキー場</figcaption></figure>
+    <figure class="map"><a href="img/parking.jpg" target="_blank" rel="noopener"><img src="img/parking.jpg" alt="スキー場の駐車場とバス用ロータリー、センターハウスばんだいの位置" loading="lazy"></a><figcaption>スキー場の建物とバス用ロータリー。図：絶景・猪苗代スキー場</figcaption></figure>
+  </div>
+  <div class="tw" style="margin-top:22px"><table class="mini">
+    <tr class="head"><td>バス</td><td>時刻</td><td>予約</td></tr>
+    <tr><td>郡山駅西口 → スキー場</td><td><b>9:00発 → 10:20着</b></td><td>前日16:00までWeb（無料）</td></tr>
+    <tr><td>スキー場 → 宿</td><td><b>16:20発</b>（約50分）</td><td>前日17〜21時に宿へ電話</td></tr>
+    <tr><td>宿 → スキー場</td><td><b>8:50発</b>（約20分）</td><td>前日17〜21時に宿へ電話</td></tr>
+    <tr><td>スキー場 → 郡山駅西口</td><td><b>17:00発 → 18:20着</b></td><td>前日16:00までWeb（無料）</td></tr>
+    <tr><td>もしシャトルに乗り遅れたら</td><td colspan="2">郡山⇔猪苗代駅は磐越西線（¥680・約45分）、猪苗代駅⇔スキー場は無料シャトル（約15〜20分・予約なし）</td></tr>
+  </table></div>
+  <p class="muted">出典：<a href="https://www.inawashiro-ski.com/access/" target="_blank" rel="noopener">アクセス・シャトル時刻表</a>（絶景・猪苗代スキー場）、<a href="https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&amp;tp=412&amp;c1=18&amp;c2=1121&amp;c3=046001&amp;br=5G" target="_blank" rel="noopener">ツアーの行程表</a>（トラベルイン）</p>
+</div>
+
+<div class="panel dp-wide" id="map"><h3>ゲレンデマップ</h3>
+  <p class="muted">リフト9基・18コース。画像をタップすると大きく見られます。着くのはまん中下の<b>センターハウスばんだい</b>（D）。</p>
+  <figure class="map"><a href="img/map.jpg" target="_blank" rel="noopener"><img src="img/map.jpg" alt="絶景・猪苗代スキー場のゲレンデマップ。左がスカイエリア、まん中がベースエリア、右がミネロエリア"></a><figcaption>左上がスカイ、まん中がベース、右がミネロエリア。図：絶景・猪苗代スキー場公式</figcaption></figure>
+  <div class="tw" style="margin-top:22px"><table class="mini cmp">
+    <tr class="head"><td>レベル</td><td>おすすめのコース</td></tr>
+    <tr><td><span class="lv g">初級</span></td><td><b>16 中央ゲレンデ</b>（600m・幅140〜200m）、17 西ゲレンデ、18 葉山ゲレンデ、9 聖火リレーゲレンデ（750m・最大14°）。まずはセンターハウス前の中央ゲレンデで練習</td></tr>
+    <tr><td><span class="lv r">中級</span></td><td><b>2 ミネロイーストコース</b>（1,200m）、<b>8 林間コース</b>（1,200m）、7 お馬返しゲレンデ、6 天の庭コース（平均25°）</td></tr>
+    <tr><td><span class="lv k">上級</span></td><td>14 大沢回転バーン（最大42°）、1 国体コース（コブ・雪のあとは非圧雪）、13 東坂コース</td></tr>
+    <tr><td>一緒に滑るなら</td><td>スカイ第4ペア（L4）の上から、中級の<b>8 林間</b>と初級の<b>9 聖火リレー・10 ささ平</b>に分かれて、ふもとで合流できる</td></tr>
+  </table></div>
+  <div class="photos">
+    <figure><img src="img/centerhouse.jpg" alt="センターハウスばんだい" loading="lazy"><figcaption>センターハウスばんだい（更衣室・券売所・レストラン）</figcaption></figure>
+    <figure><img src="img/katsu.jpg" alt="ソースカツ丼" loading="lazy"><figcaption>み・ら・らのソースカツ丼 ¥1,500</figcaption></figure>
+  </div>
+  <p class="muted">出典：<a href="https://www.inawashiro-ski.com/gelande/" target="_blank" rel="noopener">ゲレンデのご案内</a>・<a href="https://www.inawashiro-ski.com/service/centerhousebandai/" target="_blank" rel="noopener">センターハウスばんだい</a>（絶景・猪苗代スキー場）</p>
+</div>
+
+<div class="panel" id="ticket"><h3>リフト券</h3>
+  <p class="muted">ツアーの申し込みで選びます。会員（無料）になれば、ツアーで付けるより安くなる見込みです。料金は大人1人。</p>
+  <table class="mini">
+    <tr class="head"><td></td><td>2/21（日）</td><td>2/22（月）</td></tr>
+    <tr><td>いなスキ！クラブ会員の1日券</td><td class="n">¥3,300</td><td class="n"><b>無料</b></td></tr>
+    <tr><td>会員でない1日券</td><td class="n">¥6,600</td><td class="n">¥6,600</td></tr>
+  </table>
+  <table class="mini">
+    <tr class="head"><td>ツアーで選ぶもの</td><td>旅行代金への足し引き</td></tr>
+    <tr><td>a：1日券付</td><td>基本の代金に込み（2日目は別に買う）</td></tr>
+    <tr><td>b：2日券付</td><td>＋¥1,100〜1,400</td></tr>
+    <tr><td><b>c：リフト券なし</b></td><td><b>−¥2,400〜4,300</b>。会員の券（日 ¥3,300・月 無料）を足しても、bより<b>1人¥500〜2,400安い</b></td></tr>
+  </table>
+  <p class="muted">足し引きの額は日によって変わり、2/21の額は申し込みの画面でしか分かりません。1日券は8:30〜16:30。出典：<a href="https://www.inawashiro-ski.com/lift/" target="_blank" rel="noopener">リフト料金</a>（絶景・猪苗代スキー場）</p>
+</div>
+
+<div class="panel" id="rental"><h3>レンタル</h3>
+  <p class="muted">借りる人だけ。ツアーで付ける方が、スキー場で借りるより安い。どちらもスキー場内の店（I.S.K、8:00〜16:30）で受け取ります。</p>
+  <table class="mini">
+    <tr class="head"><td>2日間・大人</td><td>ツアーで付ける</td><td>スキー場でWeb予約</td></tr>
+    <tr><td>スノボ板＋ブーツ</td><td class="n"><b>¥7,400</b></td><td class="n">¥8,900</td></tr>
+    <tr><td>ウェア上下</td><td class="n"><b>¥6,000</b></td><td class="n">¥8,000</td></tr>
+  </table>
+  <ul class="dp-list" style="margin-top:12px">
+    <li>ツアーのレンタルはBURTONなど。ブーツは22〜31cm、板は130〜165cm</li>
+    <li>当日7:00までにサイズを登録。借りるときに身分証を見せる</li>
+    <li>ゴーグル・帽子・手袋は貸し出しなし（売店で買える）</li>
+  </ul>
+  <div class="photos" style="grid-template-columns:minmax(0,1fr)"><figure><img src="img/rental.jpg" alt="スキー場のレンタルショップ" loading="lazy"><figcaption>スキー場のレンタル</figcaption></figure></div>
+  <p class="muted">出典：<a href="https://www.inawashiro-ski.com/lift/rental/" target="_blank" rel="noopener">レンタル料金</a>（絶景・猪苗代スキー場）、ツアーのレンタルメニュー（トラベルイン）</p>
+</div>
+
+<div class="panel dp-wide" id="hotel"><h3>宿：ホテルリステル猪苗代 ウイングタワー</h3>
+  <div class="maps2" style="margin-top:0">
+    <figure class="map"><img src="img/hotel.jpg" alt="ホテルリステル猪苗代の外観"><figcaption>写真：トラベルイン</figcaption></figure>
+    <div>
+      <p><span class="pro">○</span> 楽天トラベル <b>4.1</b>（3,673件）　部屋 4.14・夕食 4.05・清潔さ 4.04・お風呂 3.93</p>
+      <p style="margin-top:8px"><span class="pro">○</span> 口コミ：バイキングは地元のものが多くておいしい</p>
+      <p><span class="con">△</span> 口コミ：敷地が広く、お風呂まで遠い</p>
+      <p><span class="con">△</span> 乾燥室がない。濡れたウェアは部屋で干す</p>
+    </div>
+  </div>
+  <div class="tw" style="margin-top:22px"><table class="mini">
+    <tr><td>住所・電話</td><td>福島県耶麻郡猪苗代町大字川桁字天王坂 ・ 0242-66-2233</td></tr>
+    <tr><td>チェックイン</td><td>15:00〜　チェックアウト 11:00（2日目は8:50のバスで出る）</td></tr>
+    <tr><td>部屋</td><td>洋室ツイン（2・3名）／和洋室ツイン（4・5名）。<b>バス・トイレ（温水洗浄）付き・全室禁煙</b>。3人以上はエキストラベッドの場合あり</td></tr>
+    <tr><td>食事</td><td>夕・朝とも<b>ビュッフェ</b>（人数によってはセットメニューになる）</td></tr>
+    <tr><td>お風呂</td><td>天然温泉の大浴場（自家源泉）・展望露天・サウナ。14:00〜24:00、5:00〜11:00。<b>露天風呂は6:00〜9:00</b>。チェックアウト後も入浴可（タオルは各自）</td></tr>
+    <tr><td>そのほか</td><td>Wi-Fi 全館、館内にコンビニ、クアハウス＆プール「C's」（1回¥750・水着は持参）。寝巻き・歯ブラシ・タオル・シャンプー・ドライヤーあり</td></tr>
+  </table></div>
+  <p class="muted">出典：ツアーのホテル情報（トラベルイン）、<a href="https://travel.rakuten.co.jp/HOTEL/5300/review.html" target="_blank" rel="noopener">楽天トラベルの口コミ</a></p>
+</div>
+
+<div class="panel dp-wide" id="cost"><h3>1人あたりの費用</h3>
+  <p class="muted">2/21出発のトラベルインの代金（12/15時点）。新幹線（東京・上野発着）・宿1泊2食・郡山駅⇔スキー場のシャトル（無料）を含みます。</p>
+  <div class="tw"><table class="mini cmp">
+    <tr class="head"><td></td><td>男子（4名1室）</td><td>女子（2名1室）</td></tr>
+    <tr><td>ツアー代金（1日券付）</td><td class="n">¥34,300</td><td class="n">¥37,000</td></tr>
+    <tr><td>b：2日券に変更</td><td class="n">＋¥1,400</td><td class="n">＋¥1,400</td></tr>
+    <tr class="sum"><td><b>2日券付で申し込む</b></td><td class="n"><b>¥35,700</b></td><td class="n"><b>¥38,400</b></td></tr>
+    <tr><td>c：リフト券なし＋会員の券</td><td class="n">約¥33,300〜35,200</td><td class="n">約¥36,000〜37,900</td></tr>
+    <tr><td>東京都在住・在勤・在学の人</td><td class="n">−¥3,000</td><td class="n">−¥3,000</td></tr>
+    <tr><td>大宮から乗る人</td><td class="n">−¥2,800</td><td class="n">−¥2,800</td></tr>
+    <tr><td>レンタル（借りる人）</td><td class="n">板＋ブーツ ¥7,400<br>ウェア ¥6,000</td><td class="n">板＋ブーツ ¥7,400<br>ウェア ¥6,000</td></tr>
+  </table></div>
+  <p class="muted">6人の合計（2日券付）：¥35,700×4＋¥38,400×2＝<b>¥219,600</b>（6人で割ると¥36,600）。2日券に変える額は、上限の¥1,400で計算。2日分のお昼ごはん・飲み物・おみやげ代は入っていません。</p>
+</div>
+
+<div class="panel" id="cancel"><h3>キャンセル料（ツアー）</h3>
+  <div class="dp-steps">
+    <div class="step"><b>無料</b>1/31まで</div>
+    <div class="step mid"><b>20%</b>2/1〜2/13</div>
+    <div class="step mid"><b>30%</b>2/14〜2/19</div>
+    <div class="step hi"><b>40%</b>前日 2/20</div>
+    <div class="step hi"><b>50%</b>当日 2/21</div>
+    <div class="step hi"><b>100%</b>連絡なし</div>
+  </div>
+  <p class="muted">トラベルイン（T-LIFEホールディングス）の規定。代金の％です。申し込みは出発10日前（2/11）14時まで。いなスキ！クラブのリフト券は当日に買うので、キャンセル料はかかりません。</p>
+</div>
+
+<div class="panel" id="notes"><h3>気をつけること</h3>
+  <ul class="dp-list">
+    <li>シャトルは<b>板をケースに入れて</b>持ち込む決まり</li>
+    <li>新幹線は、列車に乗り遅れても払い戻しなし。駅には早めに</li>
+    <li>2/21は日曜で、ゲレンデもリフトも混みやすい。2/22（月）は平日</li>
+    <li>宿の連絡バスは、1日目はスキー場16:20発の1本だけ。滑り終わりの時間に注意</li>
+    <li>2日目は荷物を持ってスキー場へ行く。ロッカーがあるかは未確認</li>
+  </ul>
+</div>
+
+<div class="panel dp-wide" id="packing"><h3>持ち物</h3>
+  <div class="pack">
+    <div><h4>忘れると困る</h4><ul>
+      <li class="must">新幹線の切符（ツアーのPDFチケット）</li>
+      <li class="must">身分証（レンタルで必要）</li>
+      <li class="must">都の割引の人は証明書</li>
+      <li>交通系ICカード・少し現金（現地払いは現金のみ）</li>
+      <li>スマホ・モバイルバッテリー</li>
+    </ul></div>
+    <div><h4>滑る</h4><ul>
+      <li>ウェア上下（借りない人）</li>
+      <li>板・ブーツ（借りない人）<b>板はケースに</b></li>
+      <li>ゴーグル・ニット帽かヘルメット</li>
+      <li>グローブ（替えも）</li>
+      <li>ネックウォーマー・厚手の靴下</li>
+      <li>インナー（上下）</li>
+    </ul></div>
+    <div><h4>泊まる</h4><ul>
+      <li>着替え・下着</li>
+      <li>ウェアを干すハンガー（乾燥室なし）</li>
+      <li>水着（プールに行く人）</li>
+      <li>日焼け止め・リップ</li>
+      <li>常備薬・カイロ</li>
+    </ul></div>
+  </div>
+</div>
+
+</div>
+
+<footer>
+  料金・時刻は2026/12/15にトラベルインと絶景・猪苗代スキー場の公式サイトで確認しました。新幹線の時刻、夕食・朝食の時間、スキー場のロッカーは未確認です。出かける前に各サイトでもう一度確かめてください。<br>
+  出典：<a href="https://yoyaku.travel-inn.co.jp/dom_tour_tin/tintour/JP/detail?hcd=I0&amp;tp=412&amp;c1=18&amp;c2=1121&amp;c3=046001&amp;br=5G" target="_blank" rel="noopener">トラベルイン ツアー詳細</a> ・ <a href="https://www.inawashiro-ski.com/" target="_blank" rel="noopener">絶景・猪苗代スキー場</a> ・ <a href="https://travel.rakuten.co.jp/HOTEL/5300/review.html" target="_blank" rel="noopener">楽天トラベル</a>
+</footer>
+</div>
+<script>
+(function(){
+  var el=document.querySelector("[data-countdown]");if(!el)return;
+  var dep=new Date(2027,1,21),now=new Date();now=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  var d=Math.round((dep-now)/86400000);
+  if(d>0){el.querySelector("[data-cd-num]").textContent=d;}
+  else if(d===0){el.innerHTML='<span class="cd-label">いってらっしゃい</span>';}
+  else{el.hidden=true;}
+})();
+</script>
+</body>
+</html>

@@ -146,8 +146,9 @@ def card(c):
     pc = "".join(f'<p class="pro">{E(p)}</p>' for p in c["pros"]) + "".join(f'<p class="con">{E(p)}</p>' for p in c["cons"])
     if c["incomplete"]: pc += '<p class="con">金額は2日目のリフト代を含まない</p>'
     sel = " selected" if c["id"] == DEF else ""
+    ok, cond = cond_block(c); nok = sum(v.startswith("○") for v in fcheck(c))
     return f'''
-      <article class="card{sel}" id="card-{c["id"]}" data-mode="{c["area"]}" data-plan="{c["id"]}">
+      <article class="card{sel}{" pass" if ok else ""}" id="card-{c["id"]}" data-mode="{c["area"]}" data-plan="{c["id"]}">
         <div class="card-head">
           <div class="rank num">{c["rank"]}</div>
           <div>
@@ -155,21 +156,26 @@ def card(c):
             <div class="badges"><span class="badge viewing"{"" if sel else " hidden"}>表示中</span>{badges(c)}</div>
           </div>
         </div>
-        {photos(c)}
         <div class="price-row">
           <div class="price-big num"><span class="yen">¥</span>{c["pp"]:,}{"<small>＋2日目リフト</small>" if c["incomplete"] else ""}</div>
           <div class="price-unit">1人あたり（新幹線・宿2食・リフト2日・現地交通）</div>
         </div>
         {gspec(c)}
-        {levels(c)}
-        <div class="pc">{pc}{review_block(c)}</div>
-        <details>
-          <summary>宿・滑走・レンタルの詳細</summary>
-          {info(c)}
-        </details>
-        <details>
-          <summary>料金の内訳を見る</summary>
-          {breakdown(c)}
+        <p class="mini"><span class="{"cok" if ok else "cn"}">{"✓ 条件に全部合う" if ok else f"条件 ○{nok}/5"}</span><span>宿 {stars_txt(c["star"])}</span><span>{E(c["station"].split("→")[0])}から{E(short_access(c))}</span></p>
+        <details class="cmore">
+          <summary>詳細を見る（写真・条件・良い点・口コミ・内訳）</summary>
+          {photos(c)}
+          {cond}
+          {levels(c)}
+          <div class="pc">{pc}{review_block(c)}</div>
+          <details>
+            <summary>宿・滑走・レンタルの詳細</summary>
+            {info(c)}
+          </details>
+          <details>
+            <summary>料金の内訳を見る</summary>
+            {breakdown(c)}
+          </details>
         </details>
         <div class="btns">
           <a class="btn" href="{E(c["url"])}" target="_blank" rel="noopener">このツアーを見る・予約 <small>{E(c["co"])}</small></a>
@@ -251,30 +257,29 @@ def fcheck(c):
     else: p = f"× {yen(c['pp'])}"
     return [a, b, m, t, p]
 
-def filt():
-    F = REC.get("filter")
-    if not F: return ""
-    heads = ["綺麗", "バス・トイレ", "朝夕バイキング", "新幹線駅からバス", "¥45,000以下"]
-    items = []
-    for c in C:
-        ch = fcheck(c); ok = all(v.startswith("○") for v in ch)
-        note = F["manual_notes"].get(c["id"]) or ("" if ok else "外れた条件：" + "・".join(h for h, v in zip(heads, ch) if not v.startswith("○")))
-        items.append((not ok, -sum(v.startswith("○") for v in ch), c["pp"], dict(id=c["id"], ok=ok, c=ch, note=note)))
-    for x in F["extra"]:
-        items.append((True, -sum(v.startswith("○") for v in x["c"]), 99999, x))
-    items.sort(key=lambda t: t[:3])
-    rows = ""; npass = 0
-    for *_, x in items:
-        npass += x["ok"]
-        if x.get("id"):
-            c = BY[x["id"]]; name = f'{c["rank"]}. ' + title(c); url = c["url"]
-            btn = f'<button class="btn show" type="button" data-show="{c["id"]}" style="min-height:44px">カードの日程・キャンセル料を見る</button>'
-        else:
-            name = x["name"] + "（カード外）"; url = x["url"]; btn = ""
-        chips = "".join(f'<li class="{"ok" if v.startswith("○") else ("ng" if v.startswith("×") else "un")}"><span>{E(h)}</span>{E(v)}</li>' for h, v in zip(heads, x["c"]))
-        n_ok = sum(v.startswith("○") for v in x["c"])
-        rows += f'''<div class="fl{" pass" if x["ok"] else ""}"><div class="fl-h"><b>{"✓ 条件に合う" if x["ok"] else f"外れた（○ {n_ok}/5）"}</b><a href="{E(url)}" target="_blank" rel="noopener">{E(name)} ↗</a></div><ul>{chips}</ul>{f'<p class="muted">{E(x["note"])}</p>' if x["note"] else ""}{btn}</div>'''
-    return f'<section id="filter" aria-labelledby="filter-title"><h2 id="filter-title">条件で絞った結果 <small>{npass}件が合う・全{len(items)}件</small></h2><p class="muted">{E(F["intro"])}</p><div class="fl-grid">{rows}</div></section>'
+HEADS = ["綺麗", "バス・トイレ", "朝夕バイキング", "新幹線駅からバス", "¥45,000以下"]
+def chips(ch):
+    return "".join(f'<li class="{"ok" if v.startswith("○") else ("ng" if v.startswith("×") else "un")}"><span>{E(h)}</span>{E(v)}</li>' for h, v in zip(HEADS, ch))
+
+def short_access(c):
+    st = c["station"].split("、または")[0].split("→")
+    t = st[1] if len(st) > 1 else st[0]
+    return re.sub(r"（.*?）", "", t)
+
+def cond_block(c):
+    ch = fcheck(c); ok = all(v.startswith("○") for v in ch); n = sum(v.startswith("○") for v in ch)
+    note = REC["filter"]["manual_notes"].get(c["id"], "")
+    head = "✓ 条件に全部合う" if ok else f"条件 ○ {n}/5"
+    return ok, f'''<div class="fl{" pass" if ok else ""}"><div class="fl-h"><b>{head}</b></div><ul>{chips(ch)}</ul>{f'<p class="muted">{E(note)}</p>' if note else ""}</div>'''
+
+def cond_intro():
+    npass = sum(all(v.startswith("○") for v in fcheck(c)) for c in C)
+    intro = REC["filter"]["intro"].split("。カードの全")[0] + "。"
+    return npass, f'''<div class="condbar"><button type="button" class="sortbtn" id="only-pass" aria-pressed="false">条件に全部合うものだけ（{npass}件）</button><details class="hint"><summary>条件の中身</summary><p class="muted">{E(intro)} 各カードの「詳細を見る」で○×を見られます。</p></details></div>'''
+
+def extra_cond():
+    rows = "".join(f'''<div class="fl"><div class="fl-h"><a href="{E(x["url"])}" target="_blank" rel="noopener">{E(x["name"])} ↗</a></div><ul>{chips(x["c"])}</ul>{f'<p class="muted">{E(x["note"])}</p>' if x.get("note") else ""}</div>''' for x in REC["filter"]["extra"])
+    return f'<details><summary>カードにしていない宿の条件チェック（{len(REC["filter"]["extra"])}件）</summary>{rows}</details>'
 
 def purpose():
     lis = ""
@@ -307,7 +312,16 @@ EXTRA_CSS = """
 .fl li.ng { background: var(--bad-soft); color: var(--bad); font-weight: 700; }
 .fl li.un { background: var(--warn-soft); }
 .fl p { margin: 0; }
-.fl-grid { display: grid; gap: 0 14px; }
+.card .fl { box-shadow: none; margin: 8px 0; padding: 10px 12px; }
+.mini { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 6px 0 2px; font-size: 13px; color: var(--ink-2); }
+.mini .cok { color: var(--good); font-weight: 700; }
+.mini .cn { font-weight: 700; color: var(--ink); }
+details.cmore { border-top: 1px solid var(--line); margin-top: 8px; }
+details.cmore > summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; font-weight: 700; }
+.condbar { margin: 4px 0 10px; }
+details.hint > summary { cursor: pointer; min-height: 40px; display: flex; align-items: center; font-size: 14px; color: var(--ink-2); }
+.condbar p { margin: 6px 0 0; font-size: 13px; }
+.only-pass .cards .card:not(.pass), .only-pass .bars .bar:not(.pass) { display: none; }
 @media (min-width: 900px) {
   .wrap { max-width: 1240px; padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
   .hero-band { margin-left: calc(-1 * max(32px, env(safe-area-inset-left, 0px))); margin-right: calc(-1 * max(32px, env(safe-area-inset-right, 0px))); padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); border-radius: 0 0 16px 16px; }
@@ -315,8 +329,6 @@ EXTRA_CSS = """
   .modes { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 760px; }
   .verdict { max-width: 760px; }
   .toc { justify-content: center; }
-  .fl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-  .fl-grid .fl.pass { align-self: stretch; }
   .breakdown.purpose { max-width: 900px; }
   .bars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
   .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
@@ -325,7 +337,6 @@ EXTRA_CSS = """
 }
 @media (min-width: 1200px) {
   .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .fl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .sorts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0 4px; }
 .sorts span { font-size: 13px; color: var(--ink-2); margin-right: 2px; }
@@ -363,7 +374,7 @@ def build():
     verdicts = ""
     for a, ja in AREAS:
         verdicts += verdict(REC[a], a, f"{ja}ならこれ", True)
-    bars = "".join(f'<button class="bar" type="button" data-mode="{c["area"]}" data-plan="{c["id"]}" data-value="{c["pp"]}" data-lifts="{c["gel"]["lifts"]}" data-star="{c["star"]}" data-rank="{c["rank"]}" aria-pressed="{str(c["id"]==DEF).lower()}"><span class="name">{c["rank"]}. {E(c["resort"].split("（")[0])}＋{E(c["hotel"].split("（")[0])}{"※" if c["incomplete"] else ""}（{"★"*c["star"]}・リフト{c["gel"]["lifts"]}本{"・少" if c["few"] else ""}）</span><span class="val num">{yen(c["pp"])}</span><span class="track"><span class="fill" style="display:block;width:80%"></span></span></button>' for c in C)
+    bars = "".join(f'<button class="bar{" pass" if all(v.startswith("○") for v in fcheck(c)) else ""}" type="button" data-mode="{c["area"]}" data-plan="{c["id"]}" data-value="{c["pp"]}" data-lifts="{c["gel"]["lifts"]}" data-star="{c["star"]}" data-rank="{c["rank"]}" aria-pressed="{str(c["id"]==DEF).lower()}"><span class="name">{c["rank"]}. {E(c["resort"].split("（")[0])}＋{E(c["hotel"].split("（")[0])}{"※" if c["incomplete"] else ""}（{"★"*c["star"]}・リフト{c["gel"]["lifts"]}本{"・少" if c["few"] else ""}）</span><span class="val num">{yen(c["pp"])}</span><span class="track"><span class="fill" style="display:block;width:80%"></span></span></button>' for c in C)
     cards = "".join(card(c) for c in C)
     sch = "".join(schedule(c) for c in C); can = "".join(cancel(c) for c in C)
     first = BY[DEF]
@@ -390,14 +401,14 @@ def build():
     <svg class="ridge" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44 L0 30 L40 18 L70 26 L120 6 L160 22 L200 12 L250 28 L300 4 L340 20 L370 14 L400 24 L400 44 Z"/></svg>
   </header>
   {verdicts}
-  <nav class="toc" aria-label="目次"><a href="#filter">絞り込み</a><a href="#purpose">目的別</a><a href="#compare">候補</a><a href="#schedule">日程</a><a href="#cancel">キャンセル料</a><a href="#notes">注意</a><a href="#more">詳細</a></nav>
-  {filt()}
+  <nav class="toc" aria-label="目次"><a href="#purpose">目的別</a><a href="#compare">候補</a><a href="#schedule">日程</a><a href="#cancel">キャンセル料</a><a href="#notes">注意</a><a href="#more">詳細</a></nav>
   {purpose()}
   <section id="compare" aria-labelledby="compare-title">
     <h2 id="compare-title">候補を比べる <small id="compare-count">おすすめ順・全{len(C)}件</small></h2>
-    <p class="muted">並びは宿の★が多い順、同じ★の中はリフト5本以下のゲレンデを後ろにして安い順。リフト5本以下は滑れる範囲が狭いので赤で示しています。金額は1人あたり（4名1室×4人＋2名1室×2人の平均）で、往復新幹線・宿2食・リフト2日・駅からの交通を含み、レンタルは別。※は2日目のリフト代が未確認。★★★＝天然温泉の大浴場・楽天トラベル3.5以上・100件以上、★★＝3.0以上・15件以上、★＝それ以外（悪いという意味ではなく、確かめられた特長が少ないという意味）。</p>
+    <details class="hint"><summary>並び順・金額・★の見方</summary><p class="muted">並びは宿の★が多い順、同じ★の中はリフト5本以下のゲレンデを後ろにして安い順。リフト5本以下は滑れる範囲が狭いので赤で示しています。金額は1人あたり（4名1室×4人＋2名1室×2人の平均）で、往復新幹線・宿2食・リフト2日・駅からの交通を含み、レンタルは別。※は2日目のリフト代が未確認。★★★＝天然温泉の大浴場・楽天トラベル3.5以上・100件以上、★★＝3.0以上・15件以上、★＝それ以外（悪いという意味ではなく、確かめられた特長が少ないという意味）。</p></details>
     <div class="sorts" role="group" aria-label="棒グラフの並べ替え"><span>並べ替え</span><button type="button" class="sortbtn" data-sort="rank" aria-pressed="true">総合</button><button type="button" class="sortbtn" data-sort="price" aria-pressed="false">金額</button><button type="button" class="sortbtn" data-sort="lifts" aria-pressed="false">リフト数</button><button type="button" class="sortbtn" data-sort="star" aria-pressed="false">ホテルの★</button></div>
     <p class="muted sort-note" id="sort-note">総合＝★の多い順→リフト5本以下を後ろ→安い順</p>
+    {cond_intro()[1]}
     <div class="bars" id="bars" aria-label="1人あたりの費用の比較">{bars}</div>
     <div class="cards">{cards}</div>
   </section>
@@ -409,6 +420,7 @@ def build():
   <section id="more" aria-labelledby="more-title"><h2 id="more-title">詳細</h2>
     <div class="more">
       {others()}
+      {extra_cond()}
       <details><summary>除外した候補と理由</summary><ul>{excl}</ul></details>
       <details><summary>出典URL</summary><ul>{srcs}</ul></details>
     </div>
@@ -427,15 +439,17 @@ def build():
     lifts: [(a, b) => num(b, "lifts") - num(a, "lifts") || num(a, "value") - num(b, "value"), "リフトが多い順（同じ本数なら安い順）"],
     star: [(a, b) => num(b, "star") - num(a, "star") || num(a, "value") - num(b, "value"), "ホテルの★が多い順（同じ★なら安い順）"]
   }};
-  document.querySelectorAll(".sortbtn").forEach(btn => btn.addEventListener("click", () => {{
+  const op = document.getElementById("only-pass"), sec = document.getElementById("compare");
+  op.addEventListener("click", () => {{ const on = op.getAttribute("aria-pressed") !== "true"; op.setAttribute("aria-pressed", String(on)); sec.classList.toggle("only-pass", on); }});
+  document.querySelectorAll(".sortbtn[data-sort]").forEach(btn => btn.addEventListener("click", () => {{
     const [cmp, text] = rules[btn.dataset.sort];
     [...box.querySelectorAll(".bar")].sort(cmp).forEach(b => box.appendChild(b));
-    document.querySelectorAll(".sortbtn").forEach(x => x.setAttribute("aria-pressed", String(x === btn)));
+    document.querySelectorAll(".sortbtn[data-sort]").forEach(x => x.setAttribute("aria-pressed", String(x === btn)));
     note.textContent = text;
   }}));
 }}
 </script>'''
-    open(os.path.join(S, "index.html"), "w", encoding="utf-8").write("<!DOCTYPE html>\n<html lang=\"ja\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"claude:search\" content=\"新幹線で行く1泊2日のスノーボード旅行ツアーの比較ページ。6人分の1人あたり総額を横棒と候補カードで比べ、エリア（新潟・長野・福島・群馬）で絞り込める。条件（綺麗・バストイレ・朝夕バイキング・駅からバス・予算）で絞った結果もある。パソコンでは候補カードが2〜3列に並ぶ。費用の棒は総合・金額・リフト数・ホテルの★で並べ替えられる。各候補に宿とゲレンデの写真、料金の内訳、口コミ、日程、キャンセル料、予約先のリンクがある。スキーツアー比較・旅行プラン表。\">\n" + body + "\n</html>\n")
+    open(os.path.join(S, "index.html"), "w", encoding="utf-8").write("<!DOCTYPE html>\n<html lang=\"ja\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"claude:search\" content=\"新幹線で行く1泊2日のスノーボード旅行ツアーの比較ページ。6人分の1人あたり総額を横棒と候補カードで比べ、エリア（新潟・長野・福島・群馬）で絞り込める。各候補カードに条件（綺麗・バストイレ・朝夕バイキング・新幹線駅からバス・予算）の○×があり、条件に全部合うものだけに絞れる。パソコンでは候補カードが2〜3列に並ぶ。費用の棒は総合・金額・リフト数・ホテルの★で並べ替えられる。各候補に宿とゲレンデの写真、料金の内訳、口コミ、日程、キャンセル料、予約先のリンクがある。スキーツアー比較・旅行プラン表。\">\n" + body + "\n</html>\n")
     print("ok", len(C), "cards")
 
 if __name__ == "__main__":
